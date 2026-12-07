@@ -429,15 +429,15 @@
     "title": "December Email Campaign Studio",
     "fullTitle": "December Email Campaign Studio | SUA GLOW",
     "category": "Core Pages",
-    "sizeKb": 29
+    "sizeKb": 30
   },
   {
     "path": "december-social.html",
     "filename": "december-social.html",
-    "title": "December Instagram Carousel Studio (4:5)",
-    "fullTitle": "December Instagram Carousel Studio (4:5) | SUA GLOW",
+    "title": "December Instagram Carousel Studio (1:1)",
+    "fullTitle": "December Instagram Carousel Studio (1:1) | SUA GLOW",
     "category": "Core Pages",
-    "sizeKb": 67
+    "sizeKb": 68
   },
   {
     "path": "dep.html",
@@ -709,7 +709,7 @@
     "title": "SUA K-Glow",
     "fullTitle": "SUA K-Glow | Korean Medical Aesthetics",
     "category": "Core Pages",
-    "sizeKb": 73
+    "sizeKb": 77
   },
   {
     "path": "injectables.html",
@@ -920,6 +920,14 @@
     "sizeKb": 9
   },
   {
+    "path": "promo-audit.html",
+    "filename": "promo-audit.html",
+    "title": "Promo Audit — 2026 Promotional Pricing Directory",
+    "fullTitle": "Promo Audit — 2026 Promotional Pricing Directory | SUA Glow",
+    "category": "Core Pages",
+    "sizeKb": 53
+  },
+  {
     "path": "radiesse.html",
     "filename": "radiesse.html",
     "title": "Radiesse Bio-Stimulator",
@@ -1067,9 +1075,9 @@
     "path": "specials.html",
     "filename": "specials.html",
     "title": "Specials",
-    "fullTitle": "Specials | The SUA GLOW November Edit: Chingu Friendsgiving | SUA GLOW Med Spa",
+    "fullTitle": "Specials | The SUA GLOW December Edit: Seoul Much Glow | SUA GLOW Med Spa",
     "category": "Core Pages",
-    "sizeKb": 5
+    "sizeKb": 7
   },
   {
     "path": "staging.html",
@@ -1077,7 +1085,7 @@
     "title": "Newest Site Pages",
     "fullTitle": "Newest Site Pages | SUA K-Glow Med Spa",
     "category": "Core Pages",
-    "sizeKb": 92
+    "sizeKb": 98
   },
   {
     "path": "team-vacation-calendar.html",

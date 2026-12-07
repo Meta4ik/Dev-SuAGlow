@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Promo Audit — 2026 Promotional Pricing Directory | SUA Glow</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CDN (Self-contained staging tool) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'taupe': '#8F857B',
+                        'warm-gold': '#AA987C',
+                        'charcoal': '#404345',
+                        'off-white': '#F6F7F8',
+                        'near-black': '#131619',
+                        'blue-gray': '#9DAFB6',
+                        'light-gray': '#DFE0DD',
+                    },
+                    fontFamily: {
+                        'heading': ['Montserrat', 'sans-serif'],
+                        'body': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F6F7F8;
+            color: #131619;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .month-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(19, 22, 25, 0.08);
+            box-shadow: 0 4px 20px -4px rgba(19, 22, 25, 0.05);
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .month-card:hover {
+            border-color: rgba(170, 152, 124, 0.45);
+            box-shadow: 0 12px 30px -8px rgba(19, 22, 25, 0.09);
+        }
+
+        .pill-btn {
+            transition: all 0.2s ease;
+        }
+
+        .pill-btn.active {
+            background-color: #131619;
+            color: #FFFFFF;
+            border-color: #131619;
+        }
+
+        .promo-row:hover {
+            background-color: rgba(170, 152, 124, 0.06);
+        }
+
+        .price-badge {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Custom subtle scrollbar for month pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Print styles for clean client PDF export */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #131619 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .month-card {
+                break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #D1D5DB !important;
+                margin-bottom: 18px !important;
+            }
+            header {
+                position: static !important;
+                border-bottom: 2px solid #AA987C !important;
+            }
+            main {
+                padding-top: 12px !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Internal Staging Bar -->
+    <aside class="no-print bg-[#131619] text-white/80 text-xs px-4 py-2 border-b border-[#AA987C]/30">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="font-heading font-semibold uppercase tracking-widest text-[#AA987C] text-[10px]">Internal Client Reference</span>
+                <span class="hidden sm:inline text-white/40">•</span>
+                <span class="hidden sm:inline text-white/60">SUA Glow Promotional Pricing Archive (2026)</span>
+            </div>
+            <a href="staging.html" class="inline-flex items-center gap-1.5 text-[11px] font-heading font-semibold uppercase tracking-wider text-white/75 hover:text-[#AA987C] transition-colors">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Staging Hub</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Brand Header -->
+    <header class="bg-white border-b border-charcoal/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <!-- Left: Custom Promo Audit Icon + Title -->
+                <div class="flex items-center gap-4 sm:gap-5">
+                    <!-- Custom Promo Audit SVG Icon -->
+                    <div class="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#1B1E22] to-[#131619] border border-[#AA987C]/50 shadow-lg flex items-center justify-center">
+                        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Promo Audit Icon">
+                            <!-- Document / Ledger outline -->
+                            <rect x="7" y="5" width="20" height="28" rx="3.5" stroke="#E8D8BE" stroke-width="2" fill="rgba(170,152,124,0.1)"/>
+                            <!-- Lines inside ledger -->
+                            <line x1="12" y1="12" x2="22" y2="12" stroke="#AA987C" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="12" y1="17.5" x2="19" y2="17.5" stroke="#AA987C" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="12" y1="23" x2="17" y2="23" stroke="#AA987C" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Gold Price Tag / Audit Badge -->
+                            <circle cx="27" cy="26" r="8.5" fill="#131619" stroke="#E5C687" stroke-width="2"/>
+                            <text x="27" y="29.5" text-anchor="middle" fill="#F3DCA7" font-family="Montserrat, sans-serif" font-weight="800" font-size="11">$</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2.5 mb-1">
+                            <span class="text-[11px] font-heading font-bold uppercase tracking-[0.28em] text-[#8F857B]">SUA Glow Medical Aesthetics</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-heading font-bold uppercase tracking-wider bg-[#AA987C]/15 text-[#7A6A52] border border-[#AA987C]/30">2026 Archive</span>
+                        </div>
+                        <h1 class="font-heading text-2xl sm:text-3xl font-bold text-[#131619] tracking-tight">
+                            Promo Audit
+                        </h1>
+                        <p class="text-sm text-charcoal/80 mt-0.5">
+                            Complete promotional advertisement pricing by month &amp; service (Feb – Dec 2026)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Export & Print Actions -->
+                <div class="no-print flex flex-wrap items-center gap-2.5">
+                    <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-off-white text-near-black border border-charcoal/20 text-xs font-heading font-semibold uppercase tracking-wider shadow-sm transition-all">
+                        <i data-lucide="download" class="w-4 h-4 text-[#8F857B]"></i>
+                        <span>Export CSV</span>
+                    </button>
+                    <button onclick="window.print()" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#131619] hover:bg-[#2A2E33] text-white text-xs font-heading font-semibold uppercase tracking-wider shadow-sm transition-all">
+                        <i data-lucide="printer" class="w-4 h-4 text-[#E5C687]"></i>
+                        <span>Print / Save PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary KPI Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-7 pt-6 border-t border-charcoal/10">
+                <div class="bg-[#F6F7F8] rounded-xl px-4 py-3.5 border border-charcoal/5">
+                    <span class="text-[10px] font-heading font-bold uppercase tracking-widest text-taupe block">Monthly Campaigns</span>
+                    <span class="font-heading text-xl sm:text-2xl font-bold text-near-black mt-0.5 block">9 Campaigns</span>
+                    <span class="text-[11px] text-charcoal/65">Feb – Dec 2026</span>
+                </div>
+                <div class="bg-[#F6F7F8] rounded-xl px-4 py-3.5 border border-charcoal/5">
+                    <span class="text-[10px] font-heading font-bold uppercase tracking-widest text-taupe block">Total Offers Audited</span>
+                    <span id="totalOffersCount" class="font-heading text-xl sm:text-2xl font-bold text-near-black mt-0.5 block">36 Offers</span>
+                    <span class="text-[11px] text-charcoal/65">Monthly + Paid &amp; Social</span>
+                </div>
+                <div class="bg-[#F6F7F8] rounded-xl px-4 py-3.5 border border-charcoal/5">
+                    <span class="text-[10px] font-heading font-bold uppercase tracking-widest text-taupe block">Price Spectrum</span>
+                    <span class="font-heading text-xl sm:text-2xl font-bold text-near-black mt-0.5 block">$99 – $3,600</span>
+                    <span class="text-[11px] text-charcoal/65">Plus $100–$300 OFF tiers</span>
+                </div>
+                <div class="bg-[#F6F7F8] rounded-xl px-4 py-3.5 border border-charcoal/5">
+                    <span class="text-[10px] font-heading font-bold uppercase tracking-widest text-taupe block">Most Promoted</span>
+                    <span class="font-heading text-xl sm:text-2xl font-bold text-near-black mt-0.5 block">Oligio X</span>
+                    <span class="text-[11px] text-charcoal/65">Featured in 7 of 9 months</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Filter & Search Toolbar -->
+    <section class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-charcoal/10 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <!-- Search Input -->
+                <div class="relative flex-1 max-w-md">
+                    <i data-lucide="search" class="w-4 h-4 text-taupe absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input id="searchInput" type="text" placeholder="Search service, treatment, or price (e.g. Oligio, Scalp, $990)..."
+                        class="w-full pl-10 pr-9 py-2.5 text-sm bg-[#F6F7F8] border border-charcoal/15 rounded-full text-near-black placeholder:text-charcoal/45 focus:outline-none focus:border-[#AA987C] focus:bg-white transition-all">
+                    <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-charcoal/40 hover:text-near-black">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- View Mode Switcher -->
+                <div class="inline-flex items-center p-1 rounded-full bg-[#F6F7F8] border border-charcoal/10 self-start sm:self-auto">
+                    <button id="viewByMonthBtn" type="button" class="px-4 py-1.5 rounded-full text-xs font-heading font-semibold uppercase tracking-wider bg-[#131619] text-white transition-all">
+                        By Month
+                    </button>
+                    <button id="viewByServiceBtn" type="button" class="px-4 py-1.5 rounded-full text-xs font-heading font-semibold uppercase tracking-wider text-charcoal/70 hover:text-near-black transition-all">
+                        By Service Category
+                    </button>
+                </div>
+            </div>
+
+            <!-- Month Filter Pills (Visible in By Month view) -->
+            <div id="monthPillsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- Active Filter Notice -->
+        <div id="filterStatus" class="hidden mb-6 flex items-center justify-between bg-[#AA987C]/10 border border-[#AA987C]/30 rounded-xl px-4 py-2.5 text-xs text-charcoal">
+            <span id="filterStatusText"></span>
+            <button id="resetAllFiltersBtn" type="button" class="font-heading font-bold uppercase tracking-wider text-[#7A6A52] hover:text-near-black underline">
+                Reset Filters
+            </button>
+        </div>
+
+        <!-- Rendered Pricing Sections -->
+        <div id="auditContainer" class="space-y-8">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-charcoal/10">
+            <i data-lucide="search-x" class="w-10 h-10 text-taupe mx-auto mb-3"></i>
+            <h3 class="font-heading text-lg font-bold text-near-black">No matching promotions found</h3>
+            <p class="text-sm text-charcoal/65 mt-1">Try searching for another service name, month, or price.</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-charcoal/10 bg-white py-6 px-4 text-center text-xs text-charcoal/60">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>SUA Glow Medical Aesthetics • Carrollton, TX</span>
+            <span>Compiled from monthly website specials, campaign flyers, email/social studios &amp; Google Ads records.</span>
+        </div>
+    </footer>
+
+    <!-- Data & Interactive Rendering Script -->
+    <script>
+        const PROMO_AUDIT_DATA = [
+            {
+                id: "feb-mar-2026",
+                shortLabel: "Feb–Mar",
+                month: "February – March 2026",
+                campaign: "Signature Launch Offer (Grand Opening)",
+                note: "No separate April 2026 promotion was published; Launch Specials remained live through April until May Specials launched.",
+                source: "Website Specials Archive (specials.js)",
+                offers: [
+                    {
+                        service: "Signature Launch Offer — Lunar Glow",
+                        category: "Skin Boosters & Injectables",
+                        details: "Choice of Rejuran® Healer, Juvelook® Skin, Juvelook® Volume, or HILO WAVE® + complimentary 10 units Tox + Rejuran Lip or Byryzn Neck Wrinkle Eraser + Lucky Draw entry",
+                        price: "$799",
+                        regular: "$1,400",
+                        savings: "Save $601"
+                    },
+                    {
+                        service: "LDM Triple Ultrasound",
+                        category: "Facials & HydroGlow",
+                        details: "Calms inflammation, deep hydration, and subtle lift — no heat, needles, or downtime",
+                        price: "$99",
+                        regular: "$249",
+                        savings: "Save $150"
+                    },
+                    {
+                        service: "Rejuran® Lip PN Reset",
+                        category: "Skin Boosters & Injectables",
+                        details: "Polynucleotide (PN) lip hydration and barrier repair",
+                        price: "$299",
+                        regular: "$400",
+                        savings: "Save $101"
+                    },
+                    {
+                        service: "Byryzn™ HA Neck Refine",
+                        category: "Skin Boosters & Injectables",
+                        details: "Neck wrinkle smoothing and deep HA hydration",
+                        price: "$299",
+                        regular: "$400",
+                        savings: "Save $101"
+                    },
+                    {
+                        service: "Neurotoxin Age-Smart",
+                        category: "Skin Boosters & Injectables",
+                        details: "Gentle brow/lid lift for a natural, rested look",
+                        price: "$399",
+                        regular: "$500",
+                        savings: "Save $101"
+                    },
+                    {
+                        service: "Skintox Skin Reset (Seoul Edition)",
+                        category: "Skin Boosters & Injectables",
+                        details: "Fine lines relax, pores refine, luminous finish without freezing",
+                        price: "$499",
+                        regular: "$600",
+                        savings: "Save $101"
+                    },
+                    {
+                        service: "Traptox Shoulder Edit",
+                        category: "Body & Wellness",
+                        details: "Relaxes bulky trapezius muscles to refine silhouette and soften neck/shoulder tension",
+                        price: "$599",
+                        regular: "$900",
+                        savings: "Save $301"
+                    }
+                ]
+            },
+            {
+                id: "may-2026",
+                shortLabel: "May",
+                month: "May 2026",
+                campaign: "May Specials",
+                note: "Introduced Oligio X RF Tightening as the featured monthly special alongside multi-session packages.",
+                source: "may_specials.js",
+                offers: [
+                    {
+                        service: "Oligio X RF Tightening",
+                        category: "Oligio X RF Lifting",
+                        details: "600 Shots · Full Face & Neck",
+                        price: "$990",
+                        regular: "$1,500 Value",
+                        savings: "Save $510"
+                    },
+                    {
+                        service: "SkinPen Microneedling (3-Session Package)",
+                        category: "Microneedling & Texture",
+                        details: "2 SkinPen + 1 K-Aesthetic MTS sessions",
+                        price: "$1,199",
+                        regular: "—",
+                        savings: "Package"
+                    },
+                    {
+                        service: "Skin Regeneration (2-Session Package)",
+                        category: "Skin Boosters & Injectables",
+                        details: "HA + ECM Skin Boosters (2 sessions)",
+                        price: "$1,299",
+                        regular: "—",
+                        savings: "Package"
+                    },
+                    {
+                        service: "Total Brightening IV (3-Session Package)",
+                        category: "Body & Wellness",
+                        details: "Glutathione Therapy (3 sessions)",
+                        price: "$209",
+                        regular: "—",
+                        savings: "Package"
+                    }
+                ]
+            },
+            {
+                id: "jun-2026",
+                shortLabel: "June",
+                month: "June 2026",
+                campaign: "June Specials — Real Glow. Real You.",
+                note: "Featured 4 tiered packages plus a $100 Refer-a-Friend credit.",
+                source: "assets/june_specials.jpg",
+                flyerLink: "assets/june_specials.jpg",
+                offers: [
+                    {
+                        service: "Oligio X RF Lifting — Absolute Anti-Aging Package",
+                        category: "Oligio X RF Lifting",
+                        details: "Oligio X 600 Shots + High-Concentration HA + LDM",
+                        price: "$1,499",
+                        regular: "—",
+                        savings: "Bundle"
+                    },
+                    {
+                        service: "Glass Skin Ultimate Duo",
+                        category: "Skin Boosters & Injectables",
+                        details: "SKINVIVE + SkinTox",
+                        price: "$990",
+                        regular: "—",
+                        savings: "Bundle"
+                    },
+                    {
+                        service: "Glass Skin Texture Reset",
+                        category: "Microneedling & Texture",
+                        details: "SkinPen + Rejuran Tone-Up Booster",
+                        price: "$499",
+                        regular: "—",
+                        savings: "Bundle"
+                    },
+                    {
+                        service: "Water Droplet Lifting Facial",
+                        category: "Facials & HydroGlow",
+                        details: "60 Mins · HydraFacial + Electroporation + LDM",
+                        price: "$249",
+                        regular: "—",
+                        savings: "Promo"
+                    },
+                    {
+                        service: "Refer a Friend Credit",
+                        category: "Campaign Callouts & Credits",
+                        details: "Refer a friend and both parties receive $100 credit",
+                        price: "$100 Credit",
+                        regular: "—",
+                        savings: "Both Get $100"
+                    }
+                ]
+            },
+            {
+                id: "jul-2026",
+                shortLabel: "July",
+                month: "July 2026",
+                campaign: "Celebrate Your Glow — July Specials",
+                note: "First month featuring Medical Wellness Program + Body Oligio X bundle.",
+                source: "assets/july_specials.jpg",
+                flyerLink: "assets/july_specials.jpg",
+                offers: [
+                    {
+                        service: "Oligio X Signature Lift & Glow (Seoul Signature Lift)",
+                        category: "Oligio X RF Lifting",
+                        details: "600 Shots + Needle-Free K-Beauty Skin Quality Booster",
+                        price: "$1,599",
+                        regular: "$2,000+",
+                        savings: "Save $400+"
+                    },
+                    {
+                        service: "Radiesse Ultimate Collagen & Elasticity",
+                        category: "Oligio X RF Lifting",
+                        details: "Radiesse + Oligio X 400 Shots OR Radiesse + SkinTox + 1 Wrinkle Tox",
+                        price: "$1,299",
+                        regular: "$1,700+",
+                        savings: "Save $400+"
+                    },
+                    {
+                        service: "Multi-Layer Tightening (Texture & Firmness)",
+                        category: "Microneedling & Texture",
+                        details: "SkinPen + Oligio X 400 Shots",
+                        price: "$999",
+                        regular: "$1,300+",
+                        savings: "Save $300+"
+                    },
+                    {
+                        service: "Physician-Guided Wellness Program + Body Oligio X",
+                        category: "Body & Wellness",
+                        details: "3-Month Weight Management Program + Personalized Labs + Oligio X Body Contouring",
+                        price: "$1,899",
+                        regular: "$2,700+",
+                        savings: "Save $800+"
+                    }
+                ]
+            },
+            {
+                id: "aug-2026",
+                shortLabel: "August",
+                month: "August 2026",
+                campaign: "The Korean Fall Skin & Body Reset",
+                note: "The August webpage also carried over 3 secondary launch-tier offers: Rejuran® Lip PN Reset ($299, Reg. $400), LDM Triple Ultrasound ($99, Reg. $249), and Byryzn™ HA Neck Refine ($299, Reg. $400).",
+                source: "assets/SUA-Glow-August-Specials.png & specials-data.js archive",
+                flyerLink: "assets/SUA-Glow-August-Specials.png",
+                offers: [
+                    {
+                        service: "Seoul Body Lift (Oligio X® Body)",
+                        category: "Oligio X RF Lifting",
+                        details: "900 Shots · Targeted RF body firming & contouring",
+                        price: "$1,200",
+                        regular: "—",
+                        savings: "Promo"
+                    },
+                    {
+                        service: "Korean Fall Body Reset",
+                        category: "Body & Wellness",
+                        details: "Radiesse® or Sculptra® · 2 Sessions (biostimulator)",
+                        price: "$990",
+                        regular: "—",
+                        savings: "2 Sessions"
+                    },
+                    {
+                        service: "Glass Skin Infusion",
+                        category: "Skin Boosters & Injectables",
+                        details: "Needle-Free HA Skin Booster · Full Treatment",
+                        price: "$349",
+                        regular: "—",
+                        savings: "Promo"
+                    },
+                    {
+                        service: "August Campaign Callout",
+                        category: "Campaign Callouts & Credits",
+                        details: "Discount toward Your Korean Fall Skin & Body Reset",
+                        price: "$100 OFF",
+                        regular: "—",
+                        savings: "Campaign Credit"
+                    }
+                ]
+            },
+            {
+                id: "sep-2026",
+                shortLabel: "September",
+                month: "September 2026",
+                campaign: "The SUA Glow September Edit — Labor Day Glow Drop",
+                note: "Debuted the 6-session Korean Scalp & Hair Reset program.",
+                source: "specials-september-data.js & instagram-designs.html",
+                flyerLink: "assets/SUA-Glow-September-Specials.jpg",
+                offers: [
+                    {
+                        service: "Seoul Glass Skin 360",
+                        category: "Oligio X RF Lifting",
+                        details: "Oligio X® 600 Shots + SkinTox",
+                        price: "$1,599",
+                        regular: "$2,100",
+                        savings: "Save $501"
+                    },
+                    {
+                        service: "Korean Scalp & Hair Reset (6-Session Program)",
+                        category: "Scalp & Hair Rejuvenation",
+                        details: "6 Sessions ($600/session) · Needle-Free Scalp Infusion + Peptides + Red Light",
+                        price: "$3,600",
+                        regular: "$4,800",
+                        savings: "Save $1,200"
+                    },
+                    {
+                        service: "Seoul Youth Sculpt",
+                        category: "Skin Boosters & Injectables",
+                        details: "Radiesse® or HA · Facial Volume + Neck Refinement",
+                        price: "$990",
+                        regular: "$1,300",
+                        savings: "Save $310"
+                    },
+                    {
+                        service: "September Campaign Callout",
+                        category: "Campaign Callouts & Credits",
+                        details: "Book your consultation during September 2026 to redeem",
+                        price: "$100 OFF",
+                        regular: "—",
+                        savings: "Campaign Credit"
+                    }
+                ]
+            },
+            {
+                id: "oct-2026",
+                shortLabel: "October",
+                month: "October 2026",
+                campaign: "The SUA Glow October Edit — Glow or Treat!",
+                note: "Promoted across website specials and October Instagram carousel.",
+                source: "specials-october-data.js & instagram-october.html",
+                flyerLink: "assets/SUA-Glow-October-Specials.jpg",
+                offers: [
+                    {
+                        service: "K-Volume Lift",
+                        category: "Oligio X RF Lifting",
+                        details: "Oligio X® 600 Shots + Volume Restoration Filler (Smile Lines or Temples)",
+                        price: "$1,599",
+                        regular: "$2,400+",
+                        savings: "Save $800+"
+                    },
+                    {
+                        service: "Glow Barrier",
+                        category: "Skin Boosters & Injectables",
+                        details: "Rejuran® Healing Essence (Topical) + SkinTox",
+                        price: "$699",
+                        regular: "$1,000+",
+                        savings: "Save $300+"
+                    },
+                    {
+                        service: "Hair Revival (3-Session Package)",
+                        category: "Scalp & Hair Rejuvenation",
+                        details: "Needle-Free DEP Scalp Infusion + Red Light · Buy 2 Sessions, Get 1 Free",
+                        price: "$1,199",
+                        regular: "$1,800+",
+                        savings: "1 Session Free"
+                    }
+                ]
+            },
+            {
+                id: "nov-2026",
+                shortLabel: "November",
+                month: "November 2026",
+                campaign: "The SUA Glow November Edit — Chingu Friendsgiving",
+                note: "Shifted to dollar-off promotional structure across 3 core pillars (limit 2 promotional purchases per client).",
+                source: "specials-november-data.js & november-social.html",
+                flyerLink: "assets/SUA-Glow-November-Specials.png",
+                offers: [
+                    {
+                        service: "Oligio X",
+                        category: "Oligio X RF Lifting",
+                        details: "Korean RF Skin Tightening across face and jawline",
+                        price: "$300 OFF",
+                        regular: "$1,400+ Value",
+                        savings: "$300 OFF"
+                    },
+                    {
+                        service: "Skin Quality Boosters",
+                        category: "Skin Boosters & Injectables",
+                        details: "ECM + PN/PDRN + HA + Collagen boosters",
+                        price: "$200 OFF",
+                        regular: "Starts at $799",
+                        savings: "$200 OFF"
+                    },
+                    {
+                        service: "K-Beauty Glass Skin + Hair Glow Experience",
+                        category: "Facials & HydroGlow",
+                        details: "100-Min Ritual (Face, Scalp, Neck, Shoulder & Décolleté): Dermabrasion, AquaFacial, MET, EMS, Lymphatic Drainage, Korean Modeling Mask, LED Red Light",
+                        price: "$100 OFF",
+                        regular: "$499 Value",
+                        savings: "$100 OFF"
+                    }
+                ]
+            },
+            {
+                id: "dec-2026",
+                shortLabel: "December",
+                month: "December 2026",
+                campaign: "The SUA Glow December Edit — Seoul Much Glow",
+                note: "Promoted via live website specials, December Instagram carousel, and Brevo email blast.",
+                source: "specials-december-data.js, december-social.html & december-email.html",
+                offers: [
+                    {
+                        service: "Korean “Gyeong-Rak” Facial Massage",
+                        category: "Facials & HydroGlow",
+                        details: "60-Min traditional Korean pressure-point facial sculpting, de-puffing & hydration finish",
+                        price: "$299",
+                        regular: "—",
+                        savings: "Holiday Offer"
+                    },
+                    {
+                        service: "K-Beauty Signature Facial",
+                        category: "Facials & HydroGlow",
+                        details: "60-Min One-Time Session · No Membership Required",
+                        price: "$249",
+                        regular: "—",
+                        savings: "Holiday Offer"
+                    },
+                    {
+                        service: "Korean Scalp & Hair Rejuvenation (3 Sessions)",
+                        category: "Scalp & Hair Rejuvenation",
+                        details: "3 Personalized Sessions · 90 Min Each ($600/session): AI Scalp Analyzer + Microcurrent + Pressure-Point Massage + DEP Needle-Free Exosome Infusion (×3) + LED Red Light",
+                        price: "$1,800",
+                        regular: "$600 / session",
+                        savings: "3-Session Pkg"
+                    }
+                ]
+            },
+            {
+                id: "paid-social-2026",
+                shortLabel: "Paid & Social",
+                month: "Additional Paid & Social Ads (Sept – Nov 2026)",
+                campaign: "Google Search Ads & Membership Social Carousels",
+                note: "Standalone paid search and evergreen membership social promotions run alongside monthly specials.",
+                source: "internal/google-ads/google_ads_campaign_import.csv & membership-social.html",
+                offers: [
+                    {
+                        service: "Google Ads — Korean Scalp Reset",
+                        category: "Scalp & Hair Rejuvenation",
+                        details: "Sept – Oct 2026 Search Campaign (Hair Loss / Women's Thinning / Men's Hairline Ad Groups)",
+                        price: "$399",
+                        regular: "—",
+                        savings: "Google Ads"
+                    },
+                    {
+                        service: "Glass Skin Essential Membership (Social Promo)",
+                        category: "Memberships",
+                        details: "Oct – Nov 2026 Instagram Carousel · Foundational 60-min monthly facial membership",
+                        price: "$199 / mo",
+                        regular: "—",
+                        savings: "Membership"
+                    },
+                    {
+                        service: "Glass Skin Premium Membership (Social Promo)",
+                        category: "Memberships",
+                        details: "Oct – Nov 2026 Instagram Carousel · Clinical 5-layer monthly ritual with LDM & IV push",
+                        price: "$299 / mo",
+                        regular: "—",
+                        savings: "Membership"
+                    }
+                ]
+            }
+        ];
+
+        // State
+        let currentView = "month"; // "month" | "category"
+        let selectedMonthId = "all";
+        let searchQuery = "";
+
+        // DOM Elements
+        const auditContainer = document.getElementById("auditContainer");
+        const monthPillsBar = document.getElementById("monthPillsBar");
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+        const viewByMonthBtn = document.getElementById("viewByMonthBtn");
+        const viewByServiceBtn = document.getElementById("viewByServiceBtn");
+        const filterStatus = document.getElementById("filterStatus");
+        const filterStatusText = document.getElementById("filterStatusText");
+        const resetAllFiltersBtn = document.getElementById("resetAllFiltersBtn");
+        const emptyState = document.getElementById("emptyState");
+        const totalOffersCount = document.getElementById("totalOffersCount");
+
+        // Compute total offers
+        const allOffersFlat = PROMO_AUDIT_DATA.flatMap(m =>
+            m.offers.map(o => ({ ...o, monthId: m.id, month: m.month, shortLabel: m.shortLabel, campaign: m.campaign }))
+        );
+        totalOffersCount.textContent = `${allOffersFlat.length} Offers`;
+
+        // Build Month Pills
+        function renderMonthPills() {
+            const pills = [
+                { id: "all", label: "All Months" },
+                ...PROMO_AUDIT_DATA.map(m => ({ id: m.id, label: m.shortLabel }))
+            ];
+
+            monthPillsBar.innerHTML = pills.map(p => `
+                <button type="button" data-month="${p.id}"
+                    class="pill-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold tracking-wide border ${
+                        selectedMonthId === p.id
+                            ? "active"
+                            : "bg-white text-charcoal/75 border-charcoal/15 hover:border-[#AA987C] hover:text-near-black"
+                    }">
+                    ${p.label}
+                </button>
+            `).join("");
+
+            monthPillsBar.querySelectorAll("button").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    selectedMonthId = btn.dataset.month;
+                    renderMonthPills();
+                    render();
+                });
+            });
+        }
+
+        function matchesSearch(offer, monthObj) {
+            if (!searchQuery) return true;
+            const q = searchQuery.toLowerCase();
+            return (
+                offer.service.toLowerCase().includes(q) ||
+                offer.details.toLowerCase().includes(q) ||
+                offer.price.toLowerCase().includes(q) ||
+                offer.regular.toLowerCase().includes(q) ||
+                offer.category.toLowerCase().includes(q) ||
+                monthObj.month.toLowerCase().includes(q) ||
+                monthObj.campaign.toLowerCase().includes(q)
+            );
+        }
+
+        function renderByMonth() {
+            const filteredMonths = PROMO_AUDIT_DATA
+                .filter(m => selectedMonthId === "all" || m.id === selectedMonthId)
+                .map(m => ({
+                    ...m,
+                    offers: m.offers.filter(o => matchesSearch(o, m))
+                }))
+                .filter(m => m.offers.length > 0);
+
+            if (filteredMonths.length === 0) {
+                auditContainer.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            auditContainer.innerHTML = filteredMonths.map(m => `
+                <article class="month-card rounded-2xl overflow-hidden">
+                    <!-- Month Card Header -->
+                    <div class="px-5 sm:px-7 py-5 bg-gradient-to-r from-[#131619] to-[#21262B] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <h2 class="font-heading text-lg sm:text-xl font-bold tracking-wide text-white">${m.month}</h2>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-heading font-semibold uppercase tracking-wider bg-[#AA987C]/20 text-[#E8D8BE] border border-[#AA987C]/40">
+                                    ${m.offers.length} ${m.offers.length === 1 ? "Offer" : "Offers"}
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-white/75 mt-1">${m.campaign}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${m.flyerLink ? `
+                                <a href="${m.flyerLink}" target="_blank" class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-heading font-semibold uppercase tracking-wider border border-white/15 transition-colors">
+                                    <i data-lucide="image" class="w-3.5 h-3.5 text-[#E8D8BE]"></i>
+                                    <span>View Flyer</span>
+                                </a>
+                            ` : ""}
+                        </div>
+                    </div>
+
+                    <!-- Responsive Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-[#F6F7F8] border-b border-charcoal/10 text-[11px] font-heading font-bold uppercase tracking-wider text-taupe">
+                                    <th class="py-3.5 pl-5 sm:pl-7 pr-4 w-[32%]">Service / Offer</th>
+                                    <th class="py-3.5 px-4 w-[38%]">Included Details</th>
+                                    <th class="py-3.5 px-4 text-right w-[15%]">Promo Price</th>
+                                    <th class="py-3.5 pl-4 pr-5 sm:pr-7 text-right w-[15%]">Reg. Value</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-charcoal/10 text-sm">
+                                ${m.offers.map(o => `
+                                    <tr class="promo-row transition-colors">
+                                        <td class="py-4 pl-5 sm:pl-7 pr-4 align-top">
+                                            <div class="font-semibold text-[#131619] text-[15px] leading-snug">${o.service}</div>
+                                            <span class="inline-block mt-1.5 text-[10px] font-heading font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#F6F7F8] text-charcoal/70 border border-charcoal/10">
+                                                ${o.category}
+                                            </span>
+                                        </td>
+                                        <td class="py-4 px-4 align-top text-charcoal/85 text-[13.5px] leading-relaxed">
+                                            ${o.details}
+                                        </td>
+                                        <td class="py-4 px-4 align-top text-right whitespace-nowrap">
+                                            <span class="price-badge inline-block font-heading font-bold text-base sm:text-lg text-[#131619] bg-[#AA987C]/15 border border-[#AA987C]/35 px-3 py-1 rounded-lg">
+                                                ${o.price}
+                                            </span>
+                                        </td>
+                                        <td class="py-4 pl-4 pr-5 sm:pr-7 align-top text-right whitespace-nowrap">
+                                            <div class="text-xs sm:text-sm ${o.regular !== '—' ? 'text-charcoal/55 line-through' : 'text-charcoal/35'}">
+                                                ${o.regular}
+                                            </div>
+                                            ${o.savings && o.savings !== 'Promo' && o.savings !== 'Package' && o.savings !== 'Bundle' ? `
+                                                <span class="inline-block mt-1 text-[10px] font-heading font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                                                    ${o.savings}
+                                                </span>
+                                            ` : ""}
+                                        </td>
+                                    </tr>
+                                `).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    ${m.note ? `
+                        <div class="px-5 sm:px-7 py-3 bg-[#FAF9F7] border-t border-charcoal/10 text-xs text-charcoal/75 flex items-start gap-2">
+                            <i data-lucide="info" class="w-4 h-4 text-[#AA987C] shrink-0 mt-0.5"></i>
+                            <span>${m.note}</span>
+                        </div>
+                    ` : ""}
+                </article>
+            `).join("");
+
+            lucide.createIcons();
+        }
+
+        function renderByCategory() {
+            const categoryOrder = [
+                "Oligio X RF Lifting",
+                "Scalp & Hair Rejuvenation",
+                "Skin Boosters & Injectables",
+                "Facials & HydroGlow",
+                "Microneedling & Texture",
+                "Body & Wellness",
+                "Memberships",
+                "Campaign Callouts & Credits"
+            ];
+
+            const grouped = {};
+            PROMO_AUDIT_DATA.forEach(m => {
+                m.offers.forEach(o => {
+                    if (!matchesSearch(o, m)) return;
+                    if (!grouped[o.category]) grouped[o.category] = [];
+                    grouped[o.category].push({ ...o, month: m.month, shortLabel: m.shortLabel, campaign: m.campaign });
+                });
+            });
+
+            const categories = categoryOrder.filter(c => grouped[c] && grouped[c].length > 0);
+
+            if (categories.length === 0) {
+                auditContainer.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            auditContainer.innerHTML = categories.map(cat => `
+                <article class="month-card rounded-2xl overflow-hidden">
+                    <div class="px-5 sm:px-7 py-4 bg-gradient-to-r from-[#2B2620] to-[#131619] text-white flex items-center justify-between">
+                        <h2 class="font-heading text-base sm:text-lg font-bold tracking-wide text-white">${cat}</h2>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-heading font-semibold uppercase tracking-wider bg-[#AA987C]/25 text-[#F3DCA7] border border-[#AA987C]/40">
+                            ${grouped[cat].length} ${grouped[cat].length === 1 ? "Promo" : "Promos"}
+                        </span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-[#F6F7F8] border-b border-charcoal/10 text-[11px] font-heading font-bold uppercase tracking-wider text-taupe">
+                                    <th class="py-3.5 pl-5 sm:pl-7 pr-4 w-[18%]">Month</th>
+                                    <th class="py-3.5 px-4 w-[28%]">Service / Offer</th>
+                                    <th class="py-3.5 px-4 w-[28%]">Included Details</th>
+                                    <th class="py-3.5 px-4 text-right w-[14%]">Promo Price</th>
+                                    <th class="py-3.5 pl-4 pr-5 sm:pr-7 text-right w-[12%]">Reg. Value</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-charcoal/10 text-sm">
+                                ${grouped[cat].map(o => `
+                                    <tr class="promo-row transition-colors">
+                                        <td class="py-4 pl-5 sm:pl-7 pr-4 align-top whitespace-nowrap">
+                                            <span class="inline-block font-heading font-bold text-xs uppercase tracking-wider text-[#7A6A52] bg-[#AA987C]/15 px-2.5 py-1 rounded-md">
+                                                ${o.shortLabel} 2026
+                                            </span>
+                                        </td>
+                                        <td class="py-4 px-4 align-top font-semibold text-[#131619] text-[14.5px] leading-snug">
+                                            ${o.service}
+                                        </td>
+                                        <td class="py-4 px-4 align-top text-charcoal/80 text-[13px] leading-relaxed">
+                                            ${o.details}
+                                        </td>
+                                        <td class="py-4 px-4 align-top text-right whitespace-nowrap">
+                                            <span class="price-badge inline-block font-heading font-bold text-base text-[#131619] bg-[#AA987C]/15 border border-[#AA987C]/35 px-3 py-1 rounded-lg">
+                                                ${o.price}
+                                            </span>
+                                        </td>
+                                        <td class="py-4 pl-4 pr-5 sm:pr-7 align-top text-right whitespace-nowrap text-xs text-charcoal/55">
+                                            ${o.regular}
+                                        </td>
+                                    </tr>
+                                `).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            `).join("");
+
+            lucide.createIcons();
+        }
+
+        function updateFilterStatus() {
+            const hasFilter = searchQuery.length > 0 || (currentView === "month" && selectedMonthId !== "all");
+            if (!hasFilter) {
+                filterStatus.classList.add("hidden");
+                return;
+            }
+            filterStatus.classList.remove("hidden");
+            const parts = [];
+            if (currentView === "month" && selectedMonthId !== "all") {
+                const m = PROMO_AUDIT_DATA.find(x => x.id === selectedMonthId);
+                if (m) parts.push(`Month: ${m.month}`);
+            }
+            if (searchQuery) parts.push(`Search: "${searchQuery}"`);
+            filterStatusText.textContent = `Active filter — ${parts.join(" • ")}`;
+        }
+
+        function render() {
+            updateFilterStatus();
+            if (currentView === "month") {
+                monthPillsBar.classList.remove("hidden");
+                renderByMonth();
+            } else {
+                monthPillsBar.classList.add("hidden");
+                renderByCategory();
+            }
+        }
+
+        // Event Listeners
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value.trim();
+            clearSearchBtn.classList.toggle("hidden", !searchQuery);
+            render();
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            searchQuery = "";
+            clearSearchBtn.classList.add("hidden");
+            render();
+        });
+
+        resetAllFiltersBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            searchQuery = "";
+            selectedMonthId = "all";
+            clearSearchBtn.classList.add("hidden");
+            renderMonthPills();
+            render();
+        });
+
+        viewByMonthBtn.addEventListener("click", () => {
+            currentView = "month";
+            viewByMonthBtn.classList.add("bg-[#131619]", "text-white");
+            viewByMonthBtn.classList.remove("text-charcoal/70");
+            viewByServiceBtn.classList.remove("bg-[#131619]", "text-white");
+            viewByServiceBtn.classList.add("text-charcoal/70");
+            render();
+        });
+
+        viewByServiceBtn.addEventListener("click", () => {
+            currentView = "category";
+            viewByServiceBtn.classList.add("bg-[#131619]", "text-white");
+            viewByServiceBtn.classList.remove("text-charcoal/70");
+            viewByMonthBtn.classList.remove("bg-[#131619]", "text-white");
+            viewByMonthBtn.classList.add("text-charcoal/70");
+            render();
+        });
+
+        // CSV Export
+        document.getElementById("exportCsvBtn").addEventListener("click", () => {
+            const headers = ["Month", "Campaign", "Category", "Service / Offer", "Details", "Promo Price", "Regular Value", "Savings / Type"];
+            const rows = [headers];
+            PROMO_AUDIT_DATA.forEach(m => {
+                m.offers.forEach(o => {
+                    rows.push([
+                        m.month,
+                        m.campaign,
+                        o.category,
+                        o.service,
+                        o.details,
+                        o.price,
+                        o.regular,
+                        o.savings || ""
+                    ]);
+                });
+            });
+
+            const csvContent = rows
+                .map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+                .join("\n");
+
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "SUA-Glow-2026-Promo-Audit.csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // Initialize
+        renderMonthPills();
+        render();
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

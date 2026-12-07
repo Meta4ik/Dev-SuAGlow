@@ -475,7 +475,7 @@ const SEARCH_INDEX = [
   {
     "url": "december-social.html#caption-copy-box",
     "title": "December Promo Caption Box",
-    "pageTitle": "December Instagram Carousel Studio (4:5)",
+    "pageTitle": "December Instagram Carousel Studio (1:1)",
     "category": "Spa Treatments",
     "content": "Paste your finalized Instagram caption below or edit the pre-filled December promo copy. Changes auto-save in your browser, and you can copy the full post text in one click.",
     "snippet": "Paste your finalized Instagram caption below or edit the pre-filled December promo copy. Changes auto-save in your browser, and you can copy the full post text ..."
