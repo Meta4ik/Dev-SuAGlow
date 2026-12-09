@@ -105,12 +105,7 @@ const NAVBAR_HTML = `<!-- Navigation -->
                                     <li><a href="ldm-water-drop-lifting.html" class="dropdown-link !p-0 hover:!pl-2">LDM Water Drop Lifting</a></li>
                                     <li><a href="microneedling.html" class="dropdown-link !p-0 hover:!pl-2">SkinPen Microneedling</a></li>
                                     <li><a href="needleless-infusion-therapy.html" class="dropdown-link !p-0 hover:!pl-2">Needle-free DEP Infusion</a></li>
-                                    <li>
-                                        <a href="#" class="dropdown-link !p-0 hover:!pl-2 flex items-center justify-between">
-                                            <span>Picosecond Laser</span>
-                                            <span class="font-mono text-[9px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/60 px-2 py-0.5 rounded-full tracking-wider uppercase shrink-0">Soon</span>
-                                        </a>
-                                    </li>
+                                    <li><a href="pico-majesty.html" class="dropdown-link !p-0 hover:!pl-2">Pico Majesty Laser</a></li>
                                     <li><a href="korean-scalp-hair-rejuvenation.html" class="dropdown-link !p-0 hover:!pl-2">Korean Scalp &amp; Hair Rejuvenation</a></li>
                                 </ul>
 
@@ -389,12 +384,7 @@ const NAVBAR_HTML = `<!-- Navigation -->
                             <a href="ldm-water-drop-lifting.html" class="font-body text-sm text-charcoal/70 hover:text-taupe transition-colors py-1 min-h-[40px] flex items-center">LDM Water Drop Lifting</a>
                             <a href="microneedling.html" class="font-body text-sm text-charcoal/70 hover:text-taupe transition-colors py-1 min-h-[40px] flex items-center">SkinPen Microneedling</a>
                             <a href="needleless-infusion-therapy.html" class="font-body text-sm text-charcoal/70 hover:text-taupe transition-colors py-1 min-h-[40px] flex items-center">Needle-free DEP Infusion</a>
-                            <div class="py-1 min-h-[40px] flex items-center justify-between">
-                                <span class="font-body text-sm text-charcoal/50">Picosecond Laser</span>
-                                <span class="inline-flex items-center text-[9px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/50 px-2 py-0.5 rounded-full uppercase">
-                                    Soon
-                                </span>
-                            </div>
+                            <a href="pico-majesty.html" class="font-body text-sm text-charcoal/70 hover:text-taupe transition-colors py-1 min-h-[40px] flex items-center">Pico Majesty Laser</a>
                             <a href="korean-scalp-hair-rejuvenation.html" class="font-body text-sm text-charcoal/70 hover:text-taupe transition-colors py-1 min-h-[40px] flex items-center">Korean Scalp &amp; Hair Rejuvenation</a>
                         </div>
 

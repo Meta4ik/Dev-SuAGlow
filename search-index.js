@@ -1873,6 +1873,102 @@ const SEARCH_INDEX = [
     "snippet": "K-Beauty Medspa • Carrollton HQ All treatments at SUA GLOW are performed under medical oversight. Results are individualized based on patient goals and assessme..."
   },
   {
+    "url": "pico-majesty.html#hero",
+    "title": "Meet Pico Majesty",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "Korean-engineered 250-picosecond laser technology by Wontech designed to shatter stubborn pigmentation, refine pores and acne scars, stimulate natural collagen, and clear unwanted tattoos with minimal thermal impact. Now part of our Seoul-inspired medical aesthetics suite at SUA Glow in Carrollton, serving Dallas-Fort Worth patients seeking luminous, glass-skin clarity without extended downtime.",
+    "snippet": "Korean-engineered 250-picosecond laser technology by Wontech designed to shatter stubborn pigmentation, refine pores and acne scars, stimulate natural collagen,..."
+  },
+  {
+    "url": "pico-majesty.html#philosophy",
+    "title": "Seoul-Level Pigment Clarity.Without Aggressive Downtime.",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "Seoul-Inspired Clarity Luminous, Glass-Skin Radiance Korean skincare redefined radiant skin around the coveted “glass skin” aesthetic—treatments that work with your skin rather than stripping or overheating it. At SUA Glow Med Spa in Carrollton, Wontech's Pico Majesty was selected because modern laser rejuvenation shouldn't require weeks of peeling or thermal trauma. By delivering ultra-short 250-picosecond pulses, Pico Majesty relies on precision photoacoustic pressure rather than excess heat to clear unwanted pigment and awaken collagen from within. Our Strategy for Skin Clarity Focuses on: Because in Seoul: luminous, even-toned skin starts with precision—not harsh heat.",
+    "snippet": "Seoul-Inspired Clarity Luminous, Glass-Skin Radiance Korean skincare redefined radiant skin around the coveted “glass skin” aesthetic—treatments that work with ..."
+  },
+  {
+    "url": "pico-majesty.html#seoul-inspired",
+    "title": "250-PicosecondPrecision Clearing.",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "Each pulse lasts just 250 trillionths of a second—creating a powerful photoacoustic shattering effect that breaks pigment and tattoo ink into microscopic particles while triggering deep collagen renewal without breaking the skin surface. Quick Facts 250 ps Pulse Duration ~30 Min Quick Sessions Minimal Downtime",
+    "snippet": "Each pulse lasts just 250 trillionths of a second—creating a powerful photoacoustic shattering effect that breaks pigment and tattoo ink into microscopic partic..."
+  },
+  {
+    "url": "pico-majesty.html#other-technologies",
+    "title": "Every laser has strengths.We chose the one that fits our philosophy.",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "Nanosecond Pulse Duration Greater Reliance on Thermal Energy Often Requires More Sessions for Ink Nanosecond Pulses Higher thermal dispersion into surrounding tissue OUR PERSPECTIVE Q-switched lasers paved the way for pigment and tattoo clearing. We selected Pico Majesty for its ultra-short 250-picosecond photoacoustic pulse, which shatters pigment finer with less heat and fewer sessions. Broadband Pulsed Light (Non-Laser) Targets Superficial Redness & Spots Limited on Melasma & Darker Skin Tones Broad-Spectrum Light Surface-level photothermal absorption OUR PERSPECTIVE IPL can be useful for superficial sun damage on lighter skin. We chose Pico Majesty because its targeted 1064 nm and 532 nm wavelengths safely address deeper pigment, melasma, and diverse skin tones without overheating. Surface-Breaking Thermal Resurfacing Intensive Textural & Wrinkle Renewal Longer Social Recovery & Peeling Surface Ablation Extended recovery with higher PIH risk OUR PERSPECTIVE Ablative resurfacing can require a week or more of downtime. Pico Majesty creates microscopic sub-surface stimulation to trigger collagen and smooth acne scars while keeping the outer skin barrier intact. Every laser protocol is customized based on: The best laser settings are the ones tailored to your skin—not a one-size-fits-all preset.",
+    "snippet": "Nanosecond Pulse Duration Greater Reliance on Thermal Energy Often Requires More Sessions for Ink Nanosecond Pulses Higher thermal dispersion into surrounding t..."
+  },
+  {
+    "url": "pico-majesty.html#why-we-chose",
+    "title": "Why We Chose Pico Majesty",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "Engineered by Wontech in Seoul, Korea, Pico Majesty is the world's first 250-picosecond laser platform—delivering faster treatments, higher peak power, and gentle precision aligned with SUA Glow's skin-health-first philosophy. Wontech's next-generation 250-picosecond laser for pigment clearing, skin revitalization, and tattoo removal. Ultra-Short 250 Picosecond Pulse Duration Core 1064 nm / 532 nm Wavelengths (Multi-Wavelength Capable) Multiple Adjustable Spot Sizes & Up to 10 Hz Repetition Rate Photoacoustic Precision with Minimal Thermal Impact 45% Faster & Twice the Peak Power of Standard Pico Lasers Safe & Versatile Across All Skin Types with Minimal Downtime With multiple wavelength and handpiece options for pico-toning, pico-fractional resurfacing, and tattoo clearing, Pico Majesty lets us treat pigment, pores, scars, and ink with extraordinary speed and comfort—protecting surrounding healthy tissue for truly natural-looking radiance.",
+    "snippet": "Engineered by Wontech in Seoul, Korea, Pico Majesty is the world's first 250-picosecond laser platform—delivering faster treatments, higher peak power, and gent..."
+  },
+  {
+    "url": "pico-majesty.html#treatment-zones",
+    "title": "One Device.Multiple Treatment Zones.",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "Pico Majesty delivers customizable wavelengths and spot sizes to address pigmentation, enlarged pores, acne scars, fine lines, and overall tone across the face, neck, hands, and body. Explore key facial zones below. Clear sunspots, uneven tone, and fine surface texture for smoother clarity. Gentle toning to brighten dullness and soften fine lines around the eyes. Target melasma, freckles, sun damage, acne scars, and enlarged pores. Fade photoaging spots and stimulate collagen for more uniform tone. Address age spots (lentigines) and brighten sun-exposed upper facial zones. Pico-fractional collagen stimulation to refine pores and soften fine lines. Smooth post-acne scarring and fade post-inflammatory hyperpigmentation. Clear lingering blemish marks and restore balanced, luminous skin texture. Common Concerns We Address",
+    "snippet": "Pico Majesty delivers customizable wavelengths and spot sizes to address pigmentation, enlarged pores, acne scars, fine lines, and overall tone across the face,..."
+  },
+  {
+    "url": "pico-majesty.html",
+    "title": "Seoul's Next Generation of Picosecond Laser. Now in Dallas.",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "Engineered in Seoul by Wontech—the same Korean medical laser innovator behind Oligio X—Pico Majesty brings 250-picosecond precision to SUA Glow in Carrollton. By combining ultra-fast picosecond pulses with versatile wavelengths and specialized handpieces, Pico Majesty addresses pigment, melasma, acne scars, enlarged pores, and stubborn multi-color tattoos in quick, comfortable ~30-minute visits with minimal recovery time. Not more heat. Smarter photoacoustic precision. SUA Glow Med Spa • Carrollton Korean-Engineered Wontech Technology in DFW",
+    "snippet": "Engineered in Seoul by Wontech—the same Korean medical laser innovator behind Oligio X—Pico Majesty brings 250-picosecond precision to SUA Glow in Carrollton. B..."
+  },
+  {
+    "url": "pico-majesty.html#clinical-cases",
+    "title": "Three Signature Pathways",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "Pigment Clearing • Glass Skin • Tattoo Removal 1064 nm / 532 nm Precision Targets sunspots, age spots (lentigines), freckles, melasma, and post-inflammatory hyperpigmentation by shattering melanin into microscopic dust cleared naturally by your body. Sub-Surface Collagen Renewal Creates precise microscopic stimulation deep within the dermis to awaken natural collagen and elastin—refining enlarged pores, fine lines, and acne scars without damaging the surface. Stubborn & Multi-Color Ink Ultra-fast 250-picosecond pulses break down even resistant ink colors—including blues, greens, and pastels—requiring fewer, more comfortable sessions than traditional lasers.",
+    "snippet": "Pigment Clearing • Glass Skin • Tattoo Removal 1064 nm / 532 nm Precision Targets sunspots, age spots (lentigines), freckles, melasma, and post-inflammatory hyp..."
+  },
+  {
+    "url": "pico-majesty.html#post-treatment-guide",
+    "title": "WHAT TO EXPECT AFTER TREATMENT",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "Sessions typically take around 30 minutes. Expect mild redness or gentle warmth that usually settles within hours, allowing most patients to return to daily activities quickly. Targeted sunspots and pigmented lesions may temporarily darken before naturally flaking or fading away, revealing brighter, more even-toned skin. Natural collagen and elastin remodeling continues beneath the surface, progressively smoothing fine lines, acne scars, and enlarged pores. Depending on whether you are targeting melasma, skin revitalization, acne scars, or tattoo ink, a personalized series with periodic maintenance keeps skin luminous and clear. Ideal for individuals seeking non-invasive improvement of sunspots, age spots, melasma, freckles, post-inflammatory hyperpigmentation, enlarged pores, acne scars, fine lines, dullness, or unwanted tattoos—across all skin types with minimal downtime. Pregnancy, active skin infections, recent intense sunburn, photosensitizing medications, or certain medical conditions. Pairs seamlessly with Oligio X RF Lifting, LDM Water Drop Lifting, Korean skin boosters, Exoblanc exosomes, and glass skin facials.",
+    "snippet": "Sessions typically take around 30 minutes. Expect mild redness or gentle warmth that usually settles within hours, allowing most patients to return to daily act..."
+  },
+  {
+    "url": "pico-majesty.html#faq",
+    "title": "Pico Majesty FAQs",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "Pico Majesty is a non-invasive, Korean-engineered picosecond laser platform developed by Wontech. As the world's first 250-picosecond laser, it treats pigmentation, melasma, acne scars, enlarged pores, fine lines, and unwanted tattoos with minimal thermal impact and minimal downtime. Unlike traditional lasers that rely primarily on heat, Pico Majesty delivers ultra-short pulses lasting 250 trillionths of a second. This creates a rapid photoacoustic pressure effect that shatters pigment and ink into tiny particles your body naturally clears, while stimulating deep collagen and elastin without damaging surrounding skin. Pico Majesty addresses sunspots, age spots (lentigines), melasma, freckles, post-inflammatory hyperpigmentation (PIH), acne scars, enlarged pores, uneven texture, fine lines, dullness, and multi-color tattoo ink. Yes. Because its ultra-short 250-picosecond pulses shatter ink more finely with less heat damage, Pico Majesty is effective even on stubborn colors like blues, greens, and pastels—often requiring fewer sessions and less discomfort than traditional nanosecond tattoo lasers. Yes. Pico Majesty was engineered in South Korea with minimal thermal diffusion, making it a low-risk, versatile option across diverse skin types when customized by an experienced medical provider. Every treatment is tailored during your consultation. Most skin rejuvenation and tattoo removal sessions take approximately 30 minutes, depending on the treatment area and customized protocol. Downtime is minimal compared to traditional resurfacing lasers. Most patients experience mild, temporary redness or warmth for a few hours and return to normal routines quickly with diligent SPF protection. The number of sessions depends on your goals—such as brightening melasma, smoothing acne scars, or clearing multi-layered tattoo ink. Your provider will design a personalized plan during your consultation. Yes. Combining Pico Majesty for tone and texture with Oligio X RF Lifting for structural firmness—or soothing LDM Water Drop Lifting and Korean skin boosters—is a signature Korean dermatology approach for comprehensive glass-skin results. SUA GLOW Med Spa in Carrollton offers Korean-inspired Pico Majesty laser treatments for patients across Dallas, Plano, Frisco, Coppell, Irving, Southlake, Grapevine, Richardson, Addison, and Fort Worth.",
+    "snippet": "Pico Majesty is a non-invasive, Korean-engineered picosecond laser platform developed by Wontech. As the world's first 250-picosecond laser, it treats pigmentat..."
+  },
+  {
+    "url": "pico-majesty.html",
+    "title": "Pico Majesty Laser Dallas",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "Pico Majesty laser treatment recommendations at SUA GLOW are individualized based on patient skin type, pigmentation depth, goals, medical history, and clinical assessment pursuant to supervising physician-approved protocols and applicable Texas regulations. Treatment results vary by individual. No outcome can be guaranteed.",
+    "snippet": "Pico Majesty laser treatment recommendations at SUA GLOW are individualized based on patient skin type, pigmentation depth, goals, medical history, and clinical..."
+  },
+  {
+    "url": "pico-majesty.html#final-consultation-cta",
+    "title": "Clear from within.Refine. Illuminate.Very Seoul.",
+    "pageTitle": "Pico Majesty Laser Dallas",
+    "category": "Korean Aesthetic Philosophy",
+    "content": "K-Beauty Medspa • Carrollton HQ",
+    "snippet": "K-Beauty Medspa • Carrollton HQ"
+  },
+  {
     "url": "press-media.html#final-consultation-cta",
     "title": "K-Beauty doesn't chase trends.It builds better skin.",
     "pageTitle": "Press & Media",
