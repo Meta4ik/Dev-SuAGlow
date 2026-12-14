@@ -18,6 +18,7 @@ bak
 *.xlsx
 *.docx
 *.pdf
+!assets/business-cards/sua-glow-business-cards-2026-12-14.pdf
 *.md
 *.txt
 !sitemap.xml
