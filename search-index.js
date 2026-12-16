@@ -1901,8 +1901,8 @@ const SEARCH_INDEX = [
     "title": "Every laser has strengths.We chose the one that fits our philosophy.",
     "pageTitle": "Pico Majesty Laser Dallas",
     "category": "Korean Aesthetic Philosophy",
-    "content": "Nanosecond Pulse Duration Greater Reliance on Thermal Energy Often Requires More Sessions for Ink Nanosecond Pulses Higher thermal dispersion into surrounding tissue OUR PERSPECTIVE Q-switched lasers paved the way for pigment and tattoo clearing. We selected Pico Majesty for its ultra-short 250-picosecond photoacoustic pulse, which shatters pigment finer with less heat and fewer sessions. Broadband Pulsed Light (Non-Laser) Targets Superficial Redness & Spots Limited on Melasma & Darker Skin Tones Broad-Spectrum Light Surface-level photothermal absorption OUR PERSPECTIVE IPL can be useful for superficial sun damage on lighter skin. We chose Pico Majesty because its targeted 1064 nm and 532 nm wavelengths safely address deeper pigment, melasma, and diverse skin tones without overheating. Surface-Breaking Thermal Resurfacing Intensive Textural & Wrinkle Renewal Longer Social Recovery & Peeling Surface Ablation Extended recovery with higher PIH risk OUR PERSPECTIVE Ablative resurfacing can require a week or more of downtime. Pico Majesty creates microscopic sub-surface stimulation to trigger collagen and smooth acne scars while keeping the outer skin barrier intact. Every laser protocol is customized based on: The best laser settings are the ones tailored to your skin—not a one-size-fits-all preset.",
-    "snippet": "Nanosecond Pulse Duration Greater Reliance on Thermal Energy Often Requires More Sessions for Ink Nanosecond Pulses Higher thermal dispersion into surrounding t..."
+    "content": "Nanosecond Pulse Duration Greater Reliance on Thermal Energy Often Requires More Sessions for Ink OUR PERSPECTIVE Q-switched lasers paved the way for pigment and tattoo clearing. We selected Pico Majesty for its ultra-short 250-picosecond photoacoustic pulse, which shatters pigment finer with less heat and fewer sessions. Broadband Pulsed Light (Non-Laser) Targets Superficial Redness & Spots Limited on Melasma & Darker Skin Tones OUR PERSPECTIVE IPL can be useful for superficial sun damage on lighter skin. We chose Pico Majesty because its targeted 1064 nm and 532 nm wavelengths safely address deeper pigment, melasma, and diverse skin tones without overheating. Surface-Breaking Thermal Resurfacing Intensive Textural & Wrinkle Renewal Longer Social Recovery & Peeling OUR PERSPECTIVE Ablative resurfacing can require a week or more of downtime. Pico Majesty creates microscopic sub-surface stimulation to trigger collagen and smooth acne scars while keeping the outer skin barrier intact. Every laser protocol is customized based on: The best laser settings are the ones tailored to your skin—not a one-size-fits-all preset.",
+    "snippet": "Nanosecond Pulse Duration Greater Reliance on Thermal Energy Often Requires More Sessions for Ink OUR PERSPECTIVE Q-switched lasers paved the way for pigment an..."
   },
   {
     "url": "pico-majesty.html#why-we-chose",
@@ -1933,8 +1933,8 @@ const SEARCH_INDEX = [
     "title": "Three Signature Pathways",
     "pageTitle": "Pico Majesty Laser Dallas",
     "category": "Korean Aesthetic Philosophy",
-    "content": "Pigment Clearing • Glass Skin • Tattoo Removal 1064 nm / 532 nm Precision Targets sunspots, age spots (lentigines), freckles, melasma, and post-inflammatory hyperpigmentation by shattering melanin into microscopic dust cleared naturally by your body. Sub-Surface Collagen Renewal Creates precise microscopic stimulation deep within the dermis to awaken natural collagen and elastin—refining enlarged pores, fine lines, and acne scars without damaging the surface. Stubborn & Multi-Color Ink Ultra-fast 250-picosecond pulses break down even resistant ink colors—including blues, greens, and pastels—requiring fewer, more comfortable sessions than traditional lasers.",
-    "snippet": "Pigment Clearing • Glass Skin • Tattoo Removal 1064 nm / 532 nm Precision Targets sunspots, age spots (lentigines), freckles, melasma, and post-inflammatory hyp..."
+    "content": "Pigment Clearing • Glass Skin • Tattoo Removal Targets sunspots, age spots (lentigines), freckles, melasma, and post-inflammatory hyperpigmentation by shattering melanin into microscopic particles cleared naturally by your body. Creates precise microscopic stimulation deep within the dermis to awaken natural collagen and elastin—refining enlarged pores, fine lines, and acne scars without damaging the surface. Ultra-fast 250-picosecond pulses break down even resistant ink colors—including blues, greens, and pastels—requiring fewer, more comfortable sessions than traditional lasers.",
+    "snippet": "Pigment Clearing • Glass Skin • Tattoo Removal Targets sunspots, age spots (lentigines), freckles, melasma, and post-inflammatory hyperpigmentation by shatterin..."
   },
   {
     "url": "pico-majesty.html#post-treatment-guide",
@@ -2573,15 +2573,15 @@ const SEARCH_INDEX = [
     "title": "KOREAN SKINCARE. SEOUL SCIENCE. YOUR DAILY GLOW.",
     "pageTitle": "Korean Medical Skincare Collections",
     "category": "pH Balanced",
-    "content": "Beyond the treatment. Beautiful skin begins at home. Discover three thoughtfully curated Korean skincare collections—Exoblanc, Rejuran MEDI, and Pharmesthetic. Our curated collection was selected to support hydration, skin barrier health, and a smoother, more radiant-looking complexion. Because your skin deserves more than a one-size-fits-all routine.",
-    "snippet": "Beyond the treatment. Beautiful skin begins at home. Discover three thoughtfully curated Korean skincare collections—Exoblanc, Rejuran MEDI, and Pharmesthetic. ..."
+    "content": "Beyond the treatment. Beautiful skin begins at home. Discover four thoughtfully curated Korean skincare collections—Exoblanc, Rejuran MEDI, Pharmesthetic, and OxygenCeuticals. Our curated collection was selected to support hydration, skin barrier health, and a smoother, more radiant-looking complexion. Because your skin deserves more than a one-size-fits-all routine.",
+    "snippet": "Beyond the treatment. Beautiful skin begins at home. Discover four thoughtfully curated Korean skincare collections—Exoblanc, Rejuran MEDI, Pharmesthetic, and O..."
   },
   {
     "url": "skincare-products.html",
     "title": "Relief Bubble Cleanser",
     "pageTitle": "Korean Medical Skincare Collections",
     "category": "pH Balanced",
-    "content": "Your daily dose of Seoul science for skin barrier renewal. Cellular regenerative bio-signaling for optimal skin resilience. Specialized formulations targeting severe barrier damage and sensitivity. Try searching for other ingredients like \"Exosome\", \"PDRN\", \"Peptides\", or \"Moisturizer\".",
+    "content": "Your daily dose of Seoul science for skin barrier renewal. Cellular regenerative bio-signaling for optimal skin resilience. Specialized formulations targeting severe barrier damage and sensitivity. Breathe life into your skin with Korean clinical barrier care. Try searching for other ingredients like \"Exosome\", \"PDRN\", \"Peptides\", or \"Moisturizer\".",
     "snippet": "Your daily dose of Seoul science for skin barrier renewal. Cellular regenerative bio-signaling for optimal skin resilience. Specialized formulations targeting s..."
   },
   {
@@ -2589,12 +2589,12 @@ const SEARCH_INDEX = [
     "title": "KOREAN SKINCARE. SEOUL SCIENCE. YOUR DAILY GLOW.",
     "pageTitle": "Korean Medical Skincare Collections",
     "category": "pH Balanced",
-    "content": "Beyond the treatment. Beautiful skin begins at home. Discover three thoughtfully curated Korean skincare collections—Exoblanc, Rejuran MEDI, and Pharmesthetic. Our curated collection was selected to support hydration, skin barrier health, and a smoother, more radiant-looking complexion. Because your skin deserves more than a one-size-fits-all routine.",
-    "snippet": "Beyond the treatment. Beautiful skin begins at home. Discover three thoughtfully curated Korean skincare collections—Exoblanc, Rejuran MEDI, and Pharmesthetic. ..."
+    "content": "Beyond the treatment. Beautiful skin begins at home. Discover four thoughtfully curated Korean skincare collections—Exoblanc, Rejuran MEDI, Pharmesthetic, and OxygenCeuticals. Our curated collection was selected to support hydration, skin barrier health, and a smoother, more radiant-looking complexion. Because your skin deserves more than a one-size-fits-all routine.",
+    "snippet": "Beyond the treatment. Beautiful skin begins at home. Discover four thoughtfully curated Korean skincare collections—Exoblanc, Rejuran MEDI, Pharmesthetic, and O..."
   },
   {
     "url": "skincare-products.html#skincare-edit",
-    "title": "Three Collections. One Skin-First Philosophy.",
+    "title": "Four Collections. One Skin-First Philosophy.",
     "pageTitle": "Korean Medical Skincare Collections",
     "category": "pH Balanced",
     "content": "Korean skincare isn't about using more products. It's about finding the right formulations for your skin. Give your skin barrier some love. Korean skincare focused on moisture, skin comfort, and healthy-looking skin.",
@@ -2625,6 +2625,14 @@ const SEARCH_INDEX = [
     "snippet": "Advanced care. Your skin's next chapter. Specialized Korean home-care formulations incorporated into a routine with individualized guidance. Directly curated cl..."
   },
   {
+    "url": "skincare-products.html#line-oxygenceuticals",
+    "title": "OxygenCeuticals",
+    "pageTitle": "Korean Medical Skincare Collections",
+    "category": "pH Balanced",
+    "content": "Breathe life into your skin. Trusted by Korean dermatology clinics and aesthetic specialists worldwide, OxygenCeuticals delivers pure oxygen-infused clinical formulations designed to calm reactive skin, accelerate post-procedure recovery, and restore lasting moisture barrier resilience. Lightweight barrier-protective moisturizer designed to calm ultra-sensitive, dry, and atopic-prone skin. Patch-tested for gentle daily recovery, it seals in hydration and helps relieve visible redness and irritation. Concentrated barrier-recovery ampoule fluid that deeply nourishes compromised skin, supports dermal elasticity, and softens fine lines while reinforcing lasting moisture retention. Targeted two-step barrier restoration kit pairing Skin Barrier Fluid (30 mL) and Skin Barrier Ato Cream (20 mL). Formulated to calm sensitized or post-treatment skin, lock in lasting hydration, and strengthen skin resilience. Soothing clinical moisturizer formulated for reactive, redness-prone, and blemished skin. Helps calm visible inflammation, relieve tightness and discomfort, and fortify a compromised moisture barrier. Refreshing hyaluronic acid serum that forms a breathable protective moisture veil, plumping dehydrated skin and soothing sensitivity without heaviness for both dry and oily complexions. Alcohol-free botanical water toner that gently sweeps away excess sebum and dead surface cells, restores optimal skin pH, refines pores, and calms oily or blemish-prone skin. Essence-type hydrating toner crafted for dry, rough, or mature skin. Infuses immediate moisture, softens uneven texture, and provides antioxidant support for a supple, radiant finish. Daily oxygen-rich foaming cleanser that lifts makeup, excess sebum, and deep pore impurities while keeping skin calm and comfortable without over-drying. Ideal for oily and congestion-prone skin. Gentle pH 5.0 sub-acid foaming cleanser designed for sensitive and troubled skin. Lifts daily impurities and dead surface cells while preserving natural moisture balance and soothing irritation.",
+    "snippet": "Breathe life into your skin. Trusted by Korean dermatology clinics and aesthetic specialists worldwide, OxygenCeuticals delivers pure oxygen-infused clinical fo..."
+  },
+  {
     "url": "skincare-products.html",
     "title": "Why Medical-Grade Matters",
     "pageTitle": "Korean Medical Skincare Collections",
@@ -2637,7 +2645,7 @@ const SEARCH_INDEX = [
     "title": "Frequently Asked Questions",
     "pageTitle": "Korean Medical Skincare Collections",
     "category": "pH Balanced",
-    "content": "Per our medical delegation agreements and clinical guidelines established by our supervising physician Dr. Adam Yang and PA-C Sophia Yang, medical-grade lines like REJURAN® MEDI, Exoblanc, and Pharmesthetic feature bioactive concentrations that require provider oversight. We prescribe these during your in-office consultation or appointment to guarantee safety and maximize your clinical results. Yes! You are welcome to book a dedicated skincare consultation with Sophia Yang, PA-C. We will perform an assessment (or Aura 3D digital skin analysis) and curate your optimal home-care regimen. Clinical treatments stimulate neocollagenesis and cell turnover. Applying medical-grade c-PDRN®, exosomes, and barrier peptides at home supplies the raw cellular nutrients required for accelerated healing, extending the longevity and radiance of your results.",
+    "content": "Per our medical delegation agreements and clinical guidelines established by our supervising physician Dr. Adam Yang and PA-C Sophia Yang, medical-grade lines like REJURAN® MEDI, Exoblanc, Pharmesthetic, and OxygenCeuticals feature bioactive concentrations that require provider oversight. We prescribe these during your in-office consultation or appointment to guarantee safety and maximize your clinical results. Yes! You are welcome to book a dedicated skincare consultation with Sophia Yang, PA-C. We will perform an assessment (or Aura 3D digital skin analysis) and curate your optimal home-care regimen. Clinical treatments stimulate neocollagenesis and cell turnover. Applying medical-grade c-PDRN®, exosomes, and barrier peptides at home supplies the raw cellular nutrients required for accelerated healing, extending the longevity and radiance of your results.",
     "snippet": "Per our medical delegation agreements and clinical guidelines established by our supervising physician Dr. Adam Yang and PA-C Sophia Yang, medical-grade lines l..."
   },
   {
