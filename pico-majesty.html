@@ -217,8 +217,12 @@
                         </ul>
 
                         <!-- Technology Mechanism Graphic -->
-                        <div class="my-4 h-48 relative flex items-center justify-center rounded-2xl bg-off-white/80 border border-light-gray/40 overflow-hidden group shadow-inner">
+                        <div data-lightbox-group="tech" data-lightbox-title="Q-Switched Lasers — Nanosecond Pulse Mechanism" data-lightbox-caption="Q-switched lasers paved the way for pigment and tattoo clearing. We selected Pico Majesty for its ultra-short 250-picosecond photoacoustic pulse, which shatters pigment finer with less heat and fewer sessions." role="button" tabindex="0" aria-label="Enlarge Q-Switched Nanosecond Laser Mechanism illustration" class="clinical-lightbox-trigger my-4 h-48 relative flex items-center justify-center rounded-2xl bg-off-white/80 border border-light-gray/40 hover:border-warm-gold/50 overflow-hidden group shadow-inner cursor-brand-zoom-in transition-all duration-300">
                             <img src="assets/pico-majesty/compare-qswitched.jpg" alt="Q-Switched Nanosecond Laser Mechanism" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-near-black/75 backdrop-blur-md border border-white/15 text-white text-[9px] uppercase tracking-wider font-medium flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <i data-lucide="maximize-2" class="w-3 h-3 text-warm-gold"></i>
+                                <span>Enlarge</span>
+                            </div>
                         </div>
                     </div>
                     <div class="pt-6 border-t border-light-gray/40">
@@ -252,8 +256,12 @@
                         </ul>
 
                         <!-- Technology Mechanism Graphic -->
-                        <div class="my-4 h-48 relative flex items-center justify-center rounded-2xl bg-off-white/80 border border-light-gray/40 overflow-hidden group shadow-inner">
+                        <div data-lightbox-group="tech" data-lightbox-title="IPL / Photofacials — Broad-Spectrum Light Mechanism" data-lightbox-caption="IPL can be useful for superficial sun damage on lighter skin. We chose Pico Majesty because its targeted 1064 nm and 532 nm wavelengths safely address deeper pigment, melasma, and diverse skin tones without overheating." role="button" tabindex="0" aria-label="Enlarge IPL Broadband Pulsed Light Mechanism illustration" class="clinical-lightbox-trigger my-4 h-48 relative flex items-center justify-center rounded-2xl bg-off-white/80 border border-light-gray/40 hover:border-warm-gold/50 overflow-hidden group shadow-inner cursor-brand-zoom-in transition-all duration-300">
                             <img src="assets/pico-majesty/compare-ipl.jpg" alt="IPL Broadband Pulsed Light Mechanism" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-near-black/75 backdrop-blur-md border border-white/15 text-white text-[9px] uppercase tracking-wider font-medium flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <i data-lucide="maximize-2" class="w-3 h-3 text-warm-gold"></i>
+                                <span>Enlarge</span>
+                            </div>
                         </div>
                     </div>
                     <div class="pt-6 border-t border-light-gray/40">
@@ -287,8 +295,12 @@
                         </ul>
 
                         <!-- Technology Mechanism Graphic -->
-                        <div class="my-4 h-48 relative flex items-center justify-center rounded-2xl bg-off-white/80 border border-light-gray/40 overflow-hidden group shadow-inner">
+                        <div data-lightbox-group="tech" data-lightbox-title="Ablative / CO2 Lasers — Fractional Resurfacing Mechanism" data-lightbox-caption="Ablative resurfacing can require a week or more of downtime. Pico Majesty creates microscopic sub-surface stimulation to trigger collagen and smooth acne scars while keeping the outer skin barrier intact." role="button" tabindex="0" aria-label="Enlarge Fractional Ablative CO2 Laser Mechanism illustration" class="clinical-lightbox-trigger my-4 h-48 relative flex items-center justify-center rounded-2xl bg-off-white/80 border border-light-gray/40 hover:border-warm-gold/50 overflow-hidden group shadow-inner cursor-brand-zoom-in transition-all duration-300">
                             <img src="assets/pico-majesty/compare-ablative.jpg" alt="Fractional Ablative CO2 Laser Mechanism" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-near-black/75 backdrop-blur-md border border-white/15 text-white text-[9px] uppercase tracking-wider font-medium flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <i data-lucide="maximize-2" class="w-3 h-3 text-warm-gold"></i>
+                                <span>Enlarge</span>
+                            </div>
                         </div>
                     </div>
                     <div class="pt-6 border-t border-light-gray/40">
@@ -993,31 +1005,45 @@
 
                 if (!modal || !triggers.length) return;
 
-                const items = triggers.map((card) => {
-                    const img = card.querySelector('img');
-                    const h4 = card.querySelector('h4');
-                    const p = card.querySelector('p');
-                    return {
+                const groups = {};
+                triggers.forEach((el) => {
+                    const groupName = el.getAttribute('data-lightbox-group') || 'clinical';
+                    if (!groups[groupName]) groups[groupName] = [];
+                    const img = el.querySelector('img');
+                    const h4 = el.querySelector('h4');
+                    const p = el.querySelector('p');
+                    const idx = groups[groupName].length;
+                    groups[groupName].push({
                         src: img ? img.getAttribute('src') : '',
                         alt: img ? img.getAttribute('alt') : '',
-                        title: h4 ? h4.textContent.trim() : '',
-                        caption: p ? p.textContent.trim() : ''
-                    };
+                        title: el.getAttribute('data-lightbox-title') || (h4 ? h4.textContent.trim() : ''),
+                        caption: el.getAttribute('data-lightbox-caption') || (p ? p.textContent.trim() : '')
+                    });
+                    el.addEventListener('click', () => openLightbox(groupName, idx));
+                    el.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openLightbox(groupName, idx);
+                        }
+                    });
                 });
 
+                let activeItems = groups['clinical'] || [];
                 let currentIndex = 0;
 
                 function renderSlide(idx) {
-                    currentIndex = (idx + items.length) % items.length;
-                    const item = items[currentIndex];
+                    if (!activeItems.length) return;
+                    currentIndex = (idx + activeItems.length) % activeItems.length;
+                    const item = activeItems[currentIndex];
                     imgEl.src = item.src;
                     imgEl.alt = item.alt;
                     titleEl.textContent = item.title;
                     captionEl.textContent = item.caption;
-                    counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+                    counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(activeItems.length).padStart(2, '0')}`;
                 }
 
-                function openLightbox(idx) {
+                function openLightbox(groupName, idx) {
+                    activeItems = groups[groupName] || [];
                     renderSlide(idx);
                     modal.classList.remove('hidden');
                     modal.classList.add('flex');
@@ -1041,16 +1067,6 @@
                         modal.classList.remove('flex');
                     }, 280);
                 }
-
-                triggers.forEach((card, i) => {
-                    card.addEventListener('click', () => openLightbox(i));
-                    card.addEventListener('keydown', (e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            openLightbox(i);
-                        }
-                    });
-                });
 
                 closeBtn.addEventListener('click', closeLightbox);
                 prevBtn.addEventListener('click', (e) => {
