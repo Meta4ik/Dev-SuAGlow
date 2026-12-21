@@ -2,13 +2,13 @@
 // SUA Glow Footer Content
 const _SUA_FOOTER_BIZ = (typeof window !== 'undefined' && window.SUA_BUSINESS_CONFIG) || {
     address: {
-        street: '1428 W Hebron Pkwy, Suite 130',
+        street: '1428 W Hebron Pkwy, Suite 120',
         cityStateZip: 'Carrollton, TX 75010'
     },
     phone: '972-665-8737',
     maps: {
-        embedUrl: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s1428+W+Hebron+Pkwy,+Suite+130,+Carrollton,+TX+75010',
-        directionsUrl: 'https://www.google.com/maps/search/?api=1&query=1428+W+Hebron+Pkwy,+Suite+130,+Carrollton,+TX+75010'
+        embedUrl: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s1428+W+Hebron+Pkwy,+Suite+120,+Carrollton,+TX+75010',
+        directionsUrl: 'https://www.google.com/maps/search/?api=1&query=1428+W+Hebron+Pkwy,+Suite+120,+Carrollton,+TX+75010'
     }
 };
 
@@ -21,7 +21,7 @@ const FOOTER_HTML = `
             <div class="col-span-1 md:col-span-2 flex flex-col h-full">
                 <h4 class="heading-wide text-xs tracking-[0.3em] mb-6 opacity-40">Location</h4>
                 <div class="w-full grow min-h-[200px] rounded-lg overflow-hidden border border-white/10 opacity-80 hover:opacity-100 transition-opacity">
-                    <iframe src="${_SUA_FOOTER_BIZ.maps.embedUrl}" title="SUA GLOW Location Map — 1428 W Hebron Pkwy, Suite 130, Carrollton, TX 75010" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <iframe src="${_SUA_FOOTER_BIZ.maps.embedUrl}" title="SUA GLOW Location Map — 1428 W Hebron Pkwy, Suite 120, Carrollton, TX 75010" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
             <div>

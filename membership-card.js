@@ -99,7 +99,7 @@
               <div class="holo-back-legal">
                 <strong>The SUA Glow Glass Skin Method™ VIP Pass</strong><br>
                 Valid for monthly all-inclusive 5-layer Glass Skin Ritual.<br>
-                ${(typeof window !== 'undefined' && window.SUA_BUSINESS_CONFIG && window.SUA_BUSINESS_CONFIG.address && window.SUA_BUSINESS_CONFIG.address.full) || '1428 W Hebron Pkwy, Suite 130, Carrollton, TX 75010'}<br>
+                ${(typeof window !== 'undefined' && window.SUA_BUSINESS_CONFIG && window.SUA_BUSINESS_CONFIG.address && window.SUA_BUSINESS_CONFIG.address.full) || '1428 W Hebron Pkwy, Suite 120, Carrollton, TX 75010'}<br>
                 Concierge Hotline: (972) 665-8737 • suaglow.com
               </div>
 

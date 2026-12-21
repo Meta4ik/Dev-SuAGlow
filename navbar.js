@@ -1,9 +1,9 @@
 // SUA Glow Navigation Content
 const _SUA_BIZ = (typeof window !== 'undefined' && window.SUA_BUSINESS_CONFIG) || {
-    address: { full: '1428 W Hebron Pkwy, Suite 130, Carrollton, TX 75010' },
+    address: { full: '1428 W Hebron Pkwy, Suite 120, Carrollton, TX 75010' },
     phone: '972-665-8737',
     maps: {
-        directionsUrl: 'https://www.google.com/maps/search/?api=1&query=1428+W+Hebron+Pkwy,+Suite+130,+Carrollton,+TX+75010'
+        directionsUrl: 'https://www.google.com/maps/search/?api=1&query=1428+W+Hebron+Pkwy,+Suite+120,+Carrollton,+TX+75010'
     }
 };
 
