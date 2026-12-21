@@ -1,12 +1,20 @@
 // SUA Glow Navigation Content
+const _SUA_BIZ = (typeof window !== 'undefined' && window.SUA_BUSINESS_CONFIG) || {
+    address: { full: '1428 W Hebron Pkwy, Suite 130, Carrollton, TX 75010' },
+    phone: '972-665-8737',
+    maps: {
+        directionsUrl: 'https://www.google.com/maps/search/?api=1&query=1428+W+Hebron+Pkwy,+Suite+130,+Carrollton,+TX+75010'
+    }
+};
+
 const NAVBAR_HTML = `<!-- Navigation -->
 <nav id="navbar" class="group/nav fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
     <!-- Top Bar -->
     <div id="nav-topbar" class="bg-charcoal text-white/80 py-2 border-b border-white/10 transition-all duration-300">
         <div class="max-w-[1440px] mx-auto px-4 md:px-12 flex justify-center md:justify-between items-center text-[10px] tracking-[0.2em] uppercase font-body gap-4">
             <div class="hidden md:flex items-center flex-1">
-                <a href="https://www.google.com/maps/place/SUA+Glow/@33.0227643,-96.9350266,17z/data=!3m1!4b1!4m6!3m5!1s0x8d14611a2aa39e01:0xd81ab189a5840191!8m2!3d33.0227643!4d-96.9324517!16s%2Fg%2F11mlsqzn2f?entry=ttu&g_ep=EgoyMDI2MDIyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="hover:text-white transition-colors flex items-center gap-2">
-                    <i data-lucide="map-pin" class="w-3 h-3"></i> <span class="hidden lg:inline">4116 State Highway 121, Suite 120, Office O, Carrollton, TX 75010</span><span class="inline lg:hidden">Carrollton, TX</span>
+                <a href="${_SUA_BIZ.maps.directionsUrl}" target="_blank" class="hover:text-white transition-colors flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-3 h-3"></i> <span class="hidden lg:inline">${_SUA_BIZ.address.full}</span><span class="inline lg:hidden">Carrollton, TX</span>
                 </a>
             </div>
 
