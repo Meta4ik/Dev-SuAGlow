@@ -357,7 +357,7 @@ const SEARCH_INDEX = [
     "title": "Book YourAppointment",
     "pageTitle": "Contact & Book",
     "category": "Spa Treatments",
-    "content": "Schedule online 24/7 through our booking portal. Choose your treatment, pick a time, and we'll handle the rest. New patients welcome — no referral needed. Online Booking Available 24/7 at our booking portal Call or Text 972-665-8737 Hours Mon – Fri 9:30 AM – 5:00 PM Saturday 9:30 AM – 12:30 PM Sunday Closed Location",
+    "content": "Schedule online 24/7 through our booking portal. Choose your treatment, pick a time, and we'll handle the rest. New patients welcome — no referral needed. Online Booking Available 24/7 at our booking portal Call or Text 972-665-8737 Hours Mon – Fri 9:30 AM – 5:00 PM Saturday 9:30 AM – 1:00 PM Sunday Closed Location",
     "snippet": "Schedule online 24/7 through our booking portal. Choose your treatment, pick a time, and we'll handle the rest. New patients welcome — no referral needed. Onlin..."
   },
   {

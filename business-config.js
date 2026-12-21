@@ -40,6 +40,15 @@ const SUA_BUSINESS_CONFIG = {
       'https://www.google.com/maps/place/?q=place_id:ChIJAZ6jKhphFI0RkQGEpYmxGtg',
     addressPlaceId: 'ChIJKVIQoYIvTIYRxtkUDBeZ1xU'
   },
+  hours: {
+    mondayToFriday: '9:30 AM – 5:00 PM',
+    saturday: '9:30 AM – 1:00 PM',
+    sunday: 'Closed',
+    schema: [
+      { dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:30', closes: '17:00' },
+      { dayOfWeek: 'Saturday', opens: '09:30', closes: '13:00' }
+    ]
+  },
   social: {
     instagram: 'https://www.instagram.com/suaglowkbeauty',
     facebook: 'https://www.facebook.com/suaglowkbeauty',
