@@ -1284,9 +1284,9 @@ function initFloatingActionBar() {
 }
 
 /**
- * Staging Floating Quick-Access Wrench
+ * Staging Floating Quick-Access Wrench & Bound Type Body-Font Switcher
  * Only displays in development / Vercel preview environments (never active on live production suaglow.com).
- * Injects a floating circle with a wrench icon linking directly to staging.html.
+ * Injects a Bound Type body-font toggle pill beside the floating wrench linking directly to staging.html.
  */
 function initStagingFloatingWidget() {
   if (document.getElementById('staging-floating-trigger')) return;
@@ -1306,38 +1306,324 @@ function initStagingFloatingWidget() {
     return;
   }
 
-  // Determine relative path to staging.html
+  // Determine relative path to staging.html and assets
   const isSubfolder = window.location.pathname.includes('/education/') || 
                       window.location.pathname.includes('/dev-tools/') || 
                       window.location.pathname.includes('/internal/');
   const stagingUrl = isSubfolder ? '../staging.html' : 'staging.html';
+  const boundCssUrl = window.location.protocol === 'file:'
+    ? (isSubfolder ? '../assets/fonts/bound-type/bound-type.css' : 'assets/fonts/bound-type/bound-type.css')
+    : '/assets/fonts/bound-type/bound-type.css';
+
+  const STORAGE_ENABLED_KEY = 'suaglow_staging_bound_enabled';
+  const STORAGE_FAMILY_KEY = 'suaglow_staging_bound_family';
+  const FAMILY_MAP = {
+    sans: {
+      label: 'Bound Sans',
+      stack: "'Bound Sans', system-ui, -apple-system, sans-serif",
+    },
+    humanist: {
+      label: 'Humanist',
+      stack: "'Bound Humanist Sans', system-ui, -apple-system, sans-serif",
+    },
+  };
+
+  function safeGetStorage(key, fallback) {
+    try {
+      const val = window.localStorage.getItem(key);
+      return val === null ? fallback : val;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function safeSetStorage(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (e) {
+      // Ignore storage errors (private browsing / restricted context)
+    }
+  }
+
+  function ensureBoundStylesheet() {
+    if (!document.getElementById('bound-type-staging-stylesheet')) {
+      const link = document.createElement('link');
+      link.id = 'bound-type-staging-stylesheet';
+      link.rel = 'stylesheet';
+      link.href = boundCssUrl;
+      document.head.appendChild(link);
+    }
+  }
+
+  // Inject self-contained styles so no Tailwind rebuild is required
+  if (!document.getElementById('staging-floating-tools-style')) {
+    const style = document.createElement('style');
+    style.id = 'staging-floating-tools-style';
+    style.textContent = `
+      #staging-floating-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      #staging-font-switcher {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 48px;
+        padding: 0 12px 0 14px;
+        border-radius: 9999px;
+        background: rgba(19, 22, 25, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(170, 152, 124, 0.45);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55), 0 0 16px rgba(170, 152, 124, 0.22);
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      }
+
+      #staging-font-switcher[data-active="true"] {
+        border-color: #AA987C;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(170, 152, 124, 0.45);
+      }
+
+      #staging-bound-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        color: #E5E0D8;
+        font-family: 'Montserrat', sans-serif !important;
+        line-height: 1;
+        outline: none;
+      }
+
+      #staging-bound-toggle:focus-visible {
+        outline: 2px solid #AA987C;
+        outline-offset: 4px;
+        border-radius: 9999px;
+      }
+
+      .staging-bound-aa {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #AA987C;
+        transition: color 0.2s ease;
+      }
+
+      #staging-font-switcher[data-active="true"] .staging-bound-aa {
+        color: #FFFFFF;
+      }
+
+      .staging-bound-track {
+        position: relative;
+        width: 34px;
+        height: 20px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(170, 152, 124, 0.4);
+        transition: background-color 0.22s ease, border-color 0.22s ease;
+        flex-shrink: 0;
+      }
+
+      #staging-bound-toggle[aria-checked="true"] .staging-bound-track {
+        background: #AA987C;
+        border-color: #C7B59A;
+      }
+
+      .staging-bound-thumb {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 14px;
+        height: 14px;
+        border-radius: 9999px;
+        background: #FFFFFF;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #staging-bound-toggle[aria-checked="true"] .staging-bound-thumb {
+        transform: translateX(14px);
+      }
+
+      #staging-bound-family {
+        display: none;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        background: rgba(170, 152, 124, 0.18);
+        border: 1px solid rgba(170, 152, 124, 0.45);
+        color: #F3EEE6;
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        cursor: pointer;
+        line-height: 1.2;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+
+      #staging-bound-family:hover {
+        background: rgba(170, 152, 124, 0.34);
+        border-color: #AA987C;
+        color: #FFFFFF;
+      }
+
+      #staging-bound-family:focus-visible {
+        outline: 2px solid #AA987C;
+        outline-offset: 2px;
+      }
+
+      #staging-font-switcher[data-active="true"] #staging-bound-family {
+        display: inline-flex;
+      }
+
+      .staging-tool-tooltip {
+        position: absolute;
+        bottom: calc(100% + 10px);
+        right: 0;
+        padding: 5px 11px;
+        border-radius: 9999px;
+        background: rgba(19, 22, 25, 0.96);
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 10.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #AA987C;
+        border: 1px solid rgba(170, 152, 124, 0.35);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(4px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      #staging-font-switcher:hover .staging-tool-tooltip,
+      #staging-font-switcher:focus-within .staging-tool-tooltip,
+      #staging-wrench-link:hover .staging-tool-tooltip,
+      #staging-wrench-link:focus-visible .staging-tool-tooltip {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Bound Type body-only preview override (headers remain Montserrat / Google Sans Flex) */
+      html.bound-type-body-active body,
+      html.bound-type-body-active .font-body:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.font-heading):not(.heading-wide):not(.badge-gold),
+      html.bound-type-body-active .font-sans:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.font-heading):not(.heading-wide):not(.badge-gold),
+      html.bound-type-body-active .mega-menu-title,
+      html.bound-type-body-active .btn-primary,
+      html.bound-type-body-active .btn-secondary,
+      html.bound-type-body-active .btn-white,
+      html.bound-type-body-active .btn-outline-white,
+      html.bound-type-body-active .btn-glass,
+      html.bound-type-body-active .form-input {
+        font-family: var(--staging-bound-font, 'Bound Sans', system-ui, -apple-system, sans-serif) !important;
+        font-feature-settings: "kern" 1, "calt" 1;
+        font-optical-sizing: none;
+        font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
+        font-synthesis: none;
+      }
+    `;
+    document.head.appendChild(style);
+  }
 
   const widget = document.createElement('div');
   widget.id = 'staging-floating-trigger';
-  widget.className = 'fixed top-1/2 -translate-y-1/2 right-4 sm:right-6 z-[9999] select-none group';
+  widget.className = 'fixed top-1/2 -translate-y-1/2 right-4 sm:right-6 z-[9999] select-none';
   widget.setAttribute('role', 'region');
-  widget.setAttribute('aria-label', 'Development Staging Navigation');
+  widget.setAttribute('aria-label', 'Development Staging Tools');
 
   widget.innerHTML = `
-    <a href="${stagingUrl}" 
-       title="Open Development Staging" 
-       class="relative flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#131619] text-[#AA987C] border border-[#AA987C]/50 shadow-[0_8px_25px_rgba(0,0,0,0.6),0_0_20px_rgba(170,152,124,0.35)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.8),0_0_28px_rgba(170,152,124,0.6)] hover:border-[#AA987C] hover:text-white hover:scale-110 active:scale-95 transition-all duration-300">
-      
+    <!-- Bound Type Body Font Switcher Pill -->
+    <div id="staging-font-switcher" data-active="false">
+      <button id="staging-bound-toggle"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-label="Toggle Bound Type for body fonts"
+              title="Toggle Bound Type body font preview">
+        <span class="staging-bound-aa" aria-hidden="true">Aa</span>
+        <span class="staging-bound-track" aria-hidden="true">
+          <span class="staging-bound-thumb"></span>
+        </span>
+      </button>
+      <button id="staging-bound-family"
+              type="button"
+              aria-label="Switch Bound Type family between Bound Sans and Bound Humanist Sans"
+              title="Switch Bound Type family">Bound Sans</button>
+      <span class="staging-tool-tooltip">Body: Poppins</span>
+    </div>
+
+    <!-- Staging Hub Wrench Link -->
+    <a id="staging-wrench-link"
+       href="${stagingUrl}"
+       title="Open Development Staging"
+       class="group relative flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#131619] text-[#AA987C] border border-[#AA987C]/50 shadow-[0_8px_25px_rgba(0,0,0,0.6),0_0_20px_rgba(170,152,124,0.35)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.8),0_0_28px_rgba(170,152,124,0.6)] hover:border-[#AA987C] hover:text-white hover:scale-110 active:scale-95 transition-all duration-300">
+
       <!-- Ambient Rotating Pulse Glow -->
       <span class="absolute inset-0 rounded-full bg-gradient-to-tr from-[#AA987C]/20 to-transparent pointer-events-none animate-pulse"></span>
-      
+
       <!-- Wrench SVG Icon -->
       <svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
       </svg>
-      
-      <!-- Floating Tooltip Label (Desktop Hover) -->
-      <span class="absolute right-full mr-3 px-3 py-1.5 rounded-full bg-[#131619]/95 text-[11px] font-heading font-semibold uppercase tracking-wider text-[#AA987C] border border-[#AA987C]/30 shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 -translate-x-1 group-hover:translate-x-0">
-        Staging Hub
-      </span>
+
+      <!-- Floating Tooltip Label (Positioned Above) -->
+      <span class="staging-tool-tooltip">Staging Hub</span>
     </a>
   `;
 
   document.body.appendChild(widget);
+
+  const switcherEl = widget.querySelector('#staging-font-switcher');
+  const toggleBtn = widget.querySelector('#staging-bound-toggle');
+  const familyBtn = widget.querySelector('#staging-bound-family');
+  const fontTooltip = switcherEl.querySelector('.staging-tool-tooltip');
+
+  let isEnabled = safeGetStorage(STORAGE_ENABLED_KEY, '0') === '1';
+  let currentFamily = safeGetStorage(STORAGE_FAMILY_KEY, 'sans');
+  if (!FAMILY_MAP[currentFamily]) currentFamily = 'sans';
+
+  function applyBoundState() {
+    const familyInfo = FAMILY_MAP[currentFamily] || FAMILY_MAP.sans;
+    switcherEl.setAttribute('data-active', isEnabled ? 'true' : 'false');
+    toggleBtn.setAttribute('aria-checked', isEnabled ? 'true' : 'false');
+    familyBtn.textContent = familyInfo.label;
+
+    if (isEnabled) {
+      ensureBoundStylesheet();
+      document.documentElement.style.setProperty('--staging-bound-font', familyInfo.stack);
+      document.documentElement.classList.add('bound-type-body-active');
+      fontTooltip.textContent = `Body: ${familyInfo.label}`;
+    } else {
+      document.documentElement.classList.remove('bound-type-body-active');
+      document.documentElement.style.removeProperty('--staging-bound-font');
+      fontTooltip.textContent = 'Body: Poppins (Off)';
+    }
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    isEnabled = !isEnabled;
+    safeSetStorage(STORAGE_ENABLED_KEY, isEnabled ? '1' : '0');
+    applyBoundState();
+  });
+
+  familyBtn.addEventListener('click', () => {
+    currentFamily = currentFamily === 'sans' ? 'humanist' : 'sans';
+    safeSetStorage(STORAGE_FAMILY_KEY, currentFamily);
+    applyBoundState();
+  });
+
+  // Apply persisted state immediately on page load
+  applyBoundState();
 }
 
