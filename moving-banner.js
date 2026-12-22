@@ -32,7 +32,7 @@ const _SUA_MOVE_PILL_CHARS = _SUA_MOVE_PILL_TEXT.split('').map((ch, idx) =>
 
 const MOVING_BANNER_HTML = `
 <!-- SUA GLOW "We're Moving" Editorial Announcement Banner -->
-<section id="moving-announcement" aria-labelledby="moving-announcement-heading" class="relative bg-[#F7F2EA] text-[#23211E] overflow-hidden border-y border-[#AA987C]/25 xl:min-h-[500px] xl:flex xl:items-center">
+<section id="moving-announcement" aria-labelledby="moving-announcement-heading" class="animate-on-scroll relative bg-[#F7F2EA] text-[#23211E] overflow-hidden border-y border-[#AA987C]/25 xl:min-h-[500px] xl:flex xl:items-center">
     <!-- Responsive Art-Directed Background Photo (stacked above copy on mobile/tablet, full-bleed right-aligned on desktop) -->
     <div class="relative w-full aspect-[2/1] sm:aspect-[16/7] lg:max-h-[400px] xl:max-h-none xl:aspect-auto xl:absolute xl:inset-y-0 xl:right-0 xl:w-full xl:max-w-[1680px] xl:h-full overflow-hidden">
         <picture>
@@ -52,7 +52,7 @@ const MOVING_BANNER_HTML = `
                 alt="Three smiling SUA GLOW team members packing K-Beauty skincare products into moving boxes for our new Carrollton studio"
                 width="2000" height="666"
                 loading="lazy" decoding="async"
-                class="w-full h-full object-cover object-top xl:object-[right_top] select-none pointer-events-none">
+                class="moving-anim moving-reveal-photo w-full h-full object-cover object-top xl:object-[right_top] select-none pointer-events-none">
         </picture>
         <!-- Mobile/Tablet bottom soft ivory blend -->
         <div class="xl:hidden absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#F7F2EA] via-[#F7F2EA]/50 to-transparent pointer-events-none" aria-hidden="true"></div>
@@ -63,30 +63,30 @@ const MOVING_BANNER_HTML = `
     <!-- Editorial Copy Column -->
     <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-5 pb-10 sm:py-10 lg:py-12 xl:py-16">
         <div class="w-full max-w-xl xl:w-[43%] xl:max-w-[520px] text-left">
-            <div class="mb-3.5 animate-on-scroll moving-reveal-fade">
+            <div class="mb-3.5 moving-anim moving-reveal-pill moving-delay-1">
                 <span class="moving-opening-pill inline-flex items-center px-4 py-1.5 rounded-full font-heading text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em]">
                     <span class="sr-only">${_SUA_MOVE_PILL_TEXT}</span>
                     <span class="moving-pill-track relative z-10 inline-flex items-center" aria-hidden="true">${_SUA_MOVE_PILL_CHARS}</span>
                 </span>
             </div>
 
-            <h2 id="moving-announcement-heading" class="heading-wide text-[2rem] sm:text-[2.5rem] xl:text-[3.1rem] text-[#23211E] leading-[1.08] font-light tracking-[0.1em] mb-2.5 animate-on-scroll moving-reveal-fade moving-delay-1">
+            <h2 id="moving-announcement-heading" class="heading-wide text-[2rem] sm:text-[2.5rem] xl:text-[3.1rem] text-[#23211E] leading-[1.08] font-light tracking-[0.1em] mb-2.5 moving-anim moving-reveal-headline moving-delay-2">
                 WE&rsquo;RE MOVING.
             </h2>
 
-            <p class="font-body text-lg sm:text-[1.25rem] xl:text-[1.35rem] font-semibold normal-case text-[#7A654A] leading-snug tracking-normal mb-4 animate-on-scroll moving-reveal-up moving-delay-2">
+            <p class="font-body text-lg sm:text-[1.25rem] xl:text-[1.35rem] font-semibold normal-case text-[#7A654A] leading-snug tracking-normal mb-4 moving-anim moving-reveal-slide moving-delay-3">
                 Same Glow. Beautiful New Space.
             </p>
 
-            <p class="font-body text-sm sm:text-[0.95rem] text-[#404345] leading-relaxed max-w-[38ch] mb-6 animate-on-scroll moving-reveal-up moving-delay-3">
+            <p class="font-body text-sm sm:text-[0.95rem] text-[#404345] leading-relaxed max-w-[38ch] mb-6 moving-anim moving-reveal-up moving-delay-4">
                 A new home for your favorite K-Beauty treatments. We can&rsquo;t wait to welcome you.
             </p>
 
-            <address class="not-italic mb-7 animate-on-scroll moving-reveal-up moving-delay-4">
+            <address class="not-italic mb-7 moving-anim moving-reveal-address moving-delay-5">
                 <a href="${_SUA_MOVE_DIR}" target="_blank" rel="noopener noreferrer"
                     aria-label="Get directions to ${_SUA_MOVE_FULL} on Google Maps"
                     class="group inline-flex items-start gap-3 rounded-xl py-1 -ml-1 px-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D6B54] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA]">
-                    <span class="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#EDE4D6] border border-[#AA987C]/35 text-[#78654C] shrink-0 group-hover:bg-[#7D6B54] group-hover:text-white transition-colors">
+                    <span class="moving-pin-badge relative mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#EDE4D6] border border-[#AA987C]/35 text-[#78654C] shrink-0 group-hover:bg-[#7D6B54] group-hover:text-white transition-colors">
                         <i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i>
                     </span>
                     <span class="block">
@@ -102,16 +102,16 @@ const MOVING_BANNER_HTML = `
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-5">
                 <a href="${_SUA_MOVE_BOOK}" target="_blank" rel="noopener noreferrer"
-                    class="btn-primary moving-banner-btn-primary animate-on-scroll moving-reveal-up moving-delay-5 w-full sm:w-auto">
+                    class="btn-primary moving-banner-btn-primary moving-anim moving-reveal-cta moving-delay-6 w-full sm:w-auto">
                     BOOK YOUR VISIT
                 </a>
                 <a href="${_SUA_MOVE_DIR}" target="_blank" rel="noopener noreferrer"
-                    class="btn-secondary moving-banner-btn-secondary animate-on-scroll moving-reveal-up moving-delay-6 w-full sm:w-auto">
+                    class="btn-secondary moving-banner-btn-secondary moving-anim moving-reveal-cta moving-delay-7 w-full sm:w-auto">
                     NEW LOCATION DIRECTIONS
                 </a>
             </div>
 
-            <p class="font-body text-xs sm:text-[0.8125rem] text-[#5C554D] leading-relaxed animate-on-scroll moving-reveal-fade moving-delay-7">
+            <p class="font-body text-xs sm:text-[0.8125rem] text-[#5C554D] leading-relaxed moving-anim moving-reveal-fade moving-delay-8">
                 Same trusted care. Same phone number.
                 <span class="mx-1.5 text-[#AA987C]" aria-hidden="true">&middot;</span>
                 <a href="tel:${_SUA_MOVE_PHONE}" aria-label="Call SUA GLOW at ${_SUA_MOVE_PHONE}"

@@ -25,18 +25,15 @@ const NAVBAR_HTML = `<!-- Navigation -->
 
             <div class="flex items-center justify-center md:justify-end gap-6 shrink-0 w-full md:w-auto pointer-events-none">
                 <!-- Promotions CTA -->
-                <a href="specials.html" class="pointer-events-auto group flex items-center justify-center gap-2 bg-gradient-to-b from-[#FFF2B2] via-[#DFAB22] to-[#B8860B] px-5 py-1.5 rounded-full border-t border-t-white/80 border-b border-b-black/20 hover:brightness-110 transition-all duration-300 shadow-[0_4px_15px_rgba(223,171,34,0.4)] hover:shadow-[0_6px_20px_rgba(223,171,34,0.6)] w-max max-w-[90vw] relative overflow-hidden">
-                    <span class="absolute top-[-10px] right-2 w-12 h-12 bg-white/60 blur-[6px] rounded-full pointer-events-none"></span>
-                    <span class="absolute top-0 left-0 w-full h-[40%] bg-gradient-to-b from-white/40 to-transparent pointer-events-none"></span>
-                    
+                <a href="specials.html" class="pointer-events-auto group btn-promo-gold flex items-center justify-center gap-2 px-5 py-1.5 rounded-full w-max max-w-[90vw]">
                     <span class="relative flex h-5 w-5 shrink-0 items-center justify-center z-10">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-40"></span>
-                      <i data-lucide="tag" class="w-3.5 h-3.5 text-amber-950 relative z-10"></i>
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFEAA8]/35"></span>
+                      <i data-lucide="tag" class="w-3.5 h-3.5 text-[#FFEAA8] group-hover:text-white transition-colors relative z-10"></i>
                     </span>
-                    <span class="text-amber-950 normal-case text-[11px] font-bold tracking-[0.1em] z-10 truncate">
+                    <span class="text-[#FFEAA8] group-hover:text-white normal-case text-[11px] font-bold tracking-[0.1em] z-10 truncate transition-colors">
                         Check out our Promotions
                     </span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-amber-950/80 group-hover:text-amber-950 group-hover:translate-x-1 transition-all shrink-0 z-10"></i>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-[#FFEAA8]/90 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0 z-10"></i>
                 </a>
 
                 <div class="hidden md:flex items-center pointer-events-auto">
@@ -265,12 +262,10 @@ const NAVBAR_HTML = `<!-- Navigation -->
                 </a>
             </div>
 
-            <!-- Promos Glossy Gold Pill Button -->
+            <!-- Promos Debossed Gold Pill Button -->
             <div class="nav-item">
-                <a href="specials.html" class="group relative inline-flex items-center justify-center gap-1.5 bg-gradient-to-b from-[#FFF2B2] via-[#DFAB22] to-[#B8860B] px-4 py-1.5 rounded-full border-t border-t-white/80 border-b border-b-black/20 hover:brightness-110 transition-all duration-300 shadow-[0_4px_15px_rgba(223,171,34,0.4)] hover:shadow-[0_6px_20px_rgba(223,171,34,0.6)] overflow-hidden uppercase font-heading text-[11px] font-extrabold tracking-[0.15em] text-amber-950 whitespace-nowrap">
-                    <span class="absolute top-[-10px] right-2 w-12 h-12 bg-white/60 blur-[6px] rounded-full pointer-events-none"></span>
-                    <span class="absolute top-0 left-0 w-full h-[40%] bg-gradient-to-b from-white/40 to-transparent pointer-events-none"></span>
-                    <i data-lucide="tag" class="w-3.5 h-3.5 text-amber-950 shrink-0 relative z-10"></i>
+                <a href="specials.html" class="group btn-promo-gold inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full uppercase font-heading text-[11px] font-extrabold tracking-[0.15em] text-[#FFEAA8] hover:text-white whitespace-nowrap">
+                    <i data-lucide="tag" class="w-3.5 h-3.5 text-[#FFEAA8] group-hover:text-white transition-colors shrink-0 relative z-10"></i>
                     <span class="relative z-10">PROMOS</span>
                 </a>
             </div>
@@ -577,12 +572,10 @@ const NAVBAR_HTML = `<!-- Navigation -->
                     </div>
                 </div>
 
-                <!-- 8. Promos Mobile Glossy Gold Pill Button -->
+                <!-- 8. Promos Mobile Debossed Gold Pill Button -->
                 <div class="py-3">
-                    <a href="specials.html" class="group relative inline-flex items-center justify-center gap-2 bg-gradient-to-b from-[#FFF2B2] via-[#DFAB22] to-[#B8860B] px-5 py-2.5 rounded-full border-t border-t-white/80 border-b border-b-black/20 hover:brightness-110 transition-all duration-300 shadow-[0_4px_15px_rgba(223,171,34,0.4)] overflow-hidden uppercase font-heading text-xs font-extrabold tracking-[0.15em] text-amber-950 whitespace-nowrap w-full min-h-[44px]">
-                        <span class="absolute top-[-10px] right-2 w-12 h-12 bg-white/60 blur-[6px] rounded-full pointer-events-none"></span>
-                        <span class="absolute top-0 left-0 w-full h-[40%] bg-gradient-to-b from-white/40 to-transparent pointer-events-none"></span>
-                        <i data-lucide="tag" class="w-4 h-4 text-amber-950 shrink-0 relative z-10"></i>
+                    <a href="specials.html" class="group btn-promo-gold inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full uppercase font-heading text-xs font-extrabold tracking-[0.15em] text-[#FFEAA8] hover:text-white whitespace-nowrap w-full min-h-[44px]">
+                        <i data-lucide="tag" class="w-4 h-4 text-[#FFEAA8] group-hover:text-white transition-colors shrink-0 relative z-10"></i>
                         <span class="relative z-10">CURRENT PROMOTIONS</span>
                     </a>
                 </div>
