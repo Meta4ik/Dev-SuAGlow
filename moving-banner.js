@@ -37,18 +37,18 @@ const MOVING_BANNER_HTML = `
     <div class="relative w-full aspect-[2/1] sm:aspect-[16/7] lg:max-h-[400px] xl:max-h-none xl:aspect-auto xl:absolute xl:inset-y-0 xl:right-0 xl:w-full xl:max-w-[1680px] xl:h-full overflow-hidden">
         <picture>
             <source media="(min-width: 1280px)" type="image/avif"
-                srcset="assets/moving-banner-desktop-1280.avif 1280w, assets/moving-banner-desktop.avif 2000w"
+                srcset="assets/moving-banner-desktop-1280.avif?v=2 1280w, assets/moving-banner-desktop.avif?v=2 2000w"
                 sizes="(min-width: 1680px) 1680px, 100vw">
             <source media="(min-width: 1280px)" type="image/webp"
-                srcset="assets/moving-banner-desktop-1280.webp 1280w, assets/moving-banner-desktop.webp 2000w"
+                srcset="assets/moving-banner-desktop-1280.webp?v=2 1280w, assets/moving-banner-desktop.webp?v=2 2000w"
                 sizes="(min-width: 1680px) 1680px, 100vw">
             <source type="image/avif"
-                srcset="assets/moving-banner-mobile-768.avif 768w, assets/moving-banner-mobile.avif 1360w"
+                srcset="assets/moving-banner-mobile-768.avif?v=2 768w, assets/moving-banner-mobile.avif?v=2 1360w"
                 sizes="100vw">
             <source type="image/webp"
-                srcset="assets/moving-banner-mobile-768.webp 768w, assets/moving-banner-mobile.webp 1360w"
+                srcset="assets/moving-banner-mobile-768.webp?v=2 768w, assets/moving-banner-mobile.webp?v=2 1360w"
                 sizes="100vw">
-            <img src="assets/moving-banner-desktop.webp"
+            <img src="assets/moving-banner-desktop.webp?v=2"
                 alt="Three smiling SUA GLOW team members packing K-Beauty skincare products into moving boxes for our new Carrollton studio"
                 width="2000" height="666"
                 loading="lazy" decoding="async"
@@ -61,7 +61,7 @@ const MOVING_BANNER_HTML = `
     </div>
 
     <!-- Editorial Copy Column -->
-    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-5 pb-10 sm:py-10 lg:py-12 xl:py-16">
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 pt-5 pb-10 sm:py-10 lg:py-12 xl:py-16">
         <div class="w-full max-w-xl xl:w-[43%] xl:max-w-[520px] text-left">
             <div class="mb-3.5 moving-anim moving-reveal-pill moving-delay-1">
                 <span class="moving-opening-pill inline-flex items-center px-4 py-1.5 rounded-full font-heading text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em]">
