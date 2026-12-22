@@ -1760,15 +1760,44 @@ mark.search-highlight {
 /* ================================================
    We're Moving Editorial Announcement Banner
    ================================================ */
-.moving-banner-scrim {
-    background: linear-gradient(
-        90deg,
-        #F7F2EA 0%,
-        #F7F2EA 33%,
-        rgba(247, 242, 234, 0.92) 39%,
-        rgba(247, 242, 234, 0.48) 46%,
-        rgba(247, 242, 234, 0) 53%
+.moving-banner-studio {
+    background: linear-gradient(135deg, #1B1714 0%, #26201B 48%, #2E251F 100%);
+}
+
+.moving-studio-glow {
+    background: radial-gradient(
+        ellipse 82% 52% at 50% 24%,
+        rgba(156, 123, 104, 0.46) 0%,
+        rgba(92, 74, 64, 0.22) 52%,
+        transparent 80%
     );
+}
+
+@media (min-width: 1024px) {
+    .moving-studio-glow {
+        background: radial-gradient(
+            ellipse 62% 68% at 68% 40%,
+            rgba(156, 123, 104, 0.48) 0%,
+            rgba(92, 74, 64, 0.24) 48%,
+            transparent 78%
+        );
+    }
+}
+
+.moving-studio-rays {
+    background: linear-gradient(
+        132deg,
+        transparent 36%,
+        rgba(214, 184, 152, 0.11) 48%,
+        transparent 56%,
+        rgba(214, 184, 152, 0.08) 66%,
+        transparent 78%
+    );
+}
+
+.moving-team-mask {
+    -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
 
 .moving-opening-pill {
@@ -1791,8 +1820,8 @@ mark.search-highlight {
         inset 0 2px 6px rgba(36, 20, 0, 0.55),
         inset 0 1px 2px rgba(36, 20, 0, 0.42),
         inset 0 -1px 2px rgba(255, 240, 178, 0.35),
-        0 1px 0 rgba(255, 255, 255, 0.92),
-        0 -1px 0 rgba(120, 101, 76, 0.3);
+        0 1px 0 rgba(255, 242, 178, 0.24),
+        0 -1px 0 rgba(0, 0, 0, 0.55);
     animation: spin-glow 4.2s linear infinite;
 }
 
@@ -1867,43 +1896,25 @@ mark.search-highlight {
 }
 
 .moving-banner-btn-primary {
-    background-color: #7D6B54;
-    color: #FFFFFF;
-    padding: 0.875rem 1.5rem !important;
+    padding: 0.875rem 1.85rem !important;
     font-size: 0.75rem !important;
-    letter-spacing: 0.14em !important;
-    box-shadow: 0 4px 16px rgba(125, 107, 84, 0.22);
-}
-
-.moving-banner-btn-primary:hover {
-    background-color: #695944;
-    color: #FFFFFF;
-    box-shadow: 0 8px 24px rgba(105, 89, 68, 0.30);
+    letter-spacing: 0.18em !important;
 }
 
 .moving-banner-btn-primary:focus-visible {
-    outline: 2px solid #7D6B54;
+    outline: 2px solid #AA987C;
     outline-offset: 3px;
 }
 
 .moving-banner-btn-secondary {
-    border-color: #8A775E;
-    color: #2F2C28;
-    background-color: rgba(247, 242, 234, 0.75);
-    padding: 0.875rem 1.5rem !important;
-    font-size: 0.75rem !important;
-    letter-spacing: 0.14em !important;
-}
-
-.moving-banner-btn-secondary:hover {
-    background-color: #7D6B54;
-    border-color: #7D6B54;
     color: #FFFFFF;
-    box-shadow: 0 8px 24px rgba(105, 89, 68, 0.24);
+    padding: 0.875rem 1.85rem !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.18em !important;
 }
 
 .moving-banner-btn-secondary:focus-visible {
-    outline: 2px solid #7D6B54;
+    outline: 2px solid #AA987C;
     outline-offset: 3px;
 }
 
@@ -2091,7 +2102,144 @@ mark.search-highlight {
     animation: movingCtaSheen 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.35s 1 both;
 }
 
+/* Draping Multicolor Christmas String Lights — Glowing Flash & Blink */
+@keyframes movingBulbFlash {
+    0%, 100% {
+        opacity: 1;
+    }
+    42% {
+        opacity: 1;
+    }
+    48% {
+        opacity: 0.2;
+    }
+    88% {
+        opacity: 0.2;
+    }
+    94% {
+        opacity: 1;
+    }
+}
+
+@keyframes movingBulbSparkleBlink {
+    0%, 100% {
+        opacity: 1;
+    }
+    22% {
+        opacity: 0.2;
+    }
+    32% {
+        opacity: 1;
+    }
+    52% {
+        opacity: 1;
+    }
+    58% {
+        opacity: 0.2;
+    }
+    92% {
+        opacity: 0.2;
+    }
+}
+
+@keyframes movingHaloFlash {
+    0%, 100% {
+        opacity: 0.85;
+        transform: scale(1.1);
+    }
+    42% {
+        opacity: 0.78;
+        transform: scale(1.04);
+    }
+    48% {
+        opacity: 0.04;
+        transform: scale(0.82);
+    }
+    88% {
+        opacity: 0.04;
+        transform: scale(0.82);
+    }
+    94% {
+        opacity: 0.85;
+        transform: scale(1.12);
+    }
+}
+
+@keyframes movingHaloSparkleBlink {
+    0%, 100% {
+        opacity: 0.85;
+        transform: scale(1.1);
+    }
+    22% {
+        opacity: 0.04;
+        transform: scale(0.82);
+    }
+    32% {
+        opacity: 0.85;
+        transform: scale(1.12);
+    }
+    52% {
+        opacity: 0.78;
+        transform: scale(1.04);
+    }
+    58% {
+        opacity: 0.04;
+        transform: scale(0.82);
+    }
+    92% {
+        opacity: 0.04;
+        transform: scale(0.82);
+    }
+}
+
+#moving-announcement .moving-bulb-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+#moving-announcement .moving-bulb-core.moving-bulb-a {
+    animation: movingBulbFlash 1.8s ease-in-out 0s infinite;
+}
+
+#moving-announcement .moving-bulb-core.moving-bulb-b {
+    animation: movingBulbFlash 1.8s ease-in-out 0.9s infinite;
+}
+
+#moving-announcement .moving-bulb-core.moving-bulb-c {
+    animation: movingBulbSparkleBlink 2.4s ease-in-out 0.35s infinite;
+}
+
+#moving-announcement .moving-bulb-core.moving-bulb-d {
+    animation: movingBulbSparkleBlink 2.4s ease-in-out 1.45s infinite;
+}
+
+#moving-announcement .moving-bulb-halo.moving-bulb-a {
+    animation: movingHaloFlash 1.8s ease-in-out 0s infinite;
+}
+
+#moving-announcement .moving-bulb-halo.moving-bulb-b {
+    animation: movingHaloFlash 1.8s ease-in-out 0.9s infinite;
+}
+
+#moving-announcement .moving-bulb-halo.moving-bulb-c {
+    animation: movingHaloSparkleBlink 2.4s ease-in-out 0.35s infinite;
+}
+
+#moving-announcement .moving-bulb-halo.moving-bulb-d {
+    animation: movingHaloSparkleBlink 2.4s ease-in-out 1.45s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+    #moving-announcement .moving-bulb-core {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+
+    #moving-announcement .moving-bulb-halo {
+        animation: none !important;
+        opacity: 0.72 !important;
+        transform: none !important;
+    }
     #moving-announcement .moving-anim {
         opacity: 1 !important;
         transform: none !important;
