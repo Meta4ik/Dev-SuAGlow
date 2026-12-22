@@ -1,4 +1,4 @@
-// SUA Glow "We're Moving" Map-Background Announcement Banner Component
+// SUA Glow "We're Moving" Editorial Announcement Banner Component
 const _SUA_MOVE_BIZ = (typeof window !== 'undefined' && window.SUA_BUSINESS_CONFIG) || {
     name: 'SUA GLOW',
     phone: '972-665-8737',
@@ -25,118 +25,92 @@ const _SUA_MOVE_DIR = (_SUA_MOVE_BIZ.maps && _SUA_MOVE_BIZ.maps.directionsUrl) |
 const _SUA_MOVE_BOOK = _SUA_MOVE_BIZ.bookingUrl || 'https://suaglow.myaestheticrecord.com/online-booking/';
 
 const MOVING_BANNER_HTML = `
-<!-- SUA GLOW "We're Moving" Real Area Map Banner -->
-<section id="moving-announcement" data-nav-theme="dark" class="relative py-20 md:py-24 px-6 md:px-12 bg-[#131619] text-white overflow-hidden border-y border-[#AA987C]/30">
-    <!-- Real Carrollton / W Hebron Pkwy & SH-121 Map Background (exact center = 1428 W Hebron Pkwy, Suite 120) -->
-    <img src="assets/moving-map-bg.webp" alt="" aria-hidden="true"
-        class="absolute inset-0 w-full h-full object-cover object-center opacity-95 pointer-events-none select-none">
-
-    <!-- Luxury Obsidian Vignette (keeps center map crisp & bright while ensuring text contrast) -->
-    <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#131619]/92 via-[#131619]/28 to-[#131619]/82" aria-hidden="true"></div>
-    <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#131619]/60 via-transparent to-[#131619]/70" aria-hidden="true"></div>
-
-    <!-- Animated Top & Bottom Gold Light Beams -->
-    <div class="moving-border-beam moving-border-beam-top" aria-hidden="true"></div>
-    <div class="moving-border-beam moving-border-beam-bottom" aria-hidden="true"></div>
-
-    <!-- Live Pulsing Gold Location Pin locked directly on 1428 W Hebron Pkwy, Suite 120 (50%, 50%) -->
-    <div class="hidden lg:flex flex-col items-center justify-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none" aria-hidden="true">
-        <div class="relative flex items-center justify-center w-12 h-12">
-            <span class="animate-ping absolute inline-flex h-12 w-12 rounded-full bg-[#E5B94C]/45"></span>
-            <span class="absolute inline-flex h-7 w-7 rounded-full bg-[#E5B94C]/25 border border-[#F5D37A]/70"></span>
-            <span class="relative inline-flex h-3.5 w-3.5 rounded-full bg-[#FFF5C8] shadow-[0_0_16px_4px_rgba(229,185,76,0.95)]"></span>
-        </div>
-        <span class="mt-1 px-2.5 py-0.5 rounded-full bg-[#131619]/90 border border-[#E5B94C]/55 text-[8.5px] font-heading font-bold uppercase tracking-[0.2em] text-[#F5D37A] whitespace-nowrap shadow-[0_4px_14px_rgba(0,0,0,0.65)]">
-            SUA GLOW &middot; Ste 120
-        </span>
+<!-- SUA GLOW "We're Moving" Editorial Announcement Banner -->
+<section id="moving-announcement" aria-labelledby="moving-announcement-heading" class="relative bg-[#F7F2EA] text-[#23211E] overflow-hidden border-y border-[#AA987C]/25 xl:min-h-[500px] xl:flex xl:items-center">
+    <!-- Responsive Art-Directed Background Photo (stacked above copy on mobile/tablet, full-bleed right-aligned on desktop) -->
+    <div class="relative w-full aspect-[2/1] sm:aspect-[16/7] lg:max-h-[400px] xl:max-h-none xl:aspect-auto xl:absolute xl:inset-y-0 xl:right-0 xl:w-full xl:max-w-[1680px] xl:h-full overflow-hidden">
+        <picture>
+            <source media="(min-width: 1280px)" type="image/avif"
+                srcset="assets/moving-banner-desktop-1280.avif 1280w, assets/moving-banner-desktop.avif 2000w"
+                sizes="(min-width: 1680px) 1680px, 100vw">
+            <source media="(min-width: 1280px)" type="image/webp"
+                srcset="assets/moving-banner-desktop-1280.webp 1280w, assets/moving-banner-desktop.webp 2000w"
+                sizes="(min-width: 1680px) 1680px, 100vw">
+            <source type="image/avif"
+                srcset="assets/moving-banner-mobile-768.avif 768w, assets/moving-banner-mobile.avif 1360w"
+                sizes="100vw">
+            <source type="image/webp"
+                srcset="assets/moving-banner-mobile-768.webp 768w, assets/moving-banner-mobile.webp 1360w"
+                sizes="100vw">
+            <img src="assets/moving-banner-desktop.webp"
+                alt="Three smiling SUA GLOW team members packing K-Beauty skincare products into moving boxes for our new Carrollton studio"
+                width="2000" height="666"
+                loading="lazy" decoding="async"
+                class="w-full h-full object-cover object-top xl:object-[right_top] select-none pointer-events-none">
+        </picture>
+        <!-- Mobile/Tablet bottom soft ivory blend -->
+        <div class="xl:hidden absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#F7F2EA] via-[#F7F2EA]/50 to-transparent pointer-events-none" aria-hidden="true"></div>
+        <!-- Desktop left-to-right ivory-to-transparent scrim -->
+        <div class="hidden xl:block absolute inset-0 moving-banner-scrim pointer-events-none" aria-hidden="true"></div>
     </div>
 
-    <!-- Content Grid (Center column intentionally open on desktop so map & pin shine through) -->
-    <div class="max-w-7xl mx-auto relative z-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-            <!-- Left Editorial Headline Column -->
-            <div class="lg:col-span-5 space-y-6 animate-on-scroll fade-right text-center lg:text-left">
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#E5B94C]/45 bg-[#131619]/75 backdrop-blur-sm">
-                    <span class="relative flex h-2 w-2 shrink-0">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F5D37A] opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#E5B94C]"></span>
+    <!-- Editorial Copy Column -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-5 pb-10 sm:py-10 lg:py-12 xl:py-16">
+        <div class="w-full max-w-xl xl:w-[43%] xl:max-w-[520px] text-left">
+            <p class="font-heading text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78654C] mb-3 animate-on-scroll moving-reveal-fade">
+                OUR NEXT CHAPTER &middot; CARROLLTON, TX
+            </p>
+
+            <h2 id="moving-announcement-heading" class="heading-wide text-[2rem] sm:text-[2.5rem] xl:text-[3.1rem] text-[#23211E] leading-[1.08] font-light tracking-[0.1em] mb-2.5 animate-on-scroll moving-reveal-fade moving-delay-1">
+                WE&rsquo;RE MOVING.
+            </h2>
+
+            <p class="font-body text-lg sm:text-[1.25rem] xl:text-[1.35rem] font-semibold normal-case text-[#7A654A] leading-snug tracking-normal mb-4 animate-on-scroll moving-reveal-up moving-delay-2">
+                Same Glow. Beautiful New Space.
+            </p>
+
+            <p class="font-body text-sm sm:text-[0.95rem] text-[#404345] leading-relaxed max-w-[38ch] mb-6 animate-on-scroll moving-reveal-up moving-delay-3">
+                A new home for your favorite K-Beauty treatments. We can&rsquo;t wait to welcome you.
+            </p>
+
+            <address class="not-italic mb-7 animate-on-scroll moving-reveal-up moving-delay-4">
+                <a href="${_SUA_MOVE_DIR}" target="_blank" rel="noopener noreferrer"
+                    aria-label="Get directions to ${_SUA_MOVE_FULL} on Google Maps"
+                    class="group inline-flex items-start gap-3 rounded-xl py-1 -ml-1 px-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D6B54] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA]">
+                    <span class="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#EDE4D6] border border-[#AA987C]/35 text-[#78654C] shrink-0 group-hover:bg-[#7D6B54] group-hover:text-white transition-colors">
+                        <i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i>
                     </span>
-                    <span class="font-heading text-[10px] font-bold uppercase tracking-[0.26em] text-[#F5D37A]">
-                        New Location &middot; Carrollton, TX
+                    <span class="block">
+                        <span class="block font-body text-sm sm:text-[0.95rem] font-semibold text-[#23211E] group-hover:text-[#78654C] group-hover:underline underline-offset-4 transition-colors">
+                            ${_SUA_MOVE_STREET}
+                        </span>
+                        <span class="block font-body text-xs sm:text-sm text-[#5C554D] mt-0.5">
+                            ${_SUA_MOVE_CSZ}
+                        </span>
                     </span>
-                </div>
+                </a>
+            </address>
 
-                <h2 class="heading-wide text-3xl sm:text-4xl md:text-[2.75rem] text-white leading-[1.12] font-light [text-wrap:balance] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
-                    We&rsquo;re Moving<br>
-                    <span class="moving-gold-shimmer font-heading font-bold tracking-[0.06em]">To Our New Studio</span>
-                </h2>
-
-                <p class="font-body text-sm sm:text-base font-light text-white/85 leading-relaxed max-w-md mx-auto lg:mx-0 drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]">
-                    Just minutes away on W Hebron Pkwy &mdash; same physician-guided K-Beauty care, same phone number, brand-new sanctuary.
-                </p>
-
-                <div class="pt-1 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3.5">
-                    <a href="${_SUA_MOVE_DIR}" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2">
-                        <i data-lucide="navigation" class="w-4 h-4"></i>
-                        Get Directions
-                    </a>
-                    <a href="${_SUA_MOVE_BOOK}" target="_blank" rel="noopener noreferrer" class="btn-outline-white inline-flex items-center gap-2 bg-[#131619]/50 backdrop-blur-sm">
-                        Book Your Visit
-                    </a>
-                </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-5">
+                <a href="${_SUA_MOVE_DIR}" target="_blank" rel="noopener noreferrer"
+                    class="btn-primary moving-banner-btn-primary animate-on-scroll moving-reveal-up moving-delay-5 w-full sm:w-auto">
+                    GET DIRECTIONS
+                </a>
+                <a href="${_SUA_MOVE_BOOK}" target="_blank" rel="noopener noreferrer"
+                    class="btn-secondary moving-banner-btn-secondary animate-on-scroll moving-reveal-up moving-delay-6 w-full sm:w-auto">
+                    BOOK YOUR VISIT
+                </a>
             </div>
 
-            <!-- Open Map Window (desktop center) -->
-            <div class="hidden lg:block lg:col-span-3" aria-hidden="true"></div>
-
-            <!-- Right Crisp Square Address Box -->
-            <div class="lg:col-span-4 animate-on-scroll fade-left delay-100">
-                <div class="glow-card rounded-2xl p-6 sm:p-7 bg-[#131619]/90 backdrop-blur-md border border-[#E5B94C]/45 shadow-[0_24px_60px_rgba(0,0,0,0.65)]" style="--glow-color: #E5B94C;">
-                    <div class="flex items-center gap-2 mb-3">
-                        <i data-lucide="map-pin" class="w-4 h-4 text-[#F5D37A] shrink-0"></i>
-                        <p class="font-heading text-[10px] font-bold uppercase tracking-[0.26em] text-[#E5B94C]">
-                            New Clinic Address
-                        </p>
-                    </div>
-
-                    <p class="font-heading font-bold text-xl sm:text-[1.4rem] tracking-wide leading-snug new-address-glow">
-                        ${_SUA_MOVE_STREET}
-                    </p>
-                    <p class="font-body text-sm text-white/80 mt-1">
-                        ${_SUA_MOVE_CSZ}
-                    </p>
-
-                    <div class="mt-4">
-                        <button type="button" data-copy-moving-address="${_SUA_MOVE_FULL}"
-                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-heading font-bold uppercase tracking-[0.18em] bg-white/5 hover:bg-[#E5B94C]/20 text-white/90 hover:text-[#FFF8E1] border border-white/15 hover:border-[#E5B94C]/55 transition-all cursor-pointer">
-                            <i data-lucide="copy" class="w-3.5 h-3.5 text-[#F5D37A]"></i>
-                            <span data-copy-label>Copy Address</span>
-                        </button>
-                    </div>
-
-                    <div class="mt-5 pt-4 border-t border-white/10 grid grid-cols-2 gap-4 text-xs">
-                        <div>
-                            <p class="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-white/45 mb-1">Phone</p>
-                            <a href="tel:${_SUA_MOVE_PHONE}" class="font-body font-medium text-white hover:text-[#F5D37A] transition-colors whitespace-nowrap">
-                                ${_SUA_MOVE_PHONE}
-                            </a>
-                        </div>
-                        <div>
-                            <p class="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-white/45 mb-1">Hours</p>
-                            <p class="font-body text-white/80 leading-relaxed whitespace-nowrap">
-                                Mon&ndash;Fri 9:30&ndash;5:00<br>
-                                Sat 9:30&ndash;1:00
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <p class="font-body text-xs sm:text-[0.8125rem] text-[#5C554D] leading-relaxed animate-on-scroll moving-reveal-fade moving-delay-7">
+                Same trusted care. Same phone number.
+                <span class="mx-1.5 text-[#AA987C]" aria-hidden="true">&middot;</span>
+                <a href="tel:${_SUA_MOVE_PHONE}" aria-label="Call SUA GLOW at ${_SUA_MOVE_PHONE}"
+                    class="font-medium text-[#404345] hover:text-[#78654C] underline decoration-[#AA987C]/60 underline-offset-4 transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D6B54] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA]">
+                    ${_SUA_MOVE_PHONE}
+                </a>
+            </p>
         </div>
     </div>
-
-    <!-- Subtle Map Attribution -->
-    <span class="absolute bottom-2 right-3 z-20 text-[9px] font-body text-white/35 tracking-wide pointer-events-none select-none">
-        Map &copy; Esri / OpenStreetMap
-    </span>
 </section>
 `;
