@@ -1771,12 +1771,76 @@ mark.search-highlight {
     );
 }
 
+.moving-opening-pill {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, #6E4E0A 0%, #855F0C 50%, #966C10 100%) padding-box,
+        conic-gradient(
+            from var(--glow-angle, 0deg),
+            #5A3E06 0deg,
+            #C89618 125deg,
+            #FFF2B2 230deg,
+            #FFFFFF 265deg,
+            #DFAB22 305deg,
+            #5A3E06 360deg
+        ) border-box;
+    color: #FFEAA8;
+    border: 2px solid transparent;
+    box-shadow:
+        inset 0 2px 6px rgba(36, 20, 0, 0.55),
+        inset 0 1px 2px rgba(36, 20, 0, 0.42),
+        inset 0 -1px 2px rgba(255, 240, 178, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.92),
+        0 -1px 0 rgba(120, 101, 76, 0.3);
+    animation: spin-glow 4.2s linear infinite;
+}
+
+@keyframes movingPillCharFade {
+    0%, 100% {
+        color: #FFEAA8;
+        opacity: 1;
+        text-shadow: 0 1px 2px rgba(36, 20, 0, 0.5);
+    }
+    14% {
+        color: #FFFFFF;
+        opacity: 1;
+        text-shadow:
+            0 0 10px rgba(255, 255, 255, 0.95),
+            0 0 18px rgba(255, 242, 178, 0.8),
+            0 1px 2px rgba(36, 20, 0, 0.4);
+    }
+    30% {
+        color: #FFEAA8;
+        opacity: 1;
+        text-shadow: 0 1px 2px rgba(36, 20, 0, 0.5);
+    }
+}
+
+.moving-pill-track {
+    white-space: nowrap;
+}
+
+.moving-pill-char {
+    display: inline-block;
+    opacity: 1;
+    color: #FFEAA8;
+    will-change: color, text-shadow;
+    animation: movingPillCharFade 4.8s ease-in-out infinite;
+    animation-delay: calc(var(--char-i, 0) * 40ms);
+}
+
+.moving-pill-space {
+    display: inline-block;
+    width: 0.35em;
+}
+
 .moving-banner-btn-primary {
     background-color: #7D6B54;
     color: #FFFFFF;
-    padding: 0.875rem 1.75rem !important;
+    padding: 0.875rem 1.5rem !important;
     font-size: 0.75rem !important;
-    letter-spacing: 0.16em !important;
+    letter-spacing: 0.14em !important;
     box-shadow: 0 4px 16px rgba(125, 107, 84, 0.22);
 }
 
@@ -1795,9 +1859,9 @@ mark.search-highlight {
     border-color: #8A775E;
     color: #2F2C28;
     background-color: rgba(247, 242, 234, 0.75);
-    padding: 0.875rem 1.75rem !important;
+    padding: 0.875rem 1.5rem !important;
     font-size: 0.75rem !important;
-    letter-spacing: 0.16em !important;
+    letter-spacing: 0.14em !important;
 }
 
 .moving-banner-btn-secondary:hover {
@@ -1865,6 +1929,20 @@ mark.search-highlight {
         transform: none !important;
         transition: none !important;
         transition-delay: 0ms !important;
+    }
+
+    .moving-opening-pill {
+        animation: none !important;
+        background: linear-gradient(180deg, #6E4E0A 0%, #855F0C 50%, #966C10 100%);
+        border-color: #C89618;
+    }
+
+    .moving-pill-char {
+        animation: none !important;
+        opacity: 1 !important;
+        color: #FFFFFF !important;
+        text-shadow: 0 1px 2px rgba(36, 20, 0, 0.5);
+        transform: none !important;
     }
 }
 

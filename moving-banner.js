@@ -23,6 +23,12 @@ const _SUA_MOVE_FULL = (_SUA_MOVE_BIZ.address && _SUA_MOVE_BIZ.address.full) || 
 const _SUA_MOVE_PHONE = _SUA_MOVE_BIZ.phone || '972-665-8737';
 const _SUA_MOVE_DIR = (_SUA_MOVE_BIZ.maps && _SUA_MOVE_BIZ.maps.directionsUrl) || 'https://www.google.com/maps/search/?api=1&query=1428+W+Hebron+Pkwy,+Suite+120,+Carrollton,+TX+75010';
 const _SUA_MOVE_BOOK = _SUA_MOVE_BIZ.bookingUrl || 'https://suaglow.myaestheticrecord.com/online-booking/';
+const _SUA_MOVE_PILL_TEXT = 'NEW LOCATION OPENS JANUARY 4';
+const _SUA_MOVE_PILL_CHARS = _SUA_MOVE_PILL_TEXT.split('').map((ch, idx) =>
+    ch === ' '
+        ? `<span class="moving-pill-space" aria-hidden="true">&nbsp;</span>`
+        : `<span class="moving-pill-char" style="--char-i:${idx};" aria-hidden="true">${ch}</span>`
+).join('');
 
 const MOVING_BANNER_HTML = `
 <!-- SUA GLOW "We're Moving" Editorial Announcement Banner -->
@@ -57,9 +63,12 @@ const MOVING_BANNER_HTML = `
     <!-- Editorial Copy Column -->
     <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-5 pb-10 sm:py-10 lg:py-12 xl:py-16">
         <div class="w-full max-w-xl xl:w-[43%] xl:max-w-[520px] text-left">
-            <p class="font-heading text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78654C] mb-3 animate-on-scroll moving-reveal-fade">
-                OUR NEXT CHAPTER &middot; CARROLLTON, TX
-            </p>
+            <div class="mb-3.5 animate-on-scroll moving-reveal-fade">
+                <span class="moving-opening-pill inline-flex items-center px-4 py-1.5 rounded-full font-heading text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em]">
+                    <span class="sr-only">${_SUA_MOVE_PILL_TEXT}</span>
+                    <span class="moving-pill-track relative z-10 inline-flex items-center" aria-hidden="true">${_SUA_MOVE_PILL_CHARS}</span>
+                </span>
+            </div>
 
             <h2 id="moving-announcement-heading" class="heading-wide text-[2rem] sm:text-[2.5rem] xl:text-[3.1rem] text-[#23211E] leading-[1.08] font-light tracking-[0.1em] mb-2.5 animate-on-scroll moving-reveal-fade moving-delay-1">
                 WE&rsquo;RE MOVING.
@@ -92,13 +101,13 @@ const MOVING_BANNER_HTML = `
             </address>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-5">
-                <a href="${_SUA_MOVE_DIR}" target="_blank" rel="noopener noreferrer"
-                    class="btn-primary moving-banner-btn-primary animate-on-scroll moving-reveal-up moving-delay-5 w-full sm:w-auto">
-                    GET DIRECTIONS
-                </a>
                 <a href="${_SUA_MOVE_BOOK}" target="_blank" rel="noopener noreferrer"
-                    class="btn-secondary moving-banner-btn-secondary animate-on-scroll moving-reveal-up moving-delay-6 w-full sm:w-auto">
+                    class="btn-primary moving-banner-btn-primary animate-on-scroll moving-reveal-up moving-delay-5 w-full sm:w-auto">
                     BOOK YOUR VISIT
+                </a>
+                <a href="${_SUA_MOVE_DIR}" target="_blank" rel="noopener noreferrer"
+                    class="btn-secondary moving-banner-btn-secondary animate-on-scroll moving-reveal-up moving-delay-6 w-full sm:w-auto">
+                    NEW LOCATION DIRECTIONS
                 </a>
             </div>
 
