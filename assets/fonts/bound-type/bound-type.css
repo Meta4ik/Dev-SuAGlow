@@ -1,0 +1,190 @@
+/* Bound Type v1.0.0 Superfamilies (12 Variable Fonts, SIL OFL 1.1):
+ *   Bound (IBM Plex base): Bound Sans, Bound Serif, Bound Mono
+ *   Bound Humanist (Adobe Source base): Bound Humanist Sans, Bound Humanist Serif, Bound Humanist Mono
+ */
+@font-face {
+  font-family: 'Bound Sans';
+  src: url('./BoundSans-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Sans';
+  src: url('./BoundSans-Italic-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-stretch: 75% 100%;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Serif';
+  src: url('./BoundSerif-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Serif';
+  src: url('./BoundSerif-Italic-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Mono';
+  src: url('./BoundMono-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Mono';
+  src: url('./BoundMono-Italic-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Humanist Sans';
+  src: url('./BoundHumanistSans-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Humanist Sans';
+  src: url('./BoundHumanistSans-Italic-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Humanist Serif';
+  src: url('./BoundHumanistSerif-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Humanist Serif';
+  src: url('./BoundHumanistSerif-Italic-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Humanist Mono';
+  src: url('./BoundHumanistMono-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Humanist Mono';
+  src: url('./BoundHumanistMono-Italic-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bound-grad: 0;
+  --bound-opsz: 14;
+  --bound-night-grad: -65;
+  --bound-deep-night-grad: -85;
+  --bound-slate-grad: -58;
+  --bound-micro-opsz: 8;
+}
+
+/* Pin font-optical-sizing: none so browser auto-opsz never shifts line breaks between light and dark themes */
+.bound-sans {
+  font-family: 'Bound Sans', system-ui, -apple-system, sans-serif;
+  font-feature-settings: "kern" 1, "calt" 1;
+  font-optical-sizing: none;
+  font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
+  font-synthesis: none;
+}
+
+.bound-serif {
+  font-family: 'Bound Serif', Georgia, serif;
+  font-feature-settings: "kern" 1, "calt" 1;
+  font-optical-sizing: none;
+  font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
+  font-synthesis: none;
+}
+
+.bound-mono {
+  font-family: 'Bound Mono', ui-monospace, monospace;
+  font-feature-settings: "calt" 0;
+  font-optical-sizing: none;
+  font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
+  font-synthesis: none;
+}
+
+.bound-humanist-sans {
+  font-family: 'Bound Humanist Sans', system-ui, -apple-system, sans-serif;
+  font-feature-settings: "kern" 1, "calt" 1;
+  font-optical-sizing: none;
+  font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
+  font-synthesis: none;
+}
+
+.bound-humanist-serif {
+  font-family: 'Bound Humanist Serif', Georgia, serif;
+  font-feature-settings: "kern" 1, "calt" 1;
+  font-optical-sizing: none;
+  font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
+  font-synthesis: none;
+}
+
+.bound-humanist-mono {
+  font-family: 'Bound Humanist Mono', ui-monospace, monospace;
+  font-feature-settings: "calt" 0;
+  font-optical-sizing: none;
+  font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
+  font-synthesis: none;
+}
+
+.bound-night {
+  --bound-grad: var(--bound-night-grad);
+  font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
+}
+
+.bound-deep-night {
+  --bound-grad: var(--bound-deep-night-grad);
+  font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
+}
+
+.bound-slate {
+  --bound-grad: var(--bound-slate-grad);
+  font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
+}
+
+.bound-micro {
+  --bound-opsz: var(--bound-micro-opsz);
+  font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
+}
+
+/* Match 1-pixel physical stem floor: micro 9-11px labels hold GRAD 0 inside or combined with dark surfaces */
+.bound-night .bound-micro,
+.bound-night.bound-micro,
+.bound-deep-night .bound-micro,
+.bound-deep-night.bound-micro,
+.bound-slate .bound-micro,
+.bound-slate.bound-micro {
+  --bound-grad: 0;
+  font-variation-settings: "GRAD" 0, "opsz" var(--bound-opsz, 8);
+}
