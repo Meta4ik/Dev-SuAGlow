@@ -616,18 +616,23 @@
 
                 <!-- 10. Contact -->
                 <div class="mobile-accordion pb-2">
-                    <button
-                        class="accordion-trigger flex items-center justify-between w-full font-heading text-base font-bold text-near-black py-3 min-h-[44px] text-left hover:text-taupe transition-colors">
-                        <span class="flex items-center gap-2.5">
+                    <div class="flex items-center justify-between w-full">
+                        <a href="contact.html"
+                            class="flex-1 flex items-center gap-2.5 font-heading text-base font-bold text-near-black py-3 min-h-[44px] text-left hover:text-taupe transition-colors">
                             <i data-lucide="map-pin" class="w-4 h-4 text-taupe"></i>
                             Contact
-                        </span>
-                        <i data-lucide="plus" class="w-4 h-4 text-charcoal/50"></i>
-                    </button>
+                        </a>
+                        <button type="button"
+                            aria-label="Toggle Contact submenu"
+                            aria-expanded="false"
+                            class="accordion-trigger flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] text-charcoal/50 hover:text-taupe transition-colors shrink-0">
+                            <i data-lucide="plus" class="w-4 h-4 text-charcoal/50"></i>
+                        </button>
+                    </div>
                     <div class="accordion-content hidden flex flex-col gap-2 pl-4 pb-3 mt-1">
+                        <a href="contact.html" class="font-body text-sm text-charcoal/70 hover:text-taupe transition-colors py-1 min-h-[36px] flex items-center">Contact Us &amp; Clinic Hours</a>
                         <a href="https://suaglow.myaestheticrecord.com/online-booking/" target="_blank" class="font-body text-sm text-charcoal/70 hover:text-taupe transition-colors py-1 min-h-[36px] flex items-center">Book Online</a>
                         <a href="https://suaglow.myaestheticrecord.com/register" target="_blank" class="font-body text-sm text-charcoal/70 hover:text-taupe transition-colors py-1 min-h-[36px] flex items-center">New Patient Forms</a>
-                        <a href="contact.html" class="font-body text-sm text-charcoal/70 hover:text-taupe transition-colors py-1 min-h-[36px] flex items-center">Location &amp; Clinic Hours</a>
                     </div>
                 </div>
 

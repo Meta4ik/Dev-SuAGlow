@@ -341,14 +341,27 @@ function initMobileDrawer() {
 function initMobileAccordions() {
   document.querySelectorAll('.accordion-trigger').forEach(trigger => {
     trigger.addEventListener('click', () => {
-      const content = trigger.nextElementSibling;
-      const icon = trigger.querySelector('[data-lucide]');
+      const accordion = trigger.closest('.mobile-accordion');
+      const content = (accordion && accordion.querySelector('.accordion-content')) || trigger.nextElementSibling;
+      if (!content) return;
 
       content.classList.toggle('hidden');
-      if (icon) {
-        const isHidden = content.classList.contains('hidden');
-        icon.setAttribute('data-lucide', isHidden ? 'plus' : 'minus');
+      const isHidden = content.classList.contains('hidden');
+      trigger.setAttribute('aria-expanded', String(!isHidden));
+
+      const icons = trigger.querySelectorAll('[data-lucide]');
+      const icon = icons.length ? icons[icons.length - 1] : null;
+      if (icon && window.lucide) {
+        const iconClass = icon.getAttribute('class') || 'w-4 h-4 text-charcoal/50';
+        const replacement = document.createElement('i');
+        replacement.setAttribute('data-lucide', isHidden ? 'plus' : 'minus');
+        replacement.setAttribute('class', iconClass);
+        icon.replaceWith(replacement);
         lucide.createIcons();
+      }
+
+      if (!isHidden) {
+        content.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     });
   });

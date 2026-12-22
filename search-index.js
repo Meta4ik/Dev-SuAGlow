@@ -2437,7 +2437,7 @@ const SEARCH_INDEX = [
     "title": "Aura 3D Skin Analysis& Digital Twin",
     "pageTitle": "Skin Health",
     "category": "Skin Health",
-    "content": "Your skin has receipts. Let's read them. With one advanced capture, Aura creates a photorealistic 3D digital twin of your face + neck—giving your SUA Glow provider a closer look at pores, texture, fine lines, redness, brown spots, and facial proportions before building your personalized aesthetic plan. Photorealistic 3D facial imaging & diagnostic mapping Provider-guided consultation & customized glow strategy $100 consultation fee applies 100% toward treatment within 60 days",
+    "content": "Your skin has receipts. Let's read them. With one advanced capture, Aura creates a photorealistic 3D digital twin of your face + neck—giving your SUA Glow provider a closer look at pores, texture, fine lines, redness, brown spots, and facial proportions before building your personalized aesthetic plan. Photorealistic 3D facial imaging & diagnostic mapping Provider-guided consultation & customized glow strategy $50 consultation fee applies 100% toward treatment within 60 days",
     "snippet": "Your skin has receipts. Let's read them. With one advanced capture, Aura creates a photorealistic 3D digital twin of your face + neck—giving your SUA Glow provi..."
   },
   {
