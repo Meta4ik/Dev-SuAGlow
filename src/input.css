@@ -1726,3 +1726,166 @@ mark.search-highlight {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cline x1='26.5' y1='26.5' x2='36.5' y2='36.5' stroke='%23131619' stroke-width='6.5' stroke-linecap='round'/%3E%3Cline x1='26.5' y1='26.5' x2='36.5' y2='36.5' stroke='%23AA987C' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='17' r='13.5' fill='%23131619' fill-opacity='0.88' stroke='%23AA987C' stroke-width='2.8'/%3E%3Ccircle cx='17' cy='17' r='10.5' fill='none' stroke='%23E8D8BE' stroke-opacity='0.35' stroke-width='1'/%3E%3Cline x1='11.5' y1='17' x2='22.5' y2='17' stroke='%23F6F7F8' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 17 17, zoom-out !important;
 }
 
+/* ================================================
+   Topbar New Address — Slow Subtle Warm-Gold Glow
+   ================================================ */
+@keyframes addressSlowGlow {
+    0%, 100% {
+        color: rgba(255, 255, 255, 0.88);
+        text-shadow: 0 0 4px rgba(229, 185, 76, 0.22);
+    }
+    50% {
+        color: #FFF6DC;
+        text-shadow:
+            0 0 10px rgba(245, 211, 122, 0.72),
+            0 0 20px rgba(170, 152, 124, 0.42);
+    }
+}
+
+.new-address-glow,
+.new-address-flicker {
+    color: rgba(255, 255, 255, 0.9);
+    animation: addressSlowGlow 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .new-address-glow,
+    .new-address-flicker {
+        animation: none !important;
+        color: #FFF6DC;
+        text-shadow: 0 0 6px rgba(229, 185, 76, 0.35);
+    }
+}
+
+/* ================================================
+   We're Moving Announcement Banner Animations
+   ================================================ */
+@keyframes movingGoldShimmer {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes movingBorderBeam {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.9;
+    }
+    85% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateX(300%);
+        opacity: 0;
+    }
+}
+
+@keyframes movingOrbDrift {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(24px, -18px) scale(1.08);
+    }
+}
+
+@keyframes movingRouteDash {
+    from {
+        stroke-dashoffset: 32;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes movingSparkle {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.75);
+    }
+    50% {
+        opacity: 0.95;
+        transform: scale(1.35);
+    }
+}
+
+.moving-gold-shimmer {
+    background: linear-gradient(110deg, #AA987C 15%, #FFF4C8 44%, #E5B94C 56%, #AA987C 85%);
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: movingGoldShimmer 5.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+.moving-border-beam {
+    position: absolute;
+    left: 0;
+    width: 34%;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0%, #E5B94C 45%, #FFF5C8 55%, transparent 100%);
+    box-shadow: 0 0 14px rgba(245, 211, 122, 0.75);
+    animation: movingBorderBeam 6s ease-in-out infinite;
+    z-index: 20;
+}
+
+.moving-border-beam-top {
+    top: 0;
+}
+
+.moving-border-beam-bottom {
+    bottom: 0;
+    animation-delay: 3s;
+}
+
+.moving-orb-a {
+    animation: movingOrbDrift 11s ease-in-out infinite;
+}
+
+.moving-orb-b {
+    animation: movingOrbDrift 14s ease-in-out infinite reverse;
+}
+
+.moving-route-path {
+    stroke-dasharray: 5 5;
+    animation: movingRouteDash 2.2s linear infinite;
+}
+
+.moving-sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: #FFF3C4;
+    box-shadow: 0 0 10px 2px rgba(245, 211, 122, 0.85);
+    animation: movingSparkle 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moving-gold-shimmer,
+    .moving-border-beam,
+    .moving-orb-a,
+    .moving-orb-b,
+    .moving-route-path,
+    .moving-sparkle {
+        animation: none !important;
+    }
+
+    .moving-border-beam {
+        display: none;
+    }
+}
+
+
+

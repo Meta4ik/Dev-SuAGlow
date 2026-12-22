@@ -123,6 +123,55 @@ function initNearMe() {
 }
 
 /**
+ * "We're Moving" Announcement Banner Injection
+ */
+function initMovingBanner() {
+  const placeholder = document.getElementById('moving-banner-placeholder');
+  if (!placeholder) return;
+
+  if (typeof MOVING_BANNER_HTML !== 'undefined') {
+    const isSubfolder = window.location.pathname.includes('/education/') || window.location.pathname.includes('/dev-tools/');
+    let html = MOVING_BANNER_HTML;
+
+    if (isSubfolder) {
+      html = html.replace(/(href|src)="(?!(http|https|\/|#|\.\.\/|tel:|mailto:))([^"]+)"/g, '$1="../$3"');
+    }
+
+    placeholder.innerHTML = html;
+
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    placeholder.querySelectorAll('.animate-on-scroll').forEach(el => revealObserver.observe(el));
+
+    placeholder.querySelectorAll('[data-copy-moving-address]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const addr = btn.getAttribute('data-copy-moving-address');
+        const label = btn.querySelector('[data-copy-label]');
+        if (!addr || !navigator.clipboard) return;
+        navigator.clipboard.writeText(addr).then(() => {
+          if (label) {
+            const orig = label.textContent;
+            label.textContent = 'Address Copied';
+            setTimeout(() => { label.textContent = orig; }, 2000);
+          }
+        }).catch(() => {});
+      });
+    });
+  }
+}
+
+/**
  * Oligio X Banner Section Injection
  */
 function initOligioBanner() {
@@ -398,6 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initFooter();
   initNearMe();
+  initMovingBanner();
   initOligioBanner();
   initNews();
   initSophia();
