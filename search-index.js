@@ -1,4 +1,4 @@
-// Auto-generated Search Index for SUA K-Glow. Do not edit directly.
+// Auto-generated Search Index for SUA GLOW. Do not edit directly.
 const SEARCH_INDEX = [
   {
     "url": "3d-skin-analysis.html#hero",
@@ -361,12 +361,12 @@ const SEARCH_INDEX = [
     "snippet": "Schedule online 24/7 through our booking portal. Choose your treatment, pick a time, and we'll handle the rest. New patients welcome — no referral needed. Onlin..."
   },
   {
-    "url": "contact.html",
+    "url": "contact.html#contact-promotions",
     "title": "SpecialPromotions",
     "pageTitle": "Contact & Book",
     "category": "Spa Treatments",
-    "content": "We regularly offer exclusive deals on our most popular K-Beauty treatments — from Rejuran Healer bundles to Skintox packages and seasonal launch offers. Check back often or ask us at your visit. Lunar Glow Package Signature launch offer · 50 spots Skintox Seoul Edition Pore refinement · natural glow LDM Ultrasound Package Deep hydration · inflammation calm",
-    "snippet": "We regularly offer exclusive deals on our most popular K-Beauty treatments — from Rejuran Healer bundles to Skintox packages and seasonal launch offers. Check b..."
+    "content": "Explore our December “Seoul Much Glow” holiday exclusives — Korean Gyeong-Rak facial sculpting, one-time K-Beauty Signature Facials with no membership required, and physician-guided Korean Scalp & Hair Rejuvenation. Offers valid through December 31, 2026.",
+    "snippet": "Explore our December “Seoul Much Glow” holiday exclusives — Korean Gyeong-Rak facial sculpting, one-time K-Beauty Signature Facials with no membership required,..."
   },
   {
     "url": "contact.html",
@@ -787,7 +787,7 @@ const SEARCH_INDEX = [
   {
     "url": "index.html#hero",
     "title": "The Art of Korean Skincare in Dallas.",
-    "pageTitle": "SUA K-Glow",
+    "pageTitle": "SUA GLOW",
     "category": "Premier\n                    K-Beauty Destination",
     "content": "Because beautiful skin begins with healthy skin. SUA Glow Medspa brings the secrets of Korean beauty to Dallas where science, precision, and elegance meet. We rejuvenate your skin from within for that effortless, glass-skin radiance. Advanced Korean technology • Personalized treatment plans • Physician-guided care",
     "snippet": "Because beautiful skin begins with healthy skin. SUA Glow Medspa brings the secrets of Korean beauty to Dallas where science, precision, and elegance meet. We r..."
@@ -795,7 +795,7 @@ const SEARCH_INDEX = [
   {
     "url": "index.html#consultation-policy",
     "title": "Every Glow Begins With a Plan Every GlowBegins with a Plan",
-    "pageTitle": "SUA K-Glow",
+    "pageTitle": "SUA GLOW",
     "category": "Premier\n                    K-Beauty Destination",
     "content": "Enjoy dedicated one-on-one time with your provider to discuss your skin, goals and personalized treatment options.",
     "snippet": "Enjoy dedicated one-on-one time with your provider to discuss your skin, goals and personalized treatment options."
@@ -803,7 +803,7 @@ const SEARCH_INDEX = [
   {
     "url": "index.html#treatments",
     "title": "Refined Results",
-    "pageTitle": "SUA K-Glow",
+    "pageTitle": "SUA GLOW",
     "category": "Premier\n                    K-Beauty Destination",
     "content": "Discover our most sought-after K-Beauty treatments, focused on hydration, skin quality, and natural rejuvenation. Healing, hydration, and collagen support for true Korean Glass Skin. Cosmetic & Medical Tox, HA Fillers, and Biostimulators for balanced results. Advanced protocols for acne scars, surgical scars, stretch marks, and keloids. SUA Glow Signature, One Day Glow, and Bridal Glow for special occasions. Oligio X RF Lifting, LDM Ultrasound, and Microneedling for skin tightening. Water Drop Lifting, Salmon PN Facial, and Glow & Hydration protocols.",
     "snippet": "Discover our most sought-after K-Beauty treatments, focused on hydration, skin quality, and natural rejuvenation. Healing, hydration, and collagen support for t..."
@@ -811,7 +811,7 @@ const SEARCH_INDEX = [
   {
     "url": "index.html#membership-tiers",
     "title": "TWO RITUALS. ENDLESS GLOW.",
-    "pageTitle": "SUA K-Glow",
+    "pageTitle": "SUA GLOW",
     "category": "Premier\n                    K-Beauty Destination",
     "content": "From everyday skin maintenance to advanced Korean skincare, discover the monthly ritual made for you. 60-MINUTE RITUAL THE 5-STEP GLOW RITUAL Dermabrasion • AquaFacial • Facial Sculpting • LED Red Light Therapy • Korean Modeling Mask 90-MINUTE RITUAL THE 5-LAYER GLASS SKIN RITUAL AquaFacial • Needle-Free Skin Booster • LDM Water Drop Lifting • LED Red Light Therapy • Glutathione Wellness Boost",
     "snippet": "From everyday skin maintenance to advanced Korean skincare, discover the monthly ritual made for you. 60-MINUTE RITUAL THE 5-STEP GLOW RITUAL Dermabrasion • Aqu..."
@@ -819,7 +819,7 @@ const SEARCH_INDEX = [
   {
     "url": "index.html#glow-stories",
     "title": "Glow Stories",
-    "pageTitle": "SUA K-Glow",
+    "pageTitle": "SUA GLOW",
     "category": "Premier\n                    K-Beauty Destination",
     "content": "\"I had an excellent experience with Sophia during my Juvelook skinbooster treatment... Sophia was incredibly gentle, patient, and attentive throughout the entire process, which made a big difference in comfort. Highly recommend!\" IK Patient \"I’ve been to a few different med spas, but Sophia really stood out. You can tell she genuinely cares about her clients and takes pride in what she does... My skin has never looked better! I’m so happy I found her.\" A Lee Patient \"I recently had a Botox treatment at SUA Glow, and I’m very satisfied with the results. Sophia was professional, friendly, and made me feel comfortable... The outcome looks natural—not frozen! I would definitely recommend this clinic.\" Jung Lee Patient \"Excellent service & pain free botox. Highly recommended!!!\" H. Hawoon Kim Verified Google Review \"Trying out Xeomin for the first time today! Sophia was very sweet and explained to me very well about what I'm getting. The office is very clean and professional. Can't wait to come back for my new beauty routine.\" Karen Dang Verified Google Review \"I went to SUA Glow for a consultation with Sophia, and she was absolutely wonderful. She was very thorough in explaining which procedure would work best for my concerns and walked me through Juvelook in a thoughtful, detailed way.\" Erica Kim Verified Google Review",
     "snippet": "\"I had an excellent experience with Sophia during my Juvelook skinbooster treatment... Sophia was incredibly gentle, patient, and attentive throughout the entir..."
@@ -827,7 +827,7 @@ const SEARCH_INDEX = [
   {
     "url": "index.html",
     "title": "Follow Our Glow",
-    "pageTitle": "SUA K-Glow",
+    "pageTitle": "SUA GLOW",
     "category": "Premier\n                    K-Beauty Destination",
     "content": "Stay connected with us on Instagram for the latest K-Beauty transformations, skincare tips, and exclusive insights from our Carrollton clinic.",
     "snippet": "Stay connected with us on Instagram for the latest K-Beauty transformations, skincare tips, and exclusive insights from our Carrollton clinic."
@@ -835,7 +835,7 @@ const SEARCH_INDEX = [
   {
     "url": "index.html#final-consultation-cta",
     "title": "K-Beauty doesn't chase trends.It builds better skin.",
-    "pageTitle": "SUA K-Glow",
+    "pageTitle": "SUA GLOW",
     "category": "Premier\n                    K-Beauty Destination",
     "content": "K-Beauty Medspa • Carrollton HQ",
     "snippet": "K-Beauty Medspa • Carrollton HQ"
@@ -1594,8 +1594,8 @@ const SEARCH_INDEX = [
   },
   {
     "url": "navbar.html",
-    "title": "SUA Glow",
-    "pageTitle": "SUA Glow",
+    "title": "SUA GLOW",
+    "pageTitle": "SUA GLOW",
     "category": "Skin Quality Boosters",
     "content": "Healing Essence Hydration & Glow Collagen Stimulation Dermal Matrix Cosmetic Tox & SkinTox Medical Tox (TMJ / Hyperhidrosis) HA Dermal Fillers Biostimulators (Sculptra & Radiesse) Oligio X RF Lifting LDM Water Drop Lifting SkinPen Microneedling Needle-free DEP Infusion Picosecond Laser Soon Korean Scalp & Hair Rejuvenation Acne Scars Surgical Scars Stretch Marks Keloid Treatment SUA Glow Signature One Day Glow Bridal Glow Seoul Man Treatment LDM Water Drop Lifting Salmon PN Facial Glass Skin Hydration & Glow Collagen Stimulation Tone Up Facial Medical Weight Loss Compounded GLP-1 • Body Reset Glow Infusion Therapy IV Infusions • IV Push Therapy Body Contouring Soon Oligio X Body • EmSculpt Targeted Peptides Soon Bio-Regenerative Peptides Women's Hormone Balance Soon Hormone Optimization • Metabolic Pelvic Health Soon Red Light Therapy Soon Advanced Testing Soon Men's Testosterone Soon Our Story Resources",
     "snippet": "Healing Essence Hydration & Glow Collagen Stimulation Dermal Matrix Cosmetic Tox & SkinTox Medical Tox (TMJ / Hyperhidrosis) HA Dermal Fillers Biostimulators (S..."
@@ -2347,7 +2347,7 @@ const SEARCH_INDEX = [
   {
     "url": "signature-treatment.html#hero",
     "title": "SignatureTreatment",
-    "pageTitle": "SUA Glow Signature Treatment",
+    "pageTitle": "SUA GLOW Signature Treatment",
     "category": "SUA Glow Signature Treatment",
     "content": "Personalized Korean-inspired aesthetic refinement. Quiet skin over frozen faces. Because your skin is unique.",
     "snippet": "Personalized Korean-inspired aesthetic refinement. Quiet skin over frozen faces. Because your skin is unique."
@@ -2355,7 +2355,7 @@ const SEARCH_INDEX = [
   {
     "url": "signature-treatment.html#what-is",
     "title": "Personalized Skin Quality",
-    "pageTitle": "SUA Glow Signature Treatment",
+    "pageTitle": "SUA GLOW Signature Treatment",
     "category": "SUA Glow Signature Treatment",
     "content": "The Seoul Skin Philosophy Not every patient needs the same treatment. And not every face should look treated. At SUA Glow, the Signature Treatment is a personalized Korean-inspired skin quality program. We design a plan around your skin condition, facial movement, texture concerns, hydration levels, and long-term skin goals. Because in Seoul aesthetics, the best results rarely come from a single syringe or trend. • Quiet Skin • Glass Skin Finish • Smooth Texture • Hydration Boost • Refined Pores • Subtle Balance Custom Aesthetic Planning",
     "snippet": "The Seoul Skin Philosophy Not every patient needs the same treatment. And not every face should look treated. At SUA Glow, the Signature Treatment is a personal..."
@@ -2363,7 +2363,7 @@ const SEARCH_INDEX = [
   {
     "url": "signature-treatment.html#philosophies",
     "title": "Four Pillars of Signature Refinement",
-    "pageTitle": "SUA Glow Signature Treatment",
+    "pageTitle": "SUA GLOW Signature Treatment",
     "category": "SUA Glow Signature Treatment",
     "content": "The Strategic K-Beauty Approach Deep hydration-focused skin boosters provide the foundation for a healthy glow, creating the \"Glass Skin\" effect. Moisture Balance Skin Resilience Lasting Glow SkinTox-style micro-neuromodulator techniques preserve natural facial expressions while reducing excessive pull. Quiet Skin Pore Refinement Subtle Control Customized microneedling and skin-barrier support planning to smooth rough patches and uneven surfaces. Smooth Finish Even Reflection Polished Look Strategic layering and proportion balancing. Because subtle refinement is still beautiful. Proportions Natural Balance Bespoke Plan",
     "snippet": "The Strategic K-Beauty Approach Deep hydration-focused skin boosters provide the foundation for a healthy glow, creating the \"Glass Skin\" effect. Moisture Balan..."
@@ -2371,7 +2371,7 @@ const SEARCH_INDEX = [
   {
     "url": "signature-treatment.html#treatment-benefits",
     "title": "Signature Skin Quality Results",
-    "pageTitle": "SUA Glow Signature Treatment",
+    "pageTitle": "SUA GLOW Signature Treatment",
     "category": "SUA Glow Signature Treatment",
     "content": "Personalized For Your Skin Improving skin behavior to naturally minimize the appearance of enlarged pores. Softening rough patches and irregular surface texture for a polished finish. Restoring the inner light of the skin through deep-level hydration and balanced shine. Strengthening the skin's defense system against environmental stress and sensitivity. Supporting long-term structural integrity and elasticity of the dermal matrix. A “refreshed” look that prioritizes your natural facial harmony over dramatic change.",
     "snippet": "Personalized For Your Skin Improving skin behavior to naturally minimize the appearance of enlarged pores. Softening rough patches and irregular surface texture..."
@@ -2379,7 +2379,7 @@ const SEARCH_INDEX = [
   {
     "url": "signature-treatment.html#why-sua",
     "title": "The SUA Glow Signature Philosophy",
-    "pageTitle": "SUA Glow Signature Treatment",
+    "pageTitle": "SUA GLOW Signature Treatment",
     "category": "SUA Glow Signature Treatment",
     "content": "Seoul Precision. Skin Health Focused. At SUA Glow, treatment recommendations are individualized because not all skin behaves the same way. We prioritize skin refinement over excess, and balance over trends. No copy-and-paste protocols. No \"everyone gets the same face\" philosophy. Healthier-looking skin is built strategically—not aggressively. Evaluating skin texture, hydration levels, facial movement patterns, and treatment goals. Combining hydration, refinement, and collagen-support for a synergy seen in top Seoul clinics. Investing in your skin architecture for results that improve naturally over time.",
     "snippet": "Seoul Precision. Skin Health Focused. At SUA Glow, treatment recommendations are individualized because not all skin behaves the same way. We prioritize skin re..."
@@ -2387,7 +2387,7 @@ const SEARCH_INDEX = [
   {
     "url": "signature-treatment.html#expect",
     "title": "The Signature Journey",
-    "pageTitle": "SUA Glow Signature Treatment",
+    "pageTitle": "SUA GLOW Signature Treatment",
     "category": "SUA Glow Signature Treatment",
     "content": "Personalized assessment to identify your skin's current barrier health, hydration levels, and structural needs. A customized combination of SkinTox, boosters, and texture support tailored strictly to you. Variable based on selected treatments, but prioritized for minimal disruption. Gradual, long-term improvement in skin behavior and a refined, healthy appearance.",
     "snippet": "Personalized assessment to identify your skin's current barrier health, hydration levels, and structural needs. A customized combination of SkinTox, boosters, a..."
@@ -2395,7 +2395,7 @@ const SEARCH_INDEX = [
   {
     "url": "signature-treatment.html#all-treatments",
     "title": "Explore All Signature Treatments",
-    "pageTitle": "SUA Glow Signature Treatment",
+    "pageTitle": "SUA GLOW Signature Treatment",
     "category": "SUA Glow Signature Treatment",
     "content": "Each Program. Personalized for You. A specialized Korean-inspired program targeting active acne, congestion, and post-acne skin irregularities — built around your skin's inflammatory patterns and healing needs.",
     "snippet": "Each Program. Personalized for You. A specialized Korean-inspired program targeting active acne, congestion, and post-acne skin irregularities — built around yo..."
@@ -2403,7 +2403,7 @@ const SEARCH_INDEX = [
   {
     "url": "signature-treatment.html#faq",
     "title": "Signature Treatment FAQs",
-    "pageTitle": "SUA Glow Signature Treatment",
+    "pageTitle": "SUA GLOW Signature Treatment",
     "category": "SUA Glow Signature Treatment",
     "content": "The SUA Glow Signature Treatment is a personalized Korean-inspired skin quality treatment plan designed around each patient’s skin condition, texture concerns, hydration levels, and facial movement patterns. Treatment plans may combine multiple skin-quality-focused approaches to support healthier-looking, smoother, and more refined skin over time. SkinTox is a Korean-inspired microdosing neuromodulator technique focused on skin refinement rather than dramatic facial freezing. SkinTox-style approaches may help improve pore appearance, skin texture, excessive shine, overall skin smoothness, and subtle facial refinement. Unlike one-size-fits-all aesthetic treatments, the Signature Treatment is fully customized based on skin behavior, hydration, texture concerns, collagen quality, facial movement, and treatment goals. Because no two faces — or skin types — are exactly the same. Yes — for some patients, energy-based skin tightening treatments such as Oligio X may be incorporated into a personalized Signature Treatment plan depending on skin condition, treatment goals, anatomy, and clinical assessment. At SUA GLOW, treatment planning is individualized because not every patient benefits from the same combination approach.",
     "snippet": "The SUA Glow Signature Treatment is a personalized Korean-inspired skin quality treatment plan designed around each patient’s skin condition, texture concerns, ..."
@@ -2411,7 +2411,7 @@ const SEARCH_INDEX = [
   {
     "url": "signature-treatment.html#final-consultation-cta",
     "title": "Refined movement.Controlled glow.Very Seoul.",
-    "pageTitle": "SUA Glow Signature Treatment",
+    "pageTitle": "SUA GLOW Signature Treatment",
     "category": "SUA Glow Signature Treatment",
     "content": "K-Beauty Medspa • Carrollton HQ All treatments at SUA GLOW are performed under medical oversight. Results are individualized based on patient goals and assessment.",
     "snippet": "K-Beauty Medspa • Carrollton HQ All treatments at SUA GLOW are performed under medical oversight. Results are individualized based on patient goals and assessme..."
@@ -2419,7 +2419,7 @@ const SEARCH_INDEX = [
   {
     "url": "skin-goals-blocks.html",
     "title": "Have a specific skin goal or big day ahead?",
-    "pageTitle": "SUA Glow",
+    "pageTitle": "SUA GLOW",
     "category": "Spa Treatments",
     "content": "Personalized K-beauty solutions for every skin goal and every moment. Need a Glow—Fast? Perfect for when you want your skin looking refreshed, hydrated and luminous—without starting a long-term journey. Replenish & Radiate Deep hydration for dehydrated, dull or tired-looking skin. Restore moisture and bring back your glow. Hydrate & Lift Korean-favorite LDM therapy supports deep hydration, skin comfort and elasticity for healthy-looking, bouncy skin. Repair & Renew Salmon PN supports the appearance of smoother, healthier-looking, more resilient skin from within. Brighten & Even Tone Tone-Up treatments help improve dullness and uneven looking tone for a luminous, radiant finish. Simple. Strong. Refreshed. Designed for men's skin concerns—oil control, pores, texture and aging signs for a clean, healthy look. Your Best Skin for Your Big Day Great skin doesn't start the week before the wedding. Plan ahead with a personalized skin strategy built around your timeline. Smoother. More Even Skin Every scar is different. We evaluate your skin and history to recommend an approach for uneven texture and scars. At SUA Glow, we customize every plan to your skin, goals, and lifestyle. Korean-inspired care. Real results. You.",
     "snippet": "Personalized K-beauty solutions for every skin goal and every moment. Need a Glow—Fast? Perfect for when you want your skin looking refreshed, hydrated and lumi..."
