@@ -784,6 +784,22 @@
     "sizeKb": 95
   },
   {
+    "path": "january-email.html",
+    "filename": "january-email.html",
+    "title": "January 2027 Email Campaign Studio",
+    "fullTitle": "January 2027 Email Campaign Studio | SUA GLOW",
+    "category": "Core Pages",
+    "sizeKb": 33
+  },
+  {
+    "path": "january-social.html",
+    "filename": "january-social.html",
+    "title": "January 2027 Instagram Carousel Studio (1:1)",
+    "fullTitle": "January 2027 Instagram Carousel Studio (1:1) | SUA GLOW",
+    "category": "Core Pages",
+    "sizeKb": 54
+  },
+  {
     "path": "korean-scalp-hair-rejuvenation.html",
     "filename": "korean-scalp-hair-rejuvenation.html",
     "title": "Korean Scalp & Hair Rejuvenation in Carrollton, TX",
@@ -1056,6 +1072,14 @@
     "sizeKb": 7
   },
   {
+    "path": "specials-january.html",
+    "filename": "specials-january.html",
+    "title": "[STAGING] The  January Edition",
+    "fullTitle": "[STAGING] The SUA GLOW January Edition | New Year · New Space · New Glow | SUA GLOW Med Spa",
+    "category": "Core Pages",
+    "sizeKb": 8
+  },
+  {
     "path": "specials-november.html",
     "filename": "specials-november.html",
     "title": "[STAGING] The  November Edit",
@@ -1093,7 +1117,7 @@
     "title": "Project Hub",
     "fullTitle": "Project Hub | SUA GLOW Medical Aesthetics",
     "category": "Core Pages",
-    "sizeKb": 115
+    "sizeKb": 126
   },
   {
     "path": "team-vacation-calendar.html",

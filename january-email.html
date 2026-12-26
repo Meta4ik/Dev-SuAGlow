@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>January 2027 Email Campaign Studio | SUA GLOW</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .font-heading { font-family: 'Montserrat', sans-serif; }
+        .font-body { font-family: 'Poppins', sans-serif; }
+        #email-preview-frame {
+            transition: width 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            background: #0B0D10;
+        }
+        #toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-[#080A0C] text-white min-h-screen antialiased font-body">
+
+    <!-- Sticky Toolbar -->
+    <header class="border-b border-[#E5C88B]/25 bg-[#101316]/95 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-6 py-3.5">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <a href="staging.html" class="flex items-center gap-1.5 text-xs font-heading font-semibold uppercase tracking-wider text-white/60 hover:text-white transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4 text-[#E5C88B]"></i>
+                    <span>Staging Hub</span>
+                </a>
+                <span class="text-white/20">•</span>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span class="text-xs font-heading font-bold uppercase tracking-widest text-[#E5C88B]">
+                        January 2027 Email Campaign Studio
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Viewport Switcher -->
+                <div class="inline-flex rounded-full bg-white/5 border border-white/10 p-0.5">
+                    <button id="btn-desktop" onclick="setPreviewWidth('desktop')" class="px-3 py-1 rounded-full text-[11px] font-heading font-bold uppercase tracking-wider bg-[#E5C88B] text-[#131619] transition-colors inline-flex items-center gap-1">
+                        <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+                        <span>Desktop</span>
+                    </button>
+                    <button id="btn-mobile" onclick="setPreviewWidth('mobile')" class="px-3 py-1 rounded-full text-[11px] font-heading font-bold uppercase tracking-wider text-white/65 hover:text-white transition-colors inline-flex items-center gap-1">
+                        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                        <span>Mobile</span>
+                    </button>
+                </div>
+
+                <!-- Image Host Switcher (Defaults to Live suaglow.com for Brevo Send; auto-switches to Local on localhost) -->
+                <select id="asset-host-select" onchange="rebuildEmail()" class="px-3 py-1.5 rounded-full text-[11px] font-heading font-semibold bg-white/5 border border-[#E5C88B]/35 text-[#F1E4C9] focus:outline-none">
+                    <option value="https://suaglow.com" selected class="bg-[#101316]">Live: suaglow.com (Brevo Ready)</option>
+                    <option value="https://suaglow.vercel.app" class="bg-[#101316]">Staging: suaglow.vercel.app</option>
+                    <option value="local" class="bg-[#101316]">Local Preview (This Machine)</option>
+                </select>
+
+                <button onclick="copyEmailHtml()" class="px-4 py-1.5 rounded-full text-xs font-heading font-bold uppercase tracking-wider text-[#131619] inline-flex items-center gap-1.5 shadow-md hover:brightness-110 transition-all bg-gradient-to-r from-[#EBD6A8] via-[#CFAF75] to-[#AA8B52]">
+                    <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                    <span>Copy Email HTML</span>
+                </button>
+                <button onclick="downloadEmailHtml()" class="px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold uppercase tracking-wider text-[#F1E4C9] hover:text-white bg-white/5 hover:bg-white/10 border border-[#E5C88B]/35 transition-colors inline-flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Download .html</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-10">
+
+        <!-- Subject Lines & Send Metadata Panel -->
+        <section class="max-w-4xl mx-auto mb-8 rounded-2xl bg-[#131619] border border-[#E5C88B]/30 p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                    <span class="text-[10px] font-heading font-bold uppercase tracking-[0.28em] text-[#E5C88B] block">Ready-to-Send Campaign Metadata</span>
+                    <h1 class="font-heading text-lg sm:text-xl font-bold text-white">Subject Lines &amp; Preview Text</h1>
+                </div>
+                <span class="text-[11px] text-white/55">Table-based • Inline CSS • Gmail / Apple Mail / Outlook Safe</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+                <button onclick="copyText('New Year. New Space. New Glow. ✨ SUA GLOW January Exclusives', 'Subject Option 1 copied!')" class="text-left p-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#E5C88B]/50 transition-all group">
+                    <span class="text-[9.5px] font-heading font-bold uppercase tracking-wider text-[#E5C88B] block mb-1">Option 1 · Branded (Recommended)</span>
+                    <span class="text-xs text-white/90 block leading-snug">New Year. New Space. New Glow. ✨ SUA GLOW January Exclusives</span>
+                </button>
+                <button onclick="copyText('January Launch Offers: $399 X Factor Facial, $990 Pico ALL IN ONE & $1,599 ECM', 'Subject Option 2 copied!')" class="text-left p-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#E5C88B]/50 transition-all group">
+                    <span class="text-[9.5px] font-heading font-bold uppercase tracking-wider text-[#E5C88B] block mb-1">Option 2 · Price-Forward</span>
+                    <span class="text-xs text-white/90 block leading-snug">January Launch Offers: $399 X Factor Facial, $990 Pico ALL IN ONE &amp; $1,599 ECM</span>
+                </button>
+                <button onclick="copyText('We Upgraded Our Space — Now It’s Your Skin’s Turn 🥂 (New Carrollton Studio)', 'Subject Option 3 copied!')" class="text-left p-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#E5C88B]/50 transition-all group">
+                    <span class="text-[9.5px] font-heading font-bold uppercase tracking-wider text-[#E5C88B] block mb-1">Option 3 · New Clinic</span>
+                    <span class="text-xs text-white/90 block leading-snug">We Upgraded Our Space — Now It&rsquo;s Your Skin&rsquo;s Turn 🥂 (New Carrollton Studio)</span>
+                </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-black/35 border border-white/10 text-xs">
+                <div>
+                    <span class="text-[10px] font-heading font-bold uppercase tracking-wider text-white/50 mr-2">Preview Text:</span>
+                    <span class="text-white/85">Celebrate our new clinic at 1428 W Hebron Pkwy, Ste 120 with The X Factor Facial ($399), 3-Session Pico ALL IN ONE + Free PLA Peel ($990), and 2-Session ECM Skin Booster ($1,599).</span>
+                </div>
+                <button onclick="copyText('Celebrate our new clinic at 1428 W Hebron Pkwy, Ste 120 with The X Factor Facial ($399), 3-Session Pico ALL IN ONE + Free PLA Peel ($990), and 2-Session ECM Skin Booster ($1,599).', 'Preview text copied!')" class="shrink-0 px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 text-[10px] font-heading font-bold uppercase tracking-wider text-[#F1E4C9]">
+                    Copy
+                </button>
+            </div>
+        </section>
+
+        <!-- Live Email Preview Stage -->
+        <div class="flex justify-center">
+            <iframe id="email-preview-frame" title="January 2027 Promo Email Preview" style="width: 600px; max-width: 100%; height: 2480px; border: 0; display: block; margin: 0 auto;"></iframe>
+        </div>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-[#131619] border border-[#E5C88B] text-[#F1E4C9] text-xs font-heading font-bold uppercase tracking-wider shadow-2xl">
+        Copied!
+    </div>
+
+    <script>
+        let currentEmailHtml = '';
+
+        function buildEmailHtml(host) {
+            const baseUrl = host === 'local' ? window.location.origin : host;
+            const bookingUrl = 'https://suaglow.myaestheticrecord.com/online-booking/';
+            const promoUrl = host === 'https://suaglow.com'
+                ? 'https://suaglow.com/specials.html'
+                : baseUrl + '/specials-january.html';
+
+            return `<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>The SUA GLOW January Edition — New Year · New Space · New Glow</title>
+<!--[if mso]>
+<style type="text/css">
+body, table, td {font-family: Arial, Helvetica, sans-serif !important;}
+</style>
+<![endif]-->
+</head>
+<body style="margin:0; padding:0; background-color:#0B0D10; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased;">
+
+<!-- Hidden Preheader Text -->
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#0B0D10;">
+Celebrate our new clinic at 1428 W Hebron Pkwy, Ste 120 with The X Factor Facial ($399), 3-Session Pico ALL IN ONE + Free PLA Peel ($990), and 2-Session ECM Skin Booster ($1,599).
+</div>
+
+<!-- Outer Background Wrapper -->
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#0B0D10;">
+<tr>
+<td align="center" style="padding:0;">
+
+<!-- 600px Main Email Container -->
+<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%; max-width:600px; background-color:#131619; border:1px solid #2D2A24; border-radius:0; overflow:hidden;">
+
+    <!-- TOP WARM CHAMPAGNE-IVORY HEADER -->
+    <tr>
+        <td align="center" style="background-color:#FAF6EE; padding:28px 28px 24px 28px;">
+            <a href="https://suaglow.com" target="_blank" style="text-decoration:none;">
+                <img src="${baseUrl}/assets/logo-main.webp" alt="SUA Glow Medical Aesthetics" width="142" style="display:block; margin:0 auto 18px auto; max-width:142px; height:auto; border:0;">
+            </a>
+
+            <p style="margin:0 0 10px 0; font-size:10.5px; font-weight:700; letter-spacing:2.8px; text-transform:uppercase; color:#7D6644;">
+                &#8226;&nbsp; THE SUA GLOW JANUARY EDITION &nbsp;&#8226;
+            </p>
+
+            <h1 style="margin:0 0 10px 0; font-size:28px; font-weight:900; line-height:1.18; letter-spacing:2px; text-transform:uppercase; color:#131619;">
+                NEW YEAR.<br>NEW SPACE. NEW GLOW.
+            </h1>
+
+            <p style="margin:0 0 12px 0; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#7D6644;">
+                A NEW ERA OF K-BEAUTY &bull; SUA GLOW HAS EXITED 2026
+            </p>
+
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto;">
+                <tr>
+                    <td style="background-color:#131619; border-radius:999px; padding:7px 16px;">
+                        <p style="margin:0; font-size:10px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#E5C88B;">
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=1428+W+Hebron+Pkwy,+Suite+120,+Carrollton,+TX+75010" target="_blank" style="color:#E5C88B; text-decoration:none;">NEW LOCATION &middot; 1428 W HEBRON PKWY, STE 120 &middot; CARROLLTON, TX 75010 &#8599;</a>
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- HERO LIFESTYLE IMAGE -->
+    <tr>
+        <td align="center" style="background-color:#131619; padding:0;">
+            <a href="${promoUrl}" target="_blank" style="text-decoration:none;">
+                <img src="${baseUrl}/assets/january-2027-hero-couple.jpg" alt="New Year New Space New Glow — SUA Glow" width="600" style="display:block; width:100%; max-width:600px; height:auto; border:0; border-top:2px solid #C8B084; border-bottom:2px solid #C8B084;">
+            </a>
+        </td>
+    </tr>
+
+    <!-- EDITORIAL INTRO COPY WITH BREVO PERSONALIZED GREETING -->
+    <tr>
+        <td align="center" style="background-color:#131619; padding:28px 32px 24px 32px;">
+            <p style="margin:0 0 14px 0; font-size:17px; font-weight:700; color:#E5C88B; letter-spacing:0.4px;">
+                Hello {{ contact.FIRSTNAME | default:'Dallas' }},
+            </p>
+            <p style="margin:0 0 12px 0; font-size:15px; line-height:1.65; color:#F4EFE6; font-style:italic;">
+                We upgraded our space. Now it&rsquo;s your skin&rsquo;s turn! <strong>Saehae</strong> (&#49352;&#54644;) means New Year in Korean &mdash; and ours comes with a serious glow-up at our new Carrollton clinic.
+            </p>
+            <p style="margin:0 0 22px 0; font-size:13.5px; line-height:1.6; color:#C9C5BD;">
+                To celebrate our big move, SUA GLOW is introducing three exclusive Seoul-inspired skin-quality experiences to revitalize, brighten, and refresh your skin. <strong style="color:#E5C88B;">New address. New year. Next-level K-Beauty.</strong>
+            </p>
+
+            <!-- Hero CTA -->
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto 24px auto;">
+                <tr>
+                    <td style="background-color:#D6BA82; border-radius:999px;">
+                        <a href="${bookingUrl}" target="_blank" style="display:inline-block; padding:12px 28px; font-size:11px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; color:#131619; text-decoration:none;">
+                            Book Your 2027 SUA Glow-Up &rarr;
+                        </a>
+                    </td>
+                </tr>
+            </table>
+
+            <p style="margin:0 0 4px 0; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#E5C88B;">
+                &#10022; &nbsp; NEW CLINIC GLOW EXCLUSIVES &nbsp; &#10022;
+            </p>
+            <p style="margin:0; font-size:13px; color:#A8A49B; font-style:italic;">
+                Three skin experiences. One beautiful new beginning.
+            </p>
+        </td>
+    </tr>
+
+    <!-- OFFER 1: THE X FACTOR FACIAL ($399) -->
+    <tr>
+        <td style="background-color:#131619; padding:0 24px 20px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#FAF6EE; border:1px solid #C8B084; border-radius:16px; overflow:hidden;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="${baseUrl}/assets/january-promo-x-factor-facial.jpg" alt="The X Factor Facial" width="550" style="display:block; width:100%; max-width:550px; height:auto; border:0;">
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:22px 24px 24px 24px;">
+                        <p style="margin:0 0 6px 0; font-size:10px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:#7D6644;">
+                            INNOVATE &middot; REVITALIZE &middot; ELEVATE &middot; 60 MINUTES
+                        </p>
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td valign="top" style="padding-right:12px;">
+                                    <h2 style="margin:0 0 4px 0; font-size:20px; font-weight:800; line-height:1.25; color:#131619; text-transform:uppercase; letter-spacing:0.6px;">
+                                        The X Factor Facial
+                                    </h2>
+                                    <p style="margin:0 0 4px 0; font-size:11px; font-weight:700; color:#5C5346; text-transform:uppercase; letter-spacing:1px;">
+                                        Billions of Exosomes. Big Glow Energy.
+                                    </p>
+                                    <p style="margin:0 0 12px 0; font-size:12px; font-style:italic; color:#7D6644; font-weight:600;">
+                                        Texture Reset. Skin Repair. Refined Pores.
+                                    </p>
+                                </td>
+                                <td valign="top" align="right" style="white-space:nowrap;">
+                                    <span style="display:inline-block; background-color:#131619; color:#E5C88B; font-size:20px; font-weight:800; padding:6px 14px; border-radius:10px;">
+                                        $399
+                                    </span>
+                                    <p style="margin:4px 0 0 0; font-size:9.5px; font-weight:700; color:#7D6644; text-transform:uppercase;">
+                                        Reg. $599 &middot; $200 Off
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                        <p style="margin:0 0 16px 0; font-size:13.5px; line-height:1.6; color:#35383A;">
+                            Featuring billions of exosomes, peptides, amino acids, and skin-nourishing ingredients, The X Factor Facial brings advanced nanoparticle skincare innovation to the Korean glass skin ritual &mdash; for smoother-looking texture, deep hydration, and dewy radiance.
+                        </p>
+                        <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td style="background-color:#131619; border-radius:999px;">
+                                    <a href="${bookingUrl}" target="_blank" style="display:inline-block; padding:12px 24px; font-size:11px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#E5C88B; text-decoration:none;">
+                                        Book Your X Factor Facial &rarr;
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- OFFER 2: KOREAN PICO TONING LASER GLOW ($990) -->
+    <tr>
+        <td style="background-color:#131619; padding:0 24px 20px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#FAF6EE; border:1px solid #C8B084; border-radius:16px; overflow:hidden;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="${baseUrl}/assets/pico-majesty/pico-majesty-in-use.jpg" alt="Korean Pico Toning Laser Glow — Pico Majesty" width="550" style="display:block; width:100%; max-width:550px; height:auto; border:0;">
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:22px 24px 24px 24px;">
+                        <p style="margin:0 0 6px 0; font-size:10px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:#7D6644;">
+                            BRIGHTEN &middot; REFINE &middot; EVEN TONE &middot; LAUNCHING SPECIAL
+                        </p>
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td valign="top" style="padding-right:12px;">
+                                    <h2 style="margin:0 0 4px 0; font-size:20px; font-weight:800; line-height:1.25; color:#131619; text-transform:uppercase; letter-spacing:0.6px;">
+                                        Korean Pico Toning Laser Glow
+                                    </h2>
+                                    <p style="margin:0 0 4px 0; font-size:11px; font-weight:700; color:#5C5346; text-transform:uppercase; letter-spacing:1px;">
+                                        Pico ALL IN ONE &middot; 3 Sessions + 1 FREE PLA Peel
+                                    </p>
+                                    <p style="margin:0 0 12px 0; font-size:12px; font-style:italic; color:#7D6644; font-weight:600;">
+                                        Brightening. Pore Refinement. Scar &amp; Texture Renewal.
+                                    </p>
+                                </td>
+                                <td valign="top" align="right" style="white-space:nowrap;">
+                                    <span style="display:inline-block; background-color:#131619; color:#E5C88B; font-size:20px; font-weight:800; padding:6px 14px; border-radius:10px;">
+                                        $990
+                                    </span>
+                                    <p style="margin:4px 0 0 0; font-size:9.5px; font-weight:700; color:#7D6644; text-transform:uppercase;">
+                                        &gt;50% Off Launch
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                        <p style="margin:0 0 16px 0; font-size:13.5px; line-height:1.6; color:#35383A;">
+                            Dark spots weren&rsquo;t invited to 2027. Our results-driven <strong>Pico ALL IN ONE</strong> launch package combines <strong>PICO MAJESTY Toning + MLA</strong> (pore tightening &amp; acne scars) with soothing <strong>Tone Up LDM</strong> across <strong>3 sessions</strong>, plus <strong>1 FREE PLA Peel</strong>.
+                        </p>
+                        <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td style="background-color:#131619; border-radius:999px;">
+                                    <a href="${bookingUrl}" target="_blank" style="display:inline-block; padding:12px 24px; font-size:11px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#E5C88B; text-decoration:none;">
+                                        Book Your Pico Glow &rarr;
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- OFFER 3: THE ECM SKIN BOOSTER ($1,599) -->
+    <tr>
+        <td style="background-color:#131619; padding:0 24px 26px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#FAF6EE; border:1px solid #C8B084; border-radius:16px; overflow:hidden;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="${baseUrl}/assets/january-promo-ecm-booster.jpg" alt="The ECM Skin Booster" width="550" style="display:block; width:100%; max-width:550px; height:auto; border:0;">
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:22px 24px 24px 24px;">
+                        <p style="margin:0 0 6px 0; font-size:10px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:#7D6644;">
+                            NOURISH &middot; REFRESH &middot; ELEVATE &middot; 90 MINUTES
+                        </p>
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td valign="top" style="padding-right:12px;">
+                                    <h2 style="margin:0 0 4px 0; font-size:20px; font-weight:800; line-height:1.25; color:#131619; text-transform:uppercase; letter-spacing:0.6px;">
+                                        The ECM Skin Booster
+                                    </h2>
+                                    <p style="margin:0 0 4px 0; font-size:11px; font-weight:700; color:#5C5346; text-transform:uppercase; letter-spacing:1px;">
+                                        Korea&rsquo;s #1 Skin Booster &middot; 100% Custom SUA Signature Mix
+                                    </p>
+                                    <p style="margin:0 0 12px 0; font-size:12px; font-style:italic; color:#7D6644; font-weight:600;">
+                                        Refined Pores. Improved Elasticity. Natural Volume.
+                                    </p>
+                                </td>
+                                <td valign="top" align="right" style="white-space:nowrap;">
+                                    <span style="display:inline-block; background-color:#131619; color:#E5C88B; font-size:20px; font-weight:800; padding:6px 14px; border-radius:10px;">
+                                        $1,599
+                                    </span>
+                                    <p style="margin:4px 0 0 0; font-size:9.5px; font-weight:700; color:#7D6644; text-transform:uppercase;">
+                                        2 Sessions &middot; Reg. $2,400
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                        <p style="margin:0 0 16px 0; font-size:13.5px; line-height:1.6; color:#35383A;">
+                            Glass skin was always just the beginning. Experience extracellular matrix (ECM) skin-quality care through our <strong>100% custom SUA Signature Mix</strong> &mdash; <strong>ONLY at SUA Glow</strong>. Save <strong>$800</strong> on our 2-session package for supple, hydrated, <em>chok-chok</em> skin.
+                        </p>
+                        <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td style="background-color:#131619; border-radius:999px;">
+                                    <a href="${bookingUrl}" target="_blank" style="display:inline-block; padding:12px 24px; font-size:11px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#E5C88B; text-decoration:none;">
+                                        Discover Your ECM Glow &rarr;
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- FULL PROMO CTA & FOOTER -->
+    <tr>
+        <td align="center" style="background-color:#0B0D10; padding:28px 28px 32px 28px; border-top:1px solid #2D2A24;">
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto 20px auto;">
+                <tr>
+                    <td style="background-color:#D6BA82; border-radius:999px;">
+                        <a href="${promoUrl}" target="_blank" style="display:inline-block; padding:13px 30px; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#131619; text-decoration:none;">
+                            View Full January Specials Page
+                        </a>
+                    </td>
+                </tr>
+            </table>
+
+            <p style="margin:0 0 10px 0; font-size:13px; font-style:italic; color:#F0DEC0;">
+                Offers valid through January 31, 2027
+            </p>
+            <p style="margin:0 0 14px 0; font-size:10px; letter-spacing:2.2px; text-transform:uppercase; color:#B0AAA0;">
+                KOREAN-FOUNDED &bull; PHYSICIAN-GUIDED &bull; CARROLLTON, TX
+            </p>
+            <p style="margin:0 0 12px 0; font-size:11px; line-height:1.6; color:#9E9A92;">
+                SUA Glow Medical Aesthetics &bull; <strong>NEW ADDRESS:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=1428+W+Hebron+Pkwy,+Suite+120,+Carrollton,+TX+75010" target="_blank" style="color:#E5C88B; text-decoration:underline;">1428 W Hebron Pkwy, Suite 120, Carrollton, TX 75010</a><br>
+                <a href="tel:9726658737" style="color:#E5C88B; text-decoration:none;">972-665-8737</a> &nbsp;|&nbsp;
+                <a href="https://suaglow.com" target="_blank" style="color:#E5C88B; text-decoration:none;">suaglow.com</a>
+            </p>
+            <p style="margin:0 0 14px 0; font-size:10px; line-height:1.5; color:#706D67;">
+                *Offers valid through January 31, 2027. Consultation and clinical eligibility required. Package sessions are personalized by your SUA Glow provider based on individual skin goals. Cannot be combined with other promotions. Individual results may vary.
+            </p>
+            <p style="margin:0; font-size:10px; color:#706D67;">
+                You received this email because you opted in to updates from SUA Glow Medical Aesthetics.<br>
+                <a href="{{ unsubscribe }}" style="color:#B0AAA0; text-decoration:underline;">Unsubscribe</a>
+            </p>
+        </td>
+    </tr>
+
+</table>
+<!-- /600px Main Email Container -->
+
+</td>
+</tr>
+</table>
+</body>
+</html>`;
+        }
+
+        function rebuildEmail() {
+            const host = document.getElementById('asset-host-select').value;
+            currentEmailHtml = buildEmailHtml(host);
+            const iframe = document.getElementById('email-preview-frame');
+            iframe.srcdoc = currentEmailHtml;
+        }
+
+        function setPreviewWidth(mode) {
+            const iframe = document.getElementById('email-preview-frame');
+            const btnDesktop = document.getElementById('btn-desktop');
+            const btnMobile = document.getElementById('btn-mobile');
+            if (mode === 'mobile') {
+                iframe.style.width = '375px';
+                iframe.style.height = '2650px';
+                btnMobile.className = 'px-3 py-1 rounded-full text-[11px] font-heading font-bold uppercase tracking-wider bg-[#E5C88B] text-[#131619] transition-colors inline-flex items-center gap-1';
+                btnDesktop.className = 'px-3 py-1 rounded-full text-[11px] font-heading font-bold uppercase tracking-wider text-white/65 hover:text-white transition-colors inline-flex items-center gap-1';
+            } else {
+                iframe.style.width = '600px';
+                iframe.style.height = '2480px';
+                btnDesktop.className = 'px-3 py-1 rounded-full text-[11px] font-heading font-bold uppercase tracking-wider bg-[#E5C88B] text-[#131619] transition-colors inline-flex items-center gap-1';
+                btnMobile.className = 'px-3 py-1 rounded-full text-[11px] font-heading font-bold uppercase tracking-wider text-white/65 hover:text-white transition-colors inline-flex items-center gap-1';
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        function copyText(str, msg) {
+            navigator.clipboard.writeText(str).then(() => showToast(msg));
+        }
+
+        function copyEmailHtml() {
+            const host = document.getElementById('asset-host-select').value;
+            const msg = host === 'local'
+                ? 'Copied Local Preview HTML — switch Host to suaglow.com before sending in Brevo'
+                : 'Raw Email HTML Copied!';
+            navigator.clipboard.writeText(currentEmailHtml).then(() => showToast(msg));
+        }
+
+        function downloadEmailHtml() {
+            const host = document.getElementById('asset-host-select').value;
+            const blob = new Blob([currentEmailHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'SUA-Glow-January-2027-Email.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(host === 'local'
+                ? 'Downloaded Local Preview HTML — switch Host to suaglow.com before sending in Brevo'
+                : 'Downloaded SUA-Glow-January-2027-Email.html');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                document.getElementById('asset-host-select').value = 'local';
+            }
+            rebuildEmail();
+        });
+    </script>
+</body>
+
+</html>

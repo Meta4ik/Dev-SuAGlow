@@ -1017,6 +1017,14 @@ const SEARCH_INDEX = [
     "snippet": "Book your consultation with Sophia Yang, PA-C at SUA GLOW in Carrollton, TX. Personalized wellness therapies tailored to your unique biology."
   },
   {
+    "url": "january-social.html#caption-copy-box",
+    "title": "January 2027 Promo Caption Box",
+    "pageTitle": "January 2027 Instagram Carousel Studio (1:1)",
+    "category": "Spa Treatments",
+    "content": "Edit the pre-filled January 2027 caption below or paste your final copy. Changes auto-save in your browser with 1-click copy.",
+    "snippet": "Edit the pre-filled January 2027 caption below or paste your final copy. Changes auto-save in your browser with 1-click copy."
+  },
+  {
     "url": "korean-scalp-hair-rejuvenation.html#hero",
     "title": "Korean Scalp & Hair Rejuvenation",
     "pageTitle": "Korean Scalp & Hair Rejuvenation in Carrollton, TX",

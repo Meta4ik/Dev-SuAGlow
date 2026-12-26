@@ -7,6 +7,259 @@
  */
 
 /**
+ * January 2027 Specials Renderer (The SUA Glow January Edition — New Year · New Space · New Glow)
+ * Obsidian & Champagne-Gold New Year Edition celebrating SUA Glow's new Carrollton studio.
+ */
+function renderJanuarySpecials(config) {
+    const { meta, featuredSteps } = config;
+
+    const champagneDivider = (maxWidthClass = 'max-w-xs sm:max-w-sm') => `
+        <div class="flex items-center justify-center gap-3 w-full ${maxWidthClass} mx-auto">
+            <span class="block flex-1 h-px" style="background: linear-gradient(90deg, transparent 0%, rgba(170, 152, 124, 0.45) 45%, #E5C88B 100%);"></span>
+            <span class="w-2 h-2 rotate-45 border border-[#E5C88B] bg-[#E5C88B]/25 shrink-0"></span>
+            <span class="block flex-1 h-px" style="background: linear-gradient(270deg, transparent 0%, rgba(170, 152, 124, 0.45) 45%, #E5C88B 100%);"></span>
+        </div>
+    `;
+
+    const januaryCardsHTML = featuredSteps.map((stepItem, index) => {
+        const delayClass = `delay-${(index + 1) * 100}`;
+        const imgPosClass = stepItem.imagePosition || 'object-center';
+        const tagsHTML = stepItem.tags ? stepItem.tags.map(tag =>
+            `<span class="text-[9.5px] sm:text-[10px] uppercase tracking-wider font-semibold px-3 py-1.5 bg-[#EFE7DA] text-[#3B3328] rounded-full border border-[#D8CBB6]">${tag}</span>`
+        ).join(' ') : '';
+
+        const featuresHTML = stepItem.features && stepItem.features.length ? `
+            <div class="mt-5 pt-4 border-t border-[#DFD4C3]">
+                <span class="text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#7D6644] block mb-2.5">
+                    ${stepItem.featuresTitle || 'HIGHLIGHTS'}
+                </span>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-[#383B3D]/90 font-light">
+                    ${stepItem.features.map(f => `
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-[#8F7650] shrink-0 mt-0.5"></i>
+                            <span>${f}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            </div>
+        ` : '';
+
+        const stepItemsHTML = stepItem.stepItems && stepItem.stepItems.length ? `
+            <div class="mt-5 pt-4 border-t border-[#DFD4C3]">
+                <span class="text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#7D6644] block mb-3">
+                    ${stepItem.stepsTitle || 'PACKAGE BREAKDOWN'}
+                </span>
+                <div class="space-y-2.5">
+                    ${stepItem.stepItems.map(s => `
+                        <div class="flex items-start gap-3 bg-white/80 border border-[#E2D8C7] rounded-xl px-3.5 py-2.5">
+                            <span class="font-heading text-[11px] font-extrabold tracking-widest text-[#E5C88B] bg-[#131619] rounded-lg px-2 py-1 shrink-0 leading-none mt-0.5 min-w-[28px] text-center">${s.num}</span>
+                            <div class="text-left">
+                                <span class="font-heading text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#131619] block">${s.title}</span>
+                                <span class="font-body text-xs text-[#404345]/90 leading-relaxed font-light block mt-0.5">${s.detail}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        return `
+            <div class="rounded-[28px] border border-[#D8CBB6]/85 hover:border-[#AA987C] p-6 sm:p-8 md:p-10 shadow-[0_22px_55px_rgba(0,0,0,0.5)] hover:shadow-[0_28px_68px_rgba(0,0,0,0.68)] transition-all duration-500 group animate-on-scroll fade-up ${delayClass}" style="background: linear-gradient(145deg, #FDFBF7 0%, #F6F0E6 50%, #ECE2D2 100%); color: #131619;">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+                    <!-- Left Column: 4:3 Photo + Champagne-Ivory Price Box + Obsidian/Gold CTA Button -->
+                    <div class="lg:col-span-5 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <!-- Framed Promo Image (4:3 Ratio) -->
+                            <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#AA987C]/35 shadow-sm bg-[#F2ECE2]">
+                                <img src="${stepItem.image}?v=1" alt="${stepItem.title}" class="w-full h-full object-cover ${imgPosClass} group-hover:scale-103 transition-transform duration-700">
+                            </div>
+
+                            <!-- Price Box -->
+                            <div class="border border-[#D5C5AC] rounded-2xl p-4 sm:p-5 text-center shadow-xs" style="background: linear-gradient(145deg, #FFFFFF 0%, #F8F3EA 55%, #EDE1CD 100%);">
+                                <span class="font-body text-3xl sm:text-4xl font-extrabold tracking-tight block leading-none text-[#131619]">
+                                    ${stepItem.price}
+                                </span>
+                                ${stepItem.priceDetail ? `
+                                    <span class="block text-[10px] sm:text-[11px] font-bold text-[#7D6644] uppercase tracking-wider mt-2 leading-snug">
+                                        ${stepItem.priceDetail}
+                                    </span>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Obsidian & Champagne CTA Button -->
+                        <div class="pt-5 mt-auto">
+                            <a href="${stepItem.bookingUrl}" target="_blank" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:py-4 rounded-full bg-[#131619] hover:bg-[#1E2328] text-[#F5E8CE] border border-[#AA987C]/55 text-[11px] sm:text-xs font-semibold uppercase tracking-wider shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-center leading-none">
+                                <span>${stepItem.ctaText || 'Book Your Treatment'}</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#E5C88B] shrink-0"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Category + Title + Subtitle + Hook + Description + Highlights/Steps + Tags -->
+                    <div class="lg:col-span-7 flex flex-col justify-between py-1 space-y-6 text-left">
+                        <div>
+                            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.24em] text-[#7D6644] block mb-2">
+                                ${stepItem.badge}
+                            </span>
+                            <h3 class="heading-wide text-2xl sm:text-3xl lg:text-[32px] text-[#131619] font-bold tracking-wide mb-1.5 leading-tight">
+                                ${stepItem.title}
+                            </h3>
+                            <p class="font-heading text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#5C5346] mb-3">
+                                ${stepItem.subtitle}
+                            </p>
+                            ${stepItem.hook ? `
+                                <p class="font-serif italic text-sm sm:text-base font-medium text-[#7D6644] tracking-wide mb-3.5">
+                                    ${stepItem.hook}
+                                </p>
+                            ` : ''}
+                            <p class="font-body text-xs sm:text-sm md:text-[15px] text-[#35383A]/90 leading-relaxed font-light">
+                                ${stepItem.description}
+                            </p>
+
+                            ${featuresHTML}
+                            ${stepItemsHTML}
+                        </div>
+
+                        <!-- Benefits Tags Grid -->
+                        <div class="flex flex-wrap gap-2 sm:gap-2.5 pt-4 border-t border-[#DFD4C3]">
+                            ${tagsHTML}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        `;
+    }).join(`
+        <div class="py-2 flex justify-center animate-on-scroll fade-up">
+            ${champagneDivider('max-w-xs sm:max-w-md')}
+        </div>
+    `);
+
+    return `
+    <!-- January 2027 New Year · New Space · New Glow Showcase -->
+    <section id="promotions-hero" data-nav-theme="dark" class="py-12 md:py-20 text-white relative overflow-hidden" style="background: linear-gradient(180deg, #070B18 0%, #0D1429 22%, #131129 52%, #0D1224 78%, #070912 100%);">
+
+        <!-- Subtle Multi-Color Starlight & Celebration Dust -->
+        <div class="newyear-starlight pointer-events-none absolute inset-0 z-0 opacity-55" aria-hidden="true"></div>
+
+        <!-- Soft Festive Ambient Color Washes (Full-width, zero box seam) -->
+        <div class="pointer-events-none absolute -top-20 inset-x-0 h-[720px] z-0" style="background: radial-gradient(ellipse 55% 48% at 50% 24%, rgba(244, 208, 120, 0.14) 0%, rgba(169, 140, 255, 0.08) 42%, rgba(91, 168, 255, 0.04) 66%, transparent 90%);"></div>
+        <div class="pointer-events-none absolute top-[14%] -left-40 w-[560px] h-[560px] rounded-full bg-[#E88BB0]/12 blur-[160px] z-0 animate-pulse" style="animation-duration: 11s;"></div>
+        <div class="pointer-events-none absolute top-[34%] -right-40 w-[580px] h-[580px] rounded-full bg-[#5BA8FF]/13 blur-[165px] z-0 animate-pulse" style="animation-duration: 13s;"></div>
+        <div class="pointer-events-none absolute top-[62%] -left-36 w-[540px] h-[540px] rounded-full bg-[#A98CFF]/12 blur-[165px] z-0 animate-pulse" style="animation-duration: 12s;"></div>
+        <div class="pointer-events-none absolute bottom-[8%] -right-36 w-[560px] h-[560px] rounded-full bg-[#F4D078]/12 blur-[160px] z-0 animate-pulse" style="animation-duration: 10s;"></div>
+
+        <!-- Interactive Mouse-Responsive Celebration Spotlight Glow -->
+        <div id="promo-interactive-glow" class="pointer-events-none absolute inset-0 z-0 transition-opacity duration-700 ease-out"
+             style="background: radial-gradient(850px circle at var(--mouse-x, 50%) var(--mouse-y, 26%), rgba(244, 208, 120, 0.13) 0%, rgba(232, 139, 176, 0.06) 36%, rgba(103, 183, 255, 0.04) 58%, transparent 76%);">
+        </div>
+
+        <!-- Subtle 2027 Celebration Watermark in Upper Sky -->
+        <div class="pointer-events-none select-none absolute top-14 sm:top-16 md:top-14 inset-x-0 flex justify-center z-0 overflow-hidden" aria-hidden="true">
+            <span class="font-heading font-black tracking-[0.22em] text-[108px] sm:text-[160px] md:text-[210px] leading-none text-white/[0.04]" style="-webkit-text-stroke: 1px rgba(244, 208, 120, 0.14);">2027</span>
+        </div>
+
+        <!-- Animated New Year 2027 Fireworks Layer (Behind Content) -->
+        <canvas class="newyear-fireworks-canvas pointer-events-none absolute inset-0 w-full h-full z-[1]" data-fireworks-zone="hero" aria-hidden="true"></canvas>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 relative z-10 text-center">
+
+            <!-- Header Title -->
+            <div class="mb-8 animate-on-scroll fade-up">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.06] border border-[#E5C88B]/35 backdrop-blur-sm mb-5 shadow-lg">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#F4D078] shadow-[0_0_8px_#F4D078]"></span>
+                    <span class="text-[10.5px] sm:text-xs font-heading font-bold uppercase tracking-[0.3em] text-[#F4D898]">
+                        ${meta.campaignLabel || 'THE SUA GLOW JANUARY EDITION'} &middot; 2027
+                    </span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#FF9EC7] shadow-[0_0_8px_#FF9EC7]"></span>
+                </div>
+
+                <h1 class="heading-wide text-3xl sm:text-5xl md:text-[54px] font-extrabold uppercase tracking-[0.12em] text-white leading-tight mb-4 [text-wrap:balance]">
+                    ${meta.title || 'NEW YEAR · NEW SPACE · NEW GLOW'}
+                </h1>
+
+                <p class="text-xs sm:text-sm font-heading font-semibold tracking-[0.22em] uppercase text-[#E5C88B]/90 max-w-3xl mx-auto mb-5 leading-relaxed">
+                    ${meta.subtitle || 'A NEW ERA OF K-BEAUTY.'}
+                </p>
+
+                ${meta.locationBadge ? `
+                    <a href="${meta.locationUrl || 'https://www.google.com/maps/dir/?api=1&destination=1428+W+Hebron+Pkwy,+Suite+120,+Carrollton,+TX+75010'}" target="_blank" rel="noopener noreferrer" title="Get Directions on Google Maps" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#191D21]/90 hover:bg-[#232930] border border-[#AA987C]/45 hover:border-[#E5C88B] text-[10px] sm:text-[11px] font-heading font-semibold uppercase tracking-[0.18em] text-[#F1E4C9] hover:text-white shadow-lg transition-all duration-300 group">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#E5C88B] shrink-0"></i>
+                        <span>${meta.locationBadge}</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#E5C88B]/80 group-hover:text-[#E5C88B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
+                    </a>
+                ` : ''}
+            </div>
+
+            <!-- Hero Banner Image (Official Korean Couple Photo) -->
+            <div class="mb-6 max-w-4xl mx-auto rounded-2xl md:rounded-3xl overflow-hidden shadow-[0_28px_70px_rgba(0,0,0,0.65)] border border-[#E5C88B]/35 animate-on-scroll fade-up delay-100 bg-[#15181C]">
+                <img src="${meta.heroImage}?v=1" alt="${meta.title || 'New Year New Space New Glow'}" class="w-full h-auto block object-cover">
+            </div>
+
+            <!-- Korean New Year Glossary Pill & Editorial Copy -->
+            <div class="max-w-2xl mx-auto mb-14 animate-on-scroll fade-up delay-200 space-y-5">
+                ${meta.glossaryNote ? `
+                    <p class="inline-block px-4 py-1.5 rounded-full bg-white/[0.06] border border-[#AA987C]/30 font-serif italic text-xs sm:text-sm text-[#EEDBB3] tracking-wide">
+                        ${meta.glossaryNote}
+                    </p>
+                ` : ''}
+                <p class="font-serif italic text-sm sm:text-base md:text-lg text-white/85 leading-relaxed">
+                    ${meta.heroText}
+                </p>
+                <div class="pt-2">
+                    <a href="${meta.bookingUrl}" target="_blank" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#EBD6A8] via-[#CFAF75] to-[#AA8B52] hover:brightness-110 text-[#131619] text-xs font-heading font-bold uppercase tracking-[0.18em] shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                        <span>${meta.heroCtaText || 'BOOK YOUR 2027 SUA GLOW-UP'}</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Program View -->
+            <div id="specials-program-view" class="space-y-10">
+
+                <!-- Section Header -->
+                <div class="mb-8 text-center animate-on-scroll fade-up">
+                    <div class="mb-3 flex justify-center">
+                        ${champagneDivider('max-w-[200px] sm:max-w-[260px]')}
+                    </div>
+                    <h2 class="heading-wide text-2xl sm:text-3xl text-white tracking-[0.22em] uppercase font-bold mb-1.5">
+                        ${meta.sectionTitle || 'NEW CLINIC GLOW EXCLUSIVES'}
+                    </h2>
+                    <p class="font-serif italic text-xs sm:text-sm text-[#E5C88B]">
+                        ${meta.sectionSubtitle || 'Three skin experiences. One beautiful new beginning.'}
+                    </p>
+                </div>
+
+                <!-- The 3 January Offer Cards -->
+                <div class="space-y-6">
+                    ${januaryCardsHTML}
+                </div>
+
+                <!-- Disclaimer & Bottom Pillars -->
+                <div class="pt-8 text-center space-y-4 animate-on-scroll fade-up">
+                    <p class="text-sm sm:text-base font-serif italic text-[#F0DEC0] tracking-wide">
+                        ${meta.validThrough || 'Offers valid through January 31, 2027'}
+                    </p>
+                    <div class="flex justify-center py-1">
+                        ${champagneDivider('max-w-[220px] sm:max-w-xs')}
+                    </div>
+                    <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] font-medium text-white/60">
+                        ${meta.footerPillars || 'KOREAN-FOUNDED  •  PHYSICIAN-GUIDED  •  1428 W HEBRON PKWY, STE 120 · CARROLLTON, TX'}
+                    </p>
+                    <p class="text-[10px] text-white/40 italic max-w-xl mx-auto pt-2">
+                        ${meta.terms}
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    `;
+}
+
+/**
  * December Specials Renderer (The SUA Glow December Edit - Seoul Much Glow)
  * Luxury Holiday Edition: Snow-champagne hero showcasing the evergreen, crimson,
  * and gold "SEOUL MUCH GLOW" title emblem, flowing into a deep evergreen pine
@@ -678,6 +931,391 @@ function initHolidaySnow() {
 }
 window.initHolidaySnow = initHolidaySnow;
 
+/**
+ * Initializes subtle, animated New Year 2027 fireworks behind promo content
+ * on all `.newyear-fireworks-canvas` layers. Uses destination-out trail fading
+ * so the midnight celebration gradient and color washes stay 100% transparent.
+ * Respects prefers-reduced-motion with tasteful static starburst blooms.
+ */
+function initNewYearFireworks() {
+    const canvases = document.querySelectorAll('.newyear-fireworks-canvas');
+    if (!canvases.length) return;
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Luxury New Year 2027 coordinated 2-color palettes
+    const palettes = [
+        { primary: [255, 232, 163], secondary: [244, 201, 107], core: [255, 247, 220] }, // Champagne Gold & Ivory
+        { primary: [255, 158, 199], secondary: [244, 114, 182], core: [255, 224, 238] }, // Rose Gold & Blush Pink
+        { primary: [124, 198, 255], secondary: [147, 229, 255], core: [224, 244, 255] }, // Sapphire & Ice Cyan
+        { primary: [196, 165, 255], secondary: [229, 200, 139], core: [243, 232, 255] }, // Royal Amethyst & Champagne
+        { primary: [110, 231, 183], secondary: [244, 208, 120], core: [230, 255, 245] }  // Emerald Spark & Gold
+    ];
+
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const rgba = (rgb, a) => `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a.toFixed(3)})`;
+
+    const instances = [];
+
+    canvases.forEach((canvas) => {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const zone = canvas.dataset.fireworksZone || 'hero';
+        const state = {
+            canvas,
+            ctx,
+            zone,
+            width: 0,
+            height: 0,
+            dpr: 1,
+            rockets: [],
+            particles: [],
+            flashes: [],
+            nextSpawnAt: 0
+        };
+
+        function drawStaticBlooms() {
+            const { width: w, height: h } = state;
+            if (!w || !h) return;
+            ctx.clearRect(0, 0, w, h);
+
+            const spots = zone === 'cta'
+                ? [
+                    { x: w * 0.16, y: h * 0.34, r: 78, pal: palettes[0] },
+                    { x: w * 0.84, y: h * 0.42, r: 86, pal: palettes[2] }
+                ]
+                : [
+                    { x: w * 0.14, y: Math.min(h * 0.09, 230), r: 110, pal: palettes[0] },
+                    { x: w * 0.86, y: Math.min(h * 0.07, 190), r: 105, pal: palettes[1] },
+                    { x: w * 0.10, y: h * 0.32, r: 90, pal: palettes[2] },
+                    { x: w * 0.90, y: h * 0.48, r: 98, pal: palettes[3] },
+                    { x: w * 0.11, y: h * 0.70, r: 92, pal: palettes[4] },
+                    { x: w * 0.89, y: h * 0.82, r: 96, pal: palettes[0] }
+                ];
+
+            spots.forEach(({ x, y, r, pal }) => {
+                const halo = ctx.createRadialGradient(x, y, 0, x, y, r);
+                halo.addColorStop(0, rgba(pal.core, 0.22));
+                halo.addColorStop(0.45, rgba(pal.primary, 0.09));
+                halo.addColorStop(1, rgba(pal.primary, 0));
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+
+                const rays = 26;
+                for (let i = 0; i < rays; i++) {
+                    const angle = (Math.PI * 2 * i) / rays + rand(-0.04, 0.04);
+                    const len = r * rand(0.55, 0.95);
+                    ctx.strokeStyle = rgba(i % 2 === 0 ? pal.primary : pal.secondary, 0.28);
+                    ctx.lineWidth = 1.4;
+                    ctx.beginPath();
+                    ctx.moveTo(x + Math.cos(angle) * 8, y + Math.sin(angle) * 8);
+                    ctx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
+                    ctx.stroke();
+
+                    ctx.fillStyle = rgba(pal.core, 0.48);
+                    ctx.beginPath();
+                    ctx.arc(x + Math.cos(angle) * len, y + Math.sin(angle) * len, 1.8, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+        }
+
+        function resize() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const w = Math.max(1, Math.round(rect.width));
+            const h = Math.max(1, Math.round(rect.height));
+            if (w === state.width && h === state.height) return;
+            state.width = w;
+            state.height = h;
+            state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(w * state.dpr);
+            canvas.height = Math.round(h * state.dpr);
+            ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+            if (reducedMotion) drawStaticBlooms();
+        }
+
+        resize();
+        if (typeof ResizeObserver !== 'undefined') {
+            const ro = new ResizeObserver(resize);
+            ro.observe(canvas.parentElement);
+        }
+        window.addEventListener('resize', resize, { passive: true });
+
+        instances.push(state);
+    });
+
+    if (reducedMotion) return;
+
+    // Immediate welcoming bursts on load so celebration appears right away
+    const nowInit = performance.now();
+    instances.forEach((s) => {
+        if (s.zone === 'hero') {
+            // Seed 2 already-blooming grand bursts immediately + staggered rockets
+            burstForState(s, s.width * 0.18, Math.min(s.height * 0.085, 250), palettes[0], 'double');
+            burstForState(s, s.width * 0.82, Math.min(s.height * 0.095, 280), palettes[1], 'peony');
+            s.scheduledInitial = [
+                { at: nowInit + 350, band: 'sky', pal: palettes[2] },
+                { at: nowInit + 850, band: 'left', pal: palettes[3] },
+                { at: nowInit + 1350, band: 'right', pal: palettes[4] }
+            ];
+            s.nextSpawnAt = nowInit + 1850;
+        } else {
+            burstForState(s, s.width * 0.18, s.height * 0.36, palettes[0], 'willow');
+            s.scheduledInitial = [
+                { at: nowInit + 700, band: 'right', pal: palettes[1] }
+            ];
+            s.nextSpawnAt = nowInit + 2600;
+        }
+    });
+
+    // Helper bindings cleanly outside constructor
+    function launchForState(s, band, pal) {
+        const w = s.width;
+        const h = s.height;
+        if (!w || !h) return;
+        const maxBursts = s.zone === 'cta' ? 3 : 6;
+        if (s.rockets.length >= maxBursts || s.particles.length >= 680) return;
+
+        const isWide = w >= 900;
+        let tx, ty;
+        if (s.zone === 'cta') {
+            const left = band ? band === 'left' : Math.random() < 0.5;
+            tx = left ? rand(w * 0.10, w * 0.28) : rand(w * 0.72, w * 0.90);
+            ty = rand(h * 0.15, h * 0.55);
+        } else {
+            const chosen = band || (Math.random() < 0.44 ? 'sky' : (Math.random() < 0.5 ? 'left' : 'right'));
+            if (chosen === 'sky' || !isWide) {
+                tx = isWide
+                    ? (Math.random() < 0.5 ? rand(w * 0.10, w * 0.30) : rand(w * 0.70, w * 0.90))
+                    : (Math.random() < 0.5 ? rand(w * 0.10, w * 0.34) : rand(w * 0.66, w * 0.90));
+                ty = rand(Math.min(h * 0.06, 170), Math.min(h * 0.16, 440));
+            } else if (chosen === 'left') {
+                tx = rand(w * 0.06, w * 0.19);
+                ty = rand(h * 0.16, h * 0.90);
+            } else {
+                tx = rand(w * 0.81, w * 0.94);
+                ty = rand(h * 0.16, h * 0.90);
+            }
+        }
+
+        const startY = Math.min(h, ty + rand(180, 320));
+        const startX = tx + rand(-42, 42);
+        s.rockets.push({
+            x: startX,
+            y: startY,
+            sx: startX,
+            sy: startY,
+            tx,
+            ty,
+            progress: 0,
+            speed: rand(1.0, 1.45),
+            pal: pal || pick(palettes),
+            style: pick(['peony', 'willow', 'double']),
+            trail: []
+        });
+    }
+
+    function burstForState(s, x, y, pal, style) {
+        const isNarrow = s.width < 900;
+        const baseScale = (s.zone === 'cta' ? 1.35 : (isNarrow ? 1.15 : 1.85)) * rand(0.92, 1.28);
+        const alphaMul = isNarrow ? 0.62 : (s.zone === 'cta' ? 0.78 : 0.88);
+
+        s.flashes.push({
+            x, y,
+            r: 22 * baseScale,
+            maxR: 110 * baseScale,
+            alpha: 0.32 * alphaMul,
+            color: pal.core
+        });
+
+        const addParticle = (vx, vy, drag, gravity, maxLife, size, color, twinkle, willow) => {
+            s.particles.push({
+                x, y,
+                vx, vy, drag, gravity,
+                life: 0, maxLife, size, color, alphaMul, twinkle, willow,
+                trail: [{ x, y }]
+            });
+        };
+
+        if (style === 'peony') {
+            const count = Math.round(rand(44, 60));
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + rand(-0.08, 0.08);
+                const speed = rand(72, 160) * baseScale;
+                const color = i % 3 === 0 ? pal.core : (i % 2 === 0 ? pal.primary : pal.secondary);
+                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed, 0.974, 42, rand(1.6, 2.3), rand(2.1, 3.5), color, Math.random() < 0.4, false);
+            }
+        } else if (style === 'willow') {
+            const count = Math.round(rand(38, 50));
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + rand(-0.1, 0.1);
+                const speed = rand(56, 128) * baseScale;
+                const color = i % 3 === 0 ? pal.secondary : pal.primary;
+                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed - 14, 0.968, 72, rand(2.2, 3.0), rand(1.8, 2.9), color, true, true);
+            }
+        } else {
+            for (let i = 0; i < 34; i++) {
+                const angle = (Math.PI * 2 * i) / 34 + rand(-0.03, 0.03);
+                const speed = rand(120, 146) * baseScale;
+                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed, 0.974, 36, rand(1.55, 2.05), rand(2.1, 3.5), i % 2 === 0 ? pal.primary : pal.secondary, Math.random() < 0.32, false);
+            }
+            for (let i = 0; i < 20; i++) {
+                const angle = (Math.PI * 2 * i) / 20;
+                const speed = rand(52, 70) * baseScale;
+                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed, 0.968, 26, rand(1.3, 1.75), rand(1.8, 2.9), pal.core, true, false);
+            }
+        }
+    }
+
+    let lastTime = performance.now();
+    let rafId = null;
+
+    function tick(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+
+        for (const s of instances) {
+            const { ctx, width: w, height: h } = s;
+            if (!w || !h) continue;
+
+            // Fire scheduled initial bursts
+            if (s.scheduledInitial && s.scheduledInitial.length) {
+                while (s.scheduledInitial.length && now >= s.scheduledInitial[0].at) {
+                    const item = s.scheduledInitial.shift();
+                    launchForState(s, item.band, item.pal);
+                }
+            }
+
+            // Periodic spawning
+            if (now >= s.nextSpawnAt) {
+                launchForState(s);
+                s.nextSpawnAt = now + (s.zone === 'cta' ? rand(2200, 3400) : rand(950, 1750));
+            }
+
+            // Clean full clear per frame — ZERO ghost discs or quantized fade halos!
+            ctx.clearRect(0, 0, w, h);
+
+            // Soft center flashes (short-lived additive bloom)
+            for (let i = s.flashes.length - 1; i >= 0; i--) {
+                const f = s.flashes[i];
+                f.r += (f.maxR - f.r) * (dt * 6.0);
+                f.alpha -= dt * 1.45;
+                if (f.alpha <= 0.01) {
+                    s.flashes.splice(i, 1);
+                    continue;
+                }
+                const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+                grad.addColorStop(0, rgba(f.color, f.alpha));
+                grad.addColorStop(0.45, rgba(f.color, f.alpha * 0.22));
+                grad.addColorStop(1, rgba(f.color, 0));
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Update & draw ascending rockets with smooth fading history trails
+            for (let i = s.rockets.length - 1; i >= 0; i--) {
+                const r = s.rockets[i];
+                r.progress += dt * r.speed;
+                const ease = 1 - Math.pow(1 - Math.min(1, r.progress), 2.1);
+                r.x = r.sx + (r.tx - r.sx) * ease;
+                r.y = r.sy + (r.ty - r.sy) * ease;
+                r.trail.push({ x: r.x, y: r.y });
+                if (r.trail.length > 14) r.trail.shift();
+
+                for (let j = 1; j < r.trail.length; j++) {
+                    const a = (j / r.trail.length) * 0.82;
+                    ctx.strokeStyle = rgba(palettes[0].primary, a);
+                    ctx.lineWidth = 2.2 * (j / r.trail.length);
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(r.trail[j - 1].x, r.trail[j - 1].y);
+                    ctx.lineTo(r.trail[j].x, r.trail[j].y);
+                    ctx.stroke();
+                }
+
+                ctx.fillStyle = rgba(palettes[0].core, 0.95);
+                ctx.beginPath();
+                ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (r.progress >= 1) {
+                    burstForState(s, r.tx, r.ty, r.pal, r.style);
+                    s.rockets.splice(i, 1);
+                }
+            }
+
+            // Update & draw burst sparks with smooth vector trails
+            for (let i = s.particles.length - 1; i >= 0; i--) {
+                const p = s.particles[i];
+                p.life += dt;
+                if (p.life >= p.maxLife) {
+                    s.particles.splice(i, 1);
+                    continue;
+                }
+
+                const stepDrag = Math.pow(p.drag, dt * 60);
+                p.vx *= stepDrag;
+                p.vy *= stepDrag;
+                p.vy += p.gravity * dt;
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+
+                p.trail.push({ x: p.x, y: p.y });
+                const maxLen = p.willow ? 20 : 14;
+                if (p.trail.length > maxLen) p.trail.shift();
+
+                const t = p.life / p.maxLife;
+                let alpha = Math.pow(1 - t, p.willow ? 1.15 : 1.4) * p.alphaMul;
+                if (p.twinkle && t > 0.30) {
+                    alpha *= (0.45 + 0.55 * Math.abs(Math.sin(now * 0.028 + i * 2.1)));
+                }
+
+                const len = p.trail.length;
+                for (let j = 1; j < len; j++) {
+                    const segRatio = j / len;
+                    ctx.strokeStyle = rgba(p.color, alpha * segRatio * 0.92);
+                    ctx.lineWidth = Math.max(0.8, p.size * segRatio);
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(p.trail[j - 1].x, p.trail[j - 1].y);
+                    ctx.lineTo(p.trail[j].x, p.trail[j].y);
+                    ctx.stroke();
+                }
+
+                if (t < 0.85) {
+                    ctx.fillStyle = rgba(p.color, Math.min(1, alpha * 1.1));
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size * 0.82, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        rafId = requestAnimationFrame(tick);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        } else if (!rafId) {
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(tick);
+        }
+    });
+
+    rafId = requestAnimationFrame(tick);
+}
+window.initNewYearFireworks = initNewYearFireworks;
+
 function renderMonthlySpecials(customConfig) {
     const config = customConfig || (typeof MONTHLY_SPECIALS_CONFIG !== 'undefined' ? MONTHLY_SPECIALS_CONFIG : null);
     if (!config) {
@@ -688,9 +1326,14 @@ function renderMonthlySpecials(customConfig) {
 
     const { meta, featuredSteps, additionalPromos, brandPillars } = config;
 
+    const isJanuary = (meta.month && meta.month.toLowerCase().includes('january')) || (meta.campaignLabel && meta.campaignLabel.toLowerCase().includes('january'));
     const isOctober = (meta.month && meta.month.toLowerCase().includes('october')) || (meta.title && meta.title.toLowerCase().includes('october'));
     const isNovember = (meta.month && meta.month.toLowerCase().includes('november')) || (meta.title && meta.title.toLowerCase().includes('november')) || (meta.campaignLabel && meta.campaignLabel.toLowerCase().includes('november'));
     const isDecember = (meta.month && meta.month.toLowerCase().includes('december')) || (meta.title && meta.title.toLowerCase().includes('seoul much glow')) || (meta.campaignLabel && meta.campaignLabel.toLowerCase().includes('december'));
+
+    if (isJanuary) {
+        return renderJanuarySpecials(config);
+    }
 
     if (isDecember) {
         return renderDecemberSpecials(config);
