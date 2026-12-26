@@ -171,8 +171,8 @@ function renderJanuarySpecials(config) {
 
             <!-- Unobtrusive Staging Preview Pill -->
             <div class="mb-4 flex justify-center animate-on-scroll fade-up">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-[9.5px] font-heading font-semibold uppercase tracking-[0.2em] text-amber-200/90 backdrop-blur-sm">
-                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#7F1D1D]/80 border border-red-400/75 text-[9.5px] font-heading font-bold uppercase tracking-[0.2em] text-red-100 backdrop-blur-sm shadow-[0_0_20px_rgba(239,68,68,0.28)]">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-red-400 shadow-[0_0_8px_#f87171] animate-pulse"></span>
                     <span>Staging Preview &middot; Pending Approval</span>
                 </span>
             </div>
