@@ -172,6 +172,170 @@ function initMovingBanner() {
 }
 
 /**
+ * Front-Page Relocation Announcement Entry Modal
+ * Shows immediately on homepage load (once per session, or forced with ?show-move-modal=1)
+ * and requires visitors to click Close / Continue to Site (or press Escape) before entering.
+ */
+function initMovingModal() {
+  if (typeof MOVING_MODAL_HTML === 'undefined') return;
+
+  const STORAGE_KEY = 'sua_moving_modal_dismissed';
+  let activeModal = null;
+  let previouslyFocused = null;
+  let prevHtmlOverflow = '';
+  let prevBodyOverflow = '';
+  let keydownHandler = null;
+  let closeTimer = null;
+  let nudgeTimer = null;
+
+  function isReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function nudgeCloseButtons(modal) {
+    const closeBtns = modal.querySelectorAll('[data-close-moving-modal]');
+    closeBtns.forEach(btn => btn.classList.remove('is-nudged'));
+    // Force reflow so rapid backdrop clicks replay the nudge pulse
+    void modal.offsetWidth;
+    closeBtns.forEach(btn => btn.classList.add('is-nudged'));
+    clearTimeout(nudgeTimer);
+    nudgeTimer = setTimeout(() => {
+      closeBtns.forEach(btn => btn.classList.remove('is-nudged'));
+    }, 620);
+  }
+
+  function getFocusableElements(modal) {
+    return Array.from(modal.querySelectorAll(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.offsetParent !== null);
+  }
+
+  function closeModal() {
+    if (!activeModal) return;
+    const modal = activeModal;
+    activeModal = null;
+
+    modal.classList.remove('is-open', 'visible');
+    document.documentElement.style.overflow = prevHtmlOverflow;
+    document.body.style.overflow = prevBodyOverflow;
+
+    if (keydownHandler) {
+      document.removeEventListener('keydown', keydownHandler);
+      keydownHandler = null;
+    }
+
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, '1');
+    } catch (e) {}
+
+    const cleanup = () => {
+      if (modal.parentNode) modal.parentNode.removeChild(modal);
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function' && previouslyFocused.isConnected) {
+        try { previouslyFocused.focus({ preventScroll: true }); } catch (e) {}
+      }
+      previouslyFocused = null;
+    };
+
+    clearTimeout(closeTimer);
+    if (isReducedMotion()) {
+      cleanup();
+    } else {
+      closeTimer = setTimeout(cleanup, 300);
+    }
+  }
+
+  function openModal() {
+    clearTimeout(closeTimer);
+    let modal = document.getElementById('moving-announcement-modal');
+    if (!modal) {
+      const wrapper = document.createElement('div');
+      const isSubfolder = window.location.pathname.includes('/education/') || window.location.pathname.includes('/dev-tools/');
+      let html = MOVING_MODAL_HTML;
+      if (isSubfolder) {
+        html = html.replace(/(href|src)="(?!(http|https|\/|#|\.\.\/|tel:|mailto:))([^"]+)"/g, '$1="../$3"');
+      }
+      wrapper.innerHTML = html.trim();
+      modal = wrapper.firstElementChild;
+      document.body.appendChild(modal);
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    if (activeModal === modal) return;
+    activeModal = modal;
+
+    previouslyFocused = document.activeElement;
+    prevHtmlOverflow = document.documentElement.style.overflow;
+    prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
+    modal.querySelectorAll('[data-close-moving-modal]').forEach(btn => {
+      btn.addEventListener('click', closeModal);
+    });
+
+    // Clicking outside the card does NOT close it — nudge the close controls instead
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        nudgeCloseButtons(modal);
+      }
+    });
+
+    keydownHandler = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getFocusableElements(modal);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', keydownHandler);
+
+    requestAnimationFrame(() => {
+      modal.classList.add('is-open');
+      requestAnimationFrame(() => {
+        modal.classList.add('visible');
+      });
+    });
+
+    const primaryClose = modal.querySelector('[data-close-moving-modal]');
+    if (primaryClose) {
+      setTimeout(() => {
+        try { primaryClose.focus({ preventScroll: true }); } catch (e) {}
+      }, 60);
+    }
+  }
+
+  window.openMovingAnnouncementModal = openModal;
+
+  // Auto-open only on the front page
+  if (!document.body.classList.contains('home-page')) return;
+
+  const forceShow = new URLSearchParams(window.location.search).get('show-move-modal') === '1';
+  let dismissed = false;
+  try {
+    dismissed = window.sessionStorage.getItem(STORAGE_KEY) === '1';
+  } catch (e) {}
+
+  if (forceShow || !dismissed) {
+    openModal();
+  }
+}
+
+/**
  * Oligio X Banner Section Injection
  */
 function initOligioBanner() {
@@ -461,6 +625,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFooter();
   initNearMe();
   initMovingBanner();
+  initMovingModal();
   initOligioBanner();
   initNews();
   initSophia();

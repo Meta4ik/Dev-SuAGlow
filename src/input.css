@@ -1925,7 +1925,7 @@ mark.search-highlight {
     transition: none;
 }
 
-#moving-announcement .moving-reveal-photo {
+:is(#moving-announcement, #moving-announcement-modal) .moving-reveal-photo {
     opacity: 0;
     transform: scale(1.06);
     will-change: opacity, transform;
@@ -1934,7 +1934,7 @@ mark.search-highlight {
         transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#moving-announcement .moving-reveal-pill {
+:is(#moving-announcement, #moving-announcement-modal) .moving-reveal-pill {
     opacity: 0;
     transform: translateY(18px) scale(0.92);
     will-change: opacity, transform;
@@ -1943,7 +1943,7 @@ mark.search-highlight {
         transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#moving-announcement .moving-reveal-headline {
+:is(#moving-announcement, #moving-announcement-modal) .moving-reveal-headline {
     opacity: 0;
     transform: translateY(28px);
     letter-spacing: 0.16em;
@@ -1954,7 +1954,7 @@ mark.search-highlight {
         letter-spacing 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#moving-announcement .moving-reveal-slide {
+:is(#moving-announcement, #moving-announcement-modal) .moving-reveal-slide {
     opacity: 0;
     transform: translate(-20px, 12px);
     will-change: opacity, transform;
@@ -1963,8 +1963,8 @@ mark.search-highlight {
         transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#moving-announcement .moving-reveal-up,
-#moving-announcement .moving-reveal-address {
+:is(#moving-announcement, #moving-announcement-modal) .moving-reveal-up,
+:is(#moving-announcement, #moving-announcement-modal) .moving-reveal-address {
     opacity: 0;
     transform: translateY(20px);
     will-change: opacity, transform;
@@ -1973,7 +1973,7 @@ mark.search-highlight {
         transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#moving-announcement .moving-reveal-cta {
+:is(#moving-announcement, #moving-announcement-modal) .moving-reveal-cta {
     opacity: 0;
     transform: translateY(22px) scale(0.96);
     will-change: opacity, transform;
@@ -1982,7 +1982,7 @@ mark.search-highlight {
         transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#moving-announcement .moving-reveal-fade {
+:is(#moving-announcement, #moving-announcement-modal) .moving-reveal-fade {
     opacity: 0;
     transform: translateY(12px);
     will-change: opacity, transform;
@@ -1991,51 +1991,51 @@ mark.search-highlight {
         transform 0.7s ease-out;
 }
 
-#moving-announcement.visible .moving-anim {
+:is(#moving-announcement, #moving-announcement-modal).visible .moving-anim {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
 }
 
-#moving-announcement.visible .moving-reveal-headline {
+:is(#moving-announcement, #moving-announcement-modal).visible .moving-reveal-headline {
     letter-spacing: 0.1em;
 }
 
-#moving-announcement.visible .moving-banner-btn-primary:hover,
-#moving-announcement.visible .moving-banner-btn-secondary:hover {
+:is(#moving-announcement, #moving-announcement-modal).visible .moving-banner-btn-primary:hover,
+:is(#moving-announcement, #moving-announcement-modal).visible .moving-banner-btn-secondary:hover {
     transform: translateY(-2px);
     transition-delay: 0ms;
     transition-duration: 0.3s;
 }
 
-#moving-announcement .moving-delay-1 {
+:is(#moving-announcement, #moving-announcement-modal) .moving-delay-1 {
     transition-delay: 100ms;
 }
 
-#moving-announcement .moving-delay-2 {
+:is(#moving-announcement, #moving-announcement-modal) .moving-delay-2 {
     transition-delay: 240ms;
 }
 
-#moving-announcement .moving-delay-3 {
+:is(#moving-announcement, #moving-announcement-modal) .moving-delay-3 {
     transition-delay: 380ms;
 }
 
-#moving-announcement .moving-delay-4 {
+:is(#moving-announcement, #moving-announcement-modal) .moving-delay-4 {
     transition-delay: 500ms;
 }
 
-#moving-announcement .moving-delay-5 {
+:is(#moving-announcement, #moving-announcement-modal) .moving-delay-5 {
     transition-delay: 620ms;
 }
 
-#moving-announcement .moving-delay-6 {
+:is(#moving-announcement, #moving-announcement-modal) .moving-delay-6 {
     transition-delay: 760ms;
 }
 
-#moving-announcement .moving-delay-7 {
+:is(#moving-announcement, #moving-announcement-modal) .moving-delay-7 {
     transition-delay: 900ms;
 }
 
-#moving-announcement .moving-delay-8 {
+:is(#moving-announcement, #moving-announcement-modal) .moving-delay-8 {
     transition-delay: 1040ms;
 }
 
@@ -2051,7 +2051,7 @@ mark.search-highlight {
     }
 }
 
-#moving-announcement .moving-pin-badge::after {
+:is(#moving-announcement, #moving-announcement-modal) .moving-pin-badge::after {
     content: "";
     position: absolute;
     inset: -2px;
@@ -2061,7 +2061,7 @@ mark.search-highlight {
     pointer-events: none;
 }
 
-#moving-announcement.visible .moving-pin-badge::after {
+:is(#moving-announcement, #moving-announcement-modal).visible .moving-pin-badge::after {
     animation: movingPinRipple 1s cubic-bezier(0.22, 1, 0.36, 1) 1.05s 1 both;
 }
 
@@ -2082,7 +2082,7 @@ mark.search-highlight {
     }
 }
 
-#moving-announcement .moving-banner-btn-primary::before {
+:is(#moving-announcement, #moving-announcement-modal) .moving-banner-btn-primary::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -2098,7 +2098,7 @@ mark.search-highlight {
     pointer-events: none;
 }
 
-#moving-announcement.visible .moving-banner-btn-primary::before {
+:is(#moving-announcement, #moving-announcement-modal).visible .moving-banner-btn-primary::before {
     animation: movingCtaSheen 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.35s 1 both;
 }
 
@@ -2192,69 +2192,124 @@ mark.search-highlight {
     }
 }
 
-#moving-announcement .moving-bulb-halo {
+:is(#moving-announcement, #moving-announcement-modal) .moving-bulb-halo {
     transform-box: fill-box;
     transform-origin: center;
 }
 
-#moving-announcement .moving-bulb-core.moving-bulb-a {
+:is(#moving-announcement, #moving-announcement-modal) .moving-bulb-core.moving-bulb-a {
     animation: movingBulbFlash 1.8s ease-in-out 0s infinite;
 }
 
-#moving-announcement .moving-bulb-core.moving-bulb-b {
+:is(#moving-announcement, #moving-announcement-modal) .moving-bulb-core.moving-bulb-b {
     animation: movingBulbFlash 1.8s ease-in-out 0.9s infinite;
 }
 
-#moving-announcement .moving-bulb-core.moving-bulb-c {
+:is(#moving-announcement, #moving-announcement-modal) .moving-bulb-core.moving-bulb-c {
     animation: movingBulbSparkleBlink 2.4s ease-in-out 0.35s infinite;
 }
 
-#moving-announcement .moving-bulb-core.moving-bulb-d {
+:is(#moving-announcement, #moving-announcement-modal) .moving-bulb-core.moving-bulb-d {
     animation: movingBulbSparkleBlink 2.4s ease-in-out 1.45s infinite;
 }
 
-#moving-announcement .moving-bulb-halo.moving-bulb-a {
+:is(#moving-announcement, #moving-announcement-modal) .moving-bulb-halo.moving-bulb-a {
     animation: movingHaloFlash 1.8s ease-in-out 0s infinite;
 }
 
-#moving-announcement .moving-bulb-halo.moving-bulb-b {
+:is(#moving-announcement, #moving-announcement-modal) .moving-bulb-halo.moving-bulb-b {
     animation: movingHaloFlash 1.8s ease-in-out 0.9s infinite;
 }
 
-#moving-announcement .moving-bulb-halo.moving-bulb-c {
+:is(#moving-announcement, #moving-announcement-modal) .moving-bulb-halo.moving-bulb-c {
     animation: movingHaloSparkleBlink 2.4s ease-in-out 0.35s infinite;
 }
 
-#moving-announcement .moving-bulb-halo.moving-bulb-d {
+:is(#moving-announcement, #moving-announcement-modal) .moving-bulb-halo.moving-bulb-d {
     animation: movingHaloSparkleBlink 2.4s ease-in-out 1.45s infinite;
 }
 
+/* Front-page relocation entry popup modal */
+#moving-announcement-modal {
+    z-index: 10050;
+    background-color: rgba(11, 10, 9, 0.82);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+}
+
+#moving-announcement-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#moving-announcement-modal .moving-modal-panel {
+    transform: translateY(16px) scale(0.97);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(214, 194, 163, 0.4) transparent;
+}
+
+#moving-announcement-modal.is-open .moving-modal-panel {
+    transform: none;
+}
+
+@keyframes movingModalCloseNudge {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(223, 171, 34, 0);
+    }
+    35% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 6px rgba(223, 171, 34, 0.35);
+    }
+    65% {
+        transform: scale(0.99);
+        box-shadow: 0 0 0 10px rgba(223, 171, 34, 0);
+    }
+}
+
+#moving-announcement-modal .moving-modal-close.is-nudged {
+    border-color: #FFEAA8;
+    animation: movingModalCloseNudge 0.58s ease-out 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    #moving-announcement .moving-bulb-core {
+    :is(#moving-announcement, #moving-announcement-modal) .moving-bulb-core {
         animation: none !important;
         opacity: 1 !important;
     }
 
-    #moving-announcement .moving-bulb-halo {
+    :is(#moving-announcement, #moving-announcement-modal) .moving-bulb-halo {
         animation: none !important;
         opacity: 0.72 !important;
         transform: none !important;
     }
-    #moving-announcement .moving-anim {
+    :is(#moving-announcement, #moving-announcement-modal) .moving-anim {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
         transition-delay: 0ms !important;
     }
 
-    #moving-announcement .moving-reveal-headline {
+    :is(#moving-announcement, #moving-announcement-modal) .moving-reveal-headline {
         letter-spacing: 0.1em !important;
     }
 
-    #moving-announcement .moving-pin-badge::after,
-    #moving-announcement .moving-banner-btn-primary::before {
+    :is(#moving-announcement, #moving-announcement-modal) .moving-pin-badge::after,
+    :is(#moving-announcement, #moving-announcement-modal) .moving-banner-btn-primary::before {
         animation: none !important;
         display: none !important;
+    }
+
+    #moving-announcement-modal,
+    #moving-announcement-modal .moving-modal-panel {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    #moving-announcement-modal .moving-modal-close.is-nudged {
+        animation: none !important;
     }
 
     .moving-opening-pill,
