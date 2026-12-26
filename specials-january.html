@@ -18,7 +18,7 @@
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@300;600;700;800;900&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="dist/output.css?v=88">
+    <link rel="stylesheet" href="dist/output.css?v=89">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -63,20 +63,10 @@
 
 <body class="text-white antialiased relative min-h-screen bg-[#070B18]">
 
-    <!-- Staging Notification Banner -->
-    <div class="bg-[#0B1124] text-white px-4 py-2.5 text-center text-xs font-heading tracking-wider flex items-center justify-center gap-2 border-b border-[#E5C88B]/30">
-        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span class="text-[#E5C88B] font-bold uppercase tracking-widest">[INTERNAL STAGING PREVIEW]</span>
-        <span class="hidden sm:inline text-white/75">— The SUA GLOW January Edition: New Year · New Space · New Glow (Pending Approval)</span>
-    </div>
-
     <!-- Global Navigation Placeholder -->
     <div id="nav-placeholder"></div>
 
-    <!-- Page Header Spacer -->
-    <section class="h-16 bg-[#070B18]"></section>
-
-    <!-- Container for Dynamically Loaded Specials Content -->
+    <!-- Container for Dynamically Loaded Specials Content (starts at y=0 seamlessly behind fixed nav) -->
     <div id="specials-container"></div>
 
     <!-- Brand CTA Section -->
@@ -120,7 +110,7 @@
 
     <!-- Load the January 2027 Configuration & Renderer -->
     <script src="specials-january-data.js?v=3"></script>
-    <script src="specials-renderer.js?v=153"></script>
+    <script src="specials-renderer.js?v=154"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const container = document.getElementById('specials-container');

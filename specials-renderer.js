@@ -139,13 +139,16 @@ function renderJanuarySpecials(config) {
 
     return `
     <!-- January 2027 New Year · New Space · New Glow Showcase -->
-    <section id="promotions-hero" data-nav-theme="dark" class="py-12 md:py-20 text-white relative overflow-hidden" style="background: linear-gradient(180deg, #070B18 0%, #0D1429 22%, #131129 52%, #0D1224 78%, #070912 100%);">
+    <section id="promotions-hero" data-nav-theme="dark" class="pt-44 sm:pt-40 md:pt-36 pb-16 md:pb-24 text-white relative overflow-hidden" style="background: linear-gradient(180deg, #070B18 0%, #0D1429 22%, #131129 52%, #0D1224 78%, #070912 100%);">
+
+        <!-- Seamless Top-Edge Midnight Blend Scrim Behind Fixed Nav -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-52 sm:h-48 md:h-44 z-[2]" style="background: linear-gradient(180deg, #070B18 0%, rgba(7, 11, 24, 0.92) 42%, rgba(7, 11, 24, 0.45) 74%, transparent 100%);" aria-hidden="true"></div>
 
         <!-- Subtle Multi-Color Starlight & Celebration Dust -->
         <div class="newyear-starlight pointer-events-none absolute inset-0 z-0 opacity-55" aria-hidden="true"></div>
 
-        <!-- Soft Festive Ambient Color Washes (Full-width, zero box seam) -->
-        <div class="pointer-events-none absolute -top-20 inset-x-0 h-[720px] z-0" style="background: radial-gradient(ellipse 55% 48% at 50% 24%, rgba(244, 208, 120, 0.14) 0%, rgba(169, 140, 255, 0.08) 42%, rgba(91, 168, 255, 0.04) 66%, transparent 90%);"></div>
+        <!-- Soft Festive Ambient Color Washes (Full-width, shifted below nav so zero top-edge clip) -->
+        <div class="pointer-events-none absolute top-16 sm:top-12 inset-x-0 h-[720px] z-0" style="background: radial-gradient(ellipse 55% 48% at 50% 24%, rgba(244, 208, 120, 0.14) 0%, rgba(169, 140, 255, 0.08) 42%, rgba(91, 168, 255, 0.04) 66%, transparent 90%);"></div>
         <div class="pointer-events-none absolute top-[14%] -left-40 w-[560px] h-[560px] rounded-full bg-[#E88BB0]/12 blur-[160px] z-0 animate-pulse" style="animation-duration: 11s;"></div>
         <div class="pointer-events-none absolute top-[34%] -right-40 w-[580px] h-[580px] rounded-full bg-[#5BA8FF]/13 blur-[165px] z-0 animate-pulse" style="animation-duration: 13s;"></div>
         <div class="pointer-events-none absolute top-[62%] -left-36 w-[540px] h-[540px] rounded-full bg-[#A98CFF]/12 blur-[165px] z-0 animate-pulse" style="animation-duration: 12s;"></div>
@@ -157,7 +160,7 @@ function renderJanuarySpecials(config) {
         </div>
 
         <!-- Subtle 2027 Celebration Watermark in Upper Sky -->
-        <div class="pointer-events-none select-none absolute top-14 sm:top-16 md:top-14 inset-x-0 flex justify-center z-0 overflow-hidden" aria-hidden="true">
+        <div class="pointer-events-none select-none absolute top-36 sm:top-32 md:top-28 inset-x-0 flex justify-center z-0 overflow-hidden" aria-hidden="true">
             <span class="font-heading font-black tracking-[0.22em] text-[108px] sm:text-[160px] md:text-[210px] leading-none text-white/[0.04]" style="-webkit-text-stroke: 1px rgba(244, 208, 120, 0.14);">2027</span>
         </div>
 
@@ -165,6 +168,14 @@ function renderJanuarySpecials(config) {
         <canvas class="newyear-fireworks-canvas pointer-events-none absolute inset-0 w-full h-full z-[1]" data-fireworks-zone="hero" aria-hidden="true"></canvas>
 
         <div class="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 relative z-10 text-center">
+
+            <!-- Unobtrusive Staging Preview Pill -->
+            <div class="mb-4 flex justify-center animate-on-scroll fade-up">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-[9.5px] font-heading font-semibold uppercase tracking-[0.2em] text-amber-200/90 backdrop-blur-sm">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span>Staging Preview &middot; Pending Approval</span>
+                </span>
+            </div>
 
             <!-- Header Title -->
             <div class="mb-8 animate-on-scroll fade-up">
