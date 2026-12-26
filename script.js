@@ -1347,18 +1347,19 @@ function initFloatingActionBar() {
 }
 
 /**
- * Staging Floating Quick-Access Wrench & Bound Type Body-Font Switcher
+ * Staging Floating Quick-Access Wrench & Dev Tools Modal (with Live Font Editor)
  * Only displays in development / Vercel preview environments (never active on live production suaglow.com).
- * Injects a Bound Type body-font toggle pill beside the floating wrench linking directly to staging.html.
+ * Consolidates the staging hub link, January quick links, and Bound Type body-font editor into a single
+ * compact wrench button + obsidian/champagne-gold modal so mobile hero text is never overlapped.
  */
 function initStagingFloatingWidget() {
   if (document.getElementById('staging-floating-trigger')) return;
 
   // Strict Hostname Guard: Only display on Vercel preview/staging or local development environments
   const hostname = window.location.hostname;
-  const isDevOrVercel = hostname.includes('vercel.app') || 
-                        hostname === 'localhost' || 
-                        hostname === '127.0.0.1' || 
+  const isDevOrVercel = hostname.includes('vercel.app') ||
+                        hostname === 'localhost' ||
+                        hostname === '127.0.0.1' ||
                         hostname.endsWith('.local') ||
                         window.location.protocol === 'file:';
 
@@ -1369,24 +1370,31 @@ function initStagingFloatingWidget() {
     return;
   }
 
-  // Determine relative path to staging.html and assets
-  const isSubfolder = window.location.pathname.includes('/education/') || 
-                      window.location.pathname.includes('/dev-tools/') || 
+  // Determine relative path prefix for staging.html, quick links, and assets
+  const isSubfolder = window.location.pathname.includes('/education/') ||
+                      window.location.pathname.includes('/dev-tools/') ||
                       window.location.pathname.includes('/internal/');
-  const stagingUrl = isSubfolder ? '../staging.html' : 'staging.html';
+  const prefix = isSubfolder ? '../' : '';
+  const stagingUrl = `${prefix}staging.html`;
+  const envLabel = hostname.includes('vercel.app') ? 'Vercel Preview' : 'Local Dev';
   const boundCssUrl = window.location.protocol === 'file:'
-    ? (isSubfolder ? '../assets/fonts/bound-type/bound-type.css' : 'assets/fonts/bound-type/bound-type.css')
+    ? `${prefix}assets/fonts/bound-type/bound-type.css`
     : '/assets/fonts/bound-type/bound-type.css';
 
   const STORAGE_ENABLED_KEY = 'suaglow_staging_bound_enabled';
   const STORAGE_FAMILY_KEY = 'suaglow_staging_bound_family';
+  const STORAGE_SCALE_KEY = 'suaglow_staging_font_scale';
+  const STORAGE_GRAD_KEY = 'suaglow_staging_bound_grad';
+
   const FAMILY_MAP = {
     sans: {
       label: 'Bound Sans',
+      sub: 'Geometric K-beauty clarity',
       stack: "'Bound Sans', system-ui, -apple-system, sans-serif",
     },
     humanist: {
-      label: 'Humanist',
+      label: 'Bound Humanist',
+      sub: 'Warm editorial readability',
       stack: "'Bound Humanist Sans', system-ui, -apple-system, sans-serif",
     },
   };
@@ -1418,134 +1426,96 @@ function initStagingFloatingWidget() {
     }
   }
 
-  // Inject self-contained styles so no Tailwind rebuild is required
+  // Inject self-contained styles so no Tailwind rebuild is required on any page
   if (!document.getElementById('staging-floating-tools-style')) {
     const style = document.createElement('style');
     style.id = 'staging-floating-tools-style';
     style.textContent = `
       #staging-floating-trigger {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
+        position: fixed;
+        bottom: 20px;
+        right: 16px;
+        z-index: 9999;
+        user-select: none;
       }
 
-      #staging-font-switcher {
+      @media (min-width: 640px) {
+        #staging-floating-trigger {
+          top: 50%;
+          bottom: auto;
+          right: 24px;
+          transform: translateY(-50%);
+        }
+      }
+
+      #staging-wrench-btn {
         position: relative;
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 8px;
-        height: 48px;
-        padding: 0 12px 0 14px;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
         border-radius: 9999px;
         background: rgba(19, 22, 25, 0.94);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(170, 152, 124, 0.45);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55), 0 0 16px rgba(170, 152, 124, 0.22);
-        transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
-      }
-
-      #staging-font-switcher[data-active="true"] {
-        border-color: #AA987C;
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(170, 152, 124, 0.45);
-      }
-
-      #staging-bound-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: transparent;
-        border: none;
-        padding: 0;
+        color: #E5C88B;
+        border: 1px solid rgba(229, 200, 139, 0.5);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 18px rgba(170, 152, 124, 0.28);
         cursor: pointer;
-        color: #E5E0D8;
-        font-family: 'Montserrat', sans-serif !important;
-        line-height: 1;
-        outline: none;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
       }
 
-      #staging-bound-toggle:focus-visible {
-        outline: 2px solid #AA987C;
-        outline-offset: 4px;
-        border-radius: 9999px;
+      @media (min-width: 640px) {
+        #staging-wrench-btn {
+          width: 48px;
+          height: 48px;
+        }
       }
 
-      .staging-bound-aa {
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: #AA987C;
-        transition: color 0.2s ease;
-      }
-
-      #staging-font-switcher[data-active="true"] .staging-bound-aa {
+      #staging-wrench-btn:hover {
+        transform: scale(1.08);
+        border-color: #E5C88B;
         color: #FFFFFF;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 26px rgba(229, 200, 139, 0.45);
       }
 
-      .staging-bound-track {
-        position: relative;
-        width: 34px;
-        height: 20px;
-        border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.14);
-        border: 1px solid rgba(170, 152, 124, 0.4);
-        transition: background-color 0.22s ease, border-color 0.22s ease;
-        flex-shrink: 0;
+      #staging-wrench-btn:active {
+        transform: scale(0.95);
       }
 
-      #staging-bound-toggle[aria-checked="true"] .staging-bound-track {
-        background: #AA987C;
-        border-color: #C7B59A;
+      #staging-wrench-btn:focus-visible {
+        outline: 2px solid #E5C88B;
+        outline-offset: 3px;
       }
 
-      .staging-bound-thumb {
+      #staging-wrench-btn svg {
+        transition: transform 0.3s ease;
+      }
+
+      #staging-wrench-btn:hover svg {
+        transform: rotate(35deg);
+      }
+
+      #staging-active-dot {
         position: absolute;
-        top: 2px;
-        left: 2px;
-        width: 14px;
-        height: 14px;
+        top: 1px;
+        right: 1px;
+        width: 10px;
+        height: 10px;
         border-radius: 9999px;
-        background: #FFFFFF;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        background: #E5C88B;
+        border: 2px solid #131619;
+        box-shadow: 0 0 8px rgba(229, 200, 139, 0.85);
+        opacity: 0;
+        transform: scale(0.5);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        pointer-events: none;
       }
 
-      #staging-bound-toggle[aria-checked="true"] .staging-bound-thumb {
-        transform: translateX(14px);
-      }
-
-      #staging-bound-family {
-        display: none;
-        align-items: center;
-        padding: 4px 10px;
-        border-radius: 9999px;
-        background: rgba(170, 152, 124, 0.18);
-        border: 1px solid rgba(170, 152, 124, 0.45);
-        color: #F3EEE6;
-        font-family: 'Montserrat', sans-serif !important;
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        white-space: nowrap;
-        cursor: pointer;
-        line-height: 1.2;
-        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-      }
-
-      #staging-bound-family:hover {
-        background: rgba(170, 152, 124, 0.34);
-        border-color: #AA987C;
-        color: #FFFFFF;
-      }
-
-      #staging-bound-family:focus-visible {
-        outline: 2px solid #AA987C;
-        outline-offset: 2px;
-      }
-
-      #staging-font-switcher[data-active="true"] #staging-bound-family {
-        display: inline-flex;
+      #staging-wrench-btn[data-custom-active="true"] #staging-active-dot {
+        opacity: 1;
+        transform: scale(1);
       }
 
       .staging-tool-tooltip {
@@ -1556,12 +1526,12 @@ function initStagingFloatingWidget() {
         border-radius: 9999px;
         background: rgba(19, 22, 25, 0.96);
         font-family: 'Montserrat', sans-serif !important;
-        font-size: 10.5px;
-        font-weight: 600;
+        font-size: 10px;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: #AA987C;
-        border: 1px solid rgba(170, 152, 124, 0.35);
+        letter-spacing: 0.1em;
+        color: #E5C88B;
+        border: 1px solid rgba(229, 200, 139, 0.35);
         box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
         white-space: nowrap;
         opacity: 0;
@@ -1570,12 +1540,358 @@ function initStagingFloatingWidget() {
         transition: opacity 0.2s ease, transform 0.2s ease;
       }
 
-      #staging-font-switcher:hover .staging-tool-tooltip,
-      #staging-font-switcher:focus-within .staging-tool-tooltip,
-      #staging-wrench-link:hover .staging-tool-tooltip,
-      #staging-wrench-link:focus-visible .staging-tool-tooltip {
+      #staging-wrench-btn:hover .staging-tool-tooltip,
+      #staging-wrench-btn:focus-visible .staging-tool-tooltip {
         opacity: 1;
         transform: translateY(0);
+      }
+
+      /* Modal Overlay & Card */
+      #staging-tools-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 10050;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(5, 7, 12, 0.72);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease;
+      }
+
+      #staging-tools-modal.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .stm-card {
+        width: 100%;
+        max-width: 440px;
+        max-height: 85vh;
+        overflow-y: auto;
+        border-radius: 24px;
+        background: linear-gradient(160deg, #161A20 0%, #0E1116 100%);
+        border: 1px solid rgba(229, 200, 139, 0.32);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 32px rgba(229, 200, 139, 0.12);
+        color: #F3EEE6;
+        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        transform: translateY(14px) scale(0.97);
+        transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      #staging-tools-modal.is-open .stm-card {
+        transform: translateY(0) scale(1);
+      }
+
+      .stm-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 20px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .stm-title-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .stm-icon-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(229, 200, 139, 0.14);
+        border: 1px solid rgba(229, 200, 139, 0.35);
+        color: #E5C88B;
+        flex-shrink: 0;
+      }
+
+      .stm-title {
+        margin: 0;
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #FFFFFF;
+        line-height: 1.2;
+      }
+
+      .stm-env-pill {
+        display: inline-block;
+        margin-top: 3px;
+        padding: 2px 8px;
+        border-radius: 9999px;
+        background: rgba(127, 29, 29, 0.72);
+        border: 1px solid rgba(248, 113, 113, 0.55);
+        color: #FEE2E2;
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .stm-close-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 18px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .stm-close-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #FFFFFF;
+        border-color: rgba(229, 200, 139, 0.45);
+      }
+
+      .stm-body {
+        padding: 18px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .stm-section-label {
+        margin: 0 0 10px;
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #E5C88B;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .stm-primary-btn {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #EBD6A8 0%, #CFAF75 55%, #AA8B52 100%);
+        color: #131619 !important;
+        text-decoration: none;
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        transition: filter 0.2s ease, transform 0.2s ease;
+      }
+
+      .stm-primary-btn:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+
+      .stm-quick-grid {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .stm-quick-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(243, 238, 230, 0.9) !important;
+        text-decoration: none;
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        text-align: center;
+      }
+
+      .stm-quick-link:hover {
+        background: rgba(229, 200, 139, 0.12);
+        border-color: rgba(229, 200, 139, 0.45);
+        color: #FFFFFF !important;
+      }
+
+      .stm-divider {
+        height: 1px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .stm-font-options {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .stm-font-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        padding: 10px 10px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(243, 238, 230, 0.82);
+        cursor: pointer;
+        text-align: left;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .stm-font-btn:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(229, 200, 139, 0.4);
+      }
+
+      .stm-font-btn[aria-pressed="true"] {
+        background: rgba(229, 200, 139, 0.16);
+        border-color: #E5C88B;
+        color: #FFFFFF;
+        box-shadow: 0 0 16px rgba(229, 200, 139, 0.18);
+      }
+
+      .stm-font-btn-aa {
+        font-size: 16px;
+        font-weight: 700;
+        color: #E5C88B;
+        line-height: 1;
+      }
+
+      .stm-font-btn-name {
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        line-height: 1.25;
+      }
+
+      .stm-font-btn-sub {
+        font-size: 9px;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.2;
+      }
+
+      .stm-sliders {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .stm-slider-row {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .stm-slider-row.is-disabled {
+        opacity: 0.45;
+      }
+
+      .stm-slider-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+        color: rgba(243, 238, 230, 0.85);
+      }
+
+      .stm-slider-val {
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #E5C88B;
+      }
+
+      .stm-range {
+        width: 100%;
+        height: 4px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.14);
+        accent-color: #E5C88B;
+        cursor: pointer;
+      }
+
+      .stm-range:disabled {
+        cursor: not-allowed;
+      }
+
+      .stm-preview-box {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .stm-preview-tag {
+        display: block;
+        margin-bottom: 4px;
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(229, 200, 139, 0.8);
+      }
+
+      .stm-preview-text {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: calc(12.5px * var(--staging-font-scale, 1));
+        line-height: 1.5;
+      }
+
+      .stm-reset-btn {
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: rgba(255, 255, 255, 0.55);
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        text-decoration: underline;
+        transition: color 0.2s ease;
+      }
+
+      .stm-reset-btn:hover {
+        color: #E5C88B;
       }
 
       /* Bound Type body-only preview override (headers remain Montserrat / Google Sans Flex) */
@@ -1595,98 +1911,284 @@ function initStagingFloatingWidget() {
         font-variation-settings: "GRAD" var(--bound-grad, 0), "opsz" var(--bound-opsz, 14);
         font-synthesis: none;
       }
+
+      /* Live Body Size Scale preview override */
+      html.staging-font-scaled p,
+      html.staging-font-scaled li,
+      html.staging-font-scaled .font-body {
+        font-size: calc(1em * var(--staging-font-scale, 1));
+      }
     `;
     document.head.appendChild(style);
   }
 
+  // Single compact floating wrench button (bottom-right on mobile, middle-right on desktop)
   const widget = document.createElement('div');
   widget.id = 'staging-floating-trigger';
-  widget.className = 'fixed top-1/2 -translate-y-1/2 right-4 sm:right-6 z-[9999] select-none';
   widget.setAttribute('role', 'region');
   widget.setAttribute('aria-label', 'Development Staging Tools');
-
   widget.innerHTML = `
-    <!-- Bound Type Body Font Switcher Pill -->
-    <div id="staging-font-switcher" data-active="false">
-      <button id="staging-bound-toggle"
-              type="button"
-              role="switch"
-              aria-checked="false"
-              aria-label="Toggle Bound Type for body fonts"
-              title="Toggle Bound Type body font preview">
-        <span class="staging-bound-aa" aria-hidden="true">Aa</span>
-        <span class="staging-bound-track" aria-hidden="true">
-          <span class="staging-bound-thumb"></span>
-        </span>
-      </button>
-      <button id="staging-bound-family"
-              type="button"
-              aria-label="Switch Bound Type family between Bound Sans and Bound Humanist Sans"
-              title="Switch Bound Type family">Bound Sans</button>
-      <span class="staging-tool-tooltip">Body: Poppins</span>
-    </div>
-
-    <!-- Staging Hub Wrench Link -->
-    <a id="staging-wrench-link"
-       href="${stagingUrl}"
-       title="Open Development Staging"
-       class="group relative flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#131619] text-[#AA987C] border border-[#AA987C]/50 shadow-[0_8px_25px_rgba(0,0,0,0.6),0_0_20px_rgba(170,152,124,0.35)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.8),0_0_28px_rgba(170,152,124,0.6)] hover:border-[#AA987C] hover:text-white hover:scale-110 active:scale-95 transition-all duration-300">
-
-      <!-- Ambient Rotating Pulse Glow -->
-      <span class="absolute inset-0 rounded-full bg-gradient-to-tr from-[#AA987C]/20 to-transparent pointer-events-none animate-pulse"></span>
-
-      <!-- Wrench SVG Icon -->
-      <svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <button id="staging-wrench-btn"
+            type="button"
+            data-custom-active="false"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="staging-tools-modal"
+            aria-label="Open Staging & Font Editor Tools"
+            title="Staging & Font Editor">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
       </svg>
-
-      <!-- Floating Tooltip Label (Positioned Above) -->
-      <span class="staging-tool-tooltip">Staging Hub</span>
-    </a>
+      <span id="staging-active-dot" aria-hidden="true"></span>
+      <span class="staging-tool-tooltip">Staging Tools</span>
+    </button>
   `;
-
   document.body.appendChild(widget);
 
-  const switcherEl = widget.querySelector('#staging-font-switcher');
-  const toggleBtn = widget.querySelector('#staging-bound-toggle');
-  const familyBtn = widget.querySelector('#staging-bound-family');
-  const fontTooltip = switcherEl.querySelector('.staging-tool-tooltip');
+  // Obsidian & Champagne-Gold Staging & Font Editor Modal
+  const modal = document.createElement('div');
+  modal.id = 'staging-tools-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'staging-modal-title');
+  modal.setAttribute('aria-hidden', 'true');
+  modal.innerHTML = `
+    <div class="stm-card" role="document">
+      <div class="stm-header">
+        <div class="stm-title-group">
+          <div class="stm-icon-badge" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="staging-modal-title" class="stm-title">Staging &amp; Dev Tools</h2>
+            <span class="stm-env-pill">${envLabel} · Hidden on Live</span>
+          </div>
+        </div>
+        <button type="button" class="stm-close-btn" id="stm-close-btn" aria-label="Close Staging Tools">&times;</button>
+      </div>
+
+      <div class="stm-body">
+        <!-- Panel 1: Staging Navigation -->
+        <div>
+          <p class="stm-section-label"><span>Staging Navigation</span></p>
+          <a href="${stagingUrl}" class="stm-primary-btn">
+            <span>Open Staging Hub</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <div class="stm-quick-grid">
+            <a href="${prefix}specials-january.html" class="stm-quick-link">Jan 2027 Specials</a>
+            <a href="${prefix}january-email.html" class="stm-quick-link">Jan Email Studio</a>
+            <a href="${prefix}january-social.html" class="stm-quick-link">Jan Social Studio</a>
+            <button type="button" id="stm-copy-url-btn" class="stm-quick-link">Copy Page URL</button>
+          </div>
+        </div>
+
+        <div class="stm-divider"></div>
+
+        <!-- Panel 2: Live Typography / Font Editor -->
+        <div>
+          <div class="stm-section-label">
+            <span>Live Font Editor</span>
+            <button type="button" id="stm-reset-font-btn" class="stm-reset-btn">Reset</button>
+          </div>
+
+          <div class="stm-font-options" role="group" aria-label="Body font selection">
+            <button type="button" class="stm-font-btn" data-font-choice="default" aria-pressed="true">
+              <span class="stm-font-btn-aa" style="font-family: 'Poppins', sans-serif;">Aa</span>
+              <span class="stm-font-btn-name">Poppins</span>
+              <span class="stm-font-btn-sub">Site Default</span>
+            </button>
+            <button type="button" class="stm-font-btn" data-font-choice="sans" aria-pressed="false">
+              <span class="stm-font-btn-aa">Aa</span>
+              <span class="stm-font-btn-name">Bound Sans</span>
+              <span class="stm-font-btn-sub">Clean Modern</span>
+            </button>
+            <button type="button" class="stm-font-btn" data-font-choice="humanist" aria-pressed="false">
+              <span class="stm-font-btn-aa">Aa</span>
+              <span class="stm-font-btn-name">Humanist</span>
+              <span class="stm-font-btn-sub">Warm Editorial</span>
+            </button>
+          </div>
+
+          <div class="stm-sliders">
+            <div class="stm-slider-row">
+              <div class="stm-slider-head">
+                <label for="stm-scale-slider">Body Size Scale</label>
+                <span id="stm-scale-val" class="stm-slider-val">100%</span>
+              </div>
+              <input id="stm-scale-slider" class="stm-range" type="range" min="90" max="115" step="1" value="100">
+            </div>
+
+            <div class="stm-slider-row" id="stm-grad-row">
+              <div class="stm-slider-head">
+                <label for="stm-grad-slider">Bound Grade (GRAD)</label>
+                <span id="stm-grad-val" class="stm-slider-val">0</span>
+              </div>
+              <input id="stm-grad-slider" class="stm-range" type="range" min="-25" max="50" step="5" value="0">
+            </div>
+          </div>
+
+          <div class="stm-preview-box">
+            <span class="stm-preview-tag" id="stm-preview-label">Preview · Poppins (Default)</span>
+            <p class="stm-preview-text font-body" id="stm-preview-sample">
+              Korean-founded medical aesthetics designed for radiant, chok-chok glass skin.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const wrenchBtn = widget.querySelector('#staging-wrench-btn');
+  const closeBtn = modal.querySelector('#stm-close-btn');
+  const copyUrlBtn = modal.querySelector('#stm-copy-url-btn');
+  const resetBtn = modal.querySelector('#stm-reset-font-btn');
+  const fontBtns = Array.from(modal.querySelectorAll('[data-font-choice]'));
+  const scaleSlider = modal.querySelector('#stm-scale-slider');
+  const scaleValEl = modal.querySelector('#stm-scale-val');
+  const gradSlider = modal.querySelector('#stm-grad-slider');
+  const gradValEl = modal.querySelector('#stm-grad-val');
+  const gradRow = modal.querySelector('#stm-grad-row');
+  const previewLabel = modal.querySelector('#stm-preview-label');
 
   let isEnabled = safeGetStorage(STORAGE_ENABLED_KEY, '0') === '1';
   let currentFamily = safeGetStorage(STORAGE_FAMILY_KEY, 'sans');
   if (!FAMILY_MAP[currentFamily]) currentFamily = 'sans';
+  let currentScale = Math.min(115, Math.max(90, parseInt(safeGetStorage(STORAGE_SCALE_KEY, '100'), 10) || 100));
+  let currentGrad = Math.min(50, Math.max(-25, parseInt(safeGetStorage(STORAGE_GRAD_KEY, '0'), 10) || 0));
 
-  function applyBoundState() {
-    const familyInfo = FAMILY_MAP[currentFamily] || FAMILY_MAP.sans;
-    switcherEl.setAttribute('data-active', isEnabled ? 'true' : 'false');
-    toggleBtn.setAttribute('aria-checked', isEnabled ? 'true' : 'false');
-    familyBtn.textContent = familyInfo.label;
+  function applyTypographyState() {
+    const activeChoice = isEnabled ? currentFamily : 'default';
+    const hasCustom = isEnabled || currentScale !== 100 || currentGrad !== 0;
+
+    wrenchBtn.setAttribute('data-custom-active', hasCustom ? 'true' : 'false');
+    fontBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.fontChoice === activeChoice ? 'true' : 'false');
+    });
+
+    scaleSlider.value = String(currentScale);
+    scaleValEl.textContent = `${currentScale}%`;
+    gradSlider.value = String(currentGrad);
+    gradValEl.textContent = currentGrad > 0 ? `+${currentGrad}` : String(currentGrad);
+
+    if (currentScale !== 100) {
+      document.documentElement.style.setProperty('--staging-font-scale', (currentScale / 100).toFixed(2));
+      document.documentElement.classList.add('staging-font-scaled');
+    } else {
+      document.documentElement.style.removeProperty('--staging-font-scale');
+      document.documentElement.classList.remove('staging-font-scaled');
+    }
+
+    document.documentElement.style.setProperty('--bound-grad', String(currentGrad));
 
     if (isEnabled) {
       ensureBoundStylesheet();
-      document.documentElement.style.setProperty('--staging-bound-font', familyInfo.stack);
+      const info = FAMILY_MAP[currentFamily] || FAMILY_MAP.sans;
+      document.documentElement.style.setProperty('--staging-bound-font', info.stack);
       document.documentElement.classList.add('bound-type-body-active');
-      fontTooltip.textContent = `Body: ${familyInfo.label}`;
+      gradSlider.disabled = false;
+      gradRow.classList.remove('is-disabled');
+      previewLabel.textContent = `Preview · ${info.label} (${currentScale}% · GRAD ${currentGrad > 0 ? '+' : ''}${currentGrad})`;
     } else {
       document.documentElement.classList.remove('bound-type-body-active');
       document.documentElement.style.removeProperty('--staging-bound-font');
-      fontTooltip.textContent = 'Body: Poppins (Off)';
+      gradSlider.disabled = true;
+      gradRow.classList.add('is-disabled');
+      previewLabel.textContent = `Preview · Poppins Default (${currentScale}%)`;
     }
   }
 
-  toggleBtn.addEventListener('click', () => {
-    isEnabled = !isEnabled;
-    safeSetStorage(STORAGE_ENABLED_KEY, isEnabled ? '1' : '0');
-    applyBoundState();
+  function openModal() {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    wrenchBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    wrenchBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    wrenchBtn.focus();
+  }
+
+  wrenchBtn.addEventListener('click', () => {
+    if (modal.classList.contains('is-open')) closeModal();
+    else openModal();
   });
 
-  familyBtn.addEventListener('click', () => {
-    currentFamily = currentFamily === 'sans' ? 'humanist' : 'sans';
-    safeSetStorage(STORAGE_FAMILY_KEY, currentFamily);
-    applyBoundState();
+  closeBtn.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
   });
 
-  // Apply persisted state immediately on page load
-  applyBoundState();
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+
+  copyUrlBtn.addEventListener('click', () => {
+    const url = window.location.href;
+    const orig = copyUrlBtn.textContent;
+    const done = () => {
+      copyUrlBtn.textContent = 'Copied!';
+      setTimeout(() => { copyUrlBtn.textContent = orig; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(done);
+    } else {
+      done();
+    }
+  });
+
+  fontBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const choice = btn.dataset.fontChoice;
+      if (choice === 'default') {
+        isEnabled = false;
+        safeSetStorage(STORAGE_ENABLED_KEY, '0');
+      } else {
+        isEnabled = true;
+        currentFamily = choice;
+        safeSetStorage(STORAGE_ENABLED_KEY, '1');
+        safeSetStorage(STORAGE_FAMILY_KEY, currentFamily);
+      }
+      applyTypographyState();
+    });
+  });
+
+  scaleSlider.addEventListener('input', () => {
+    currentScale = parseInt(scaleSlider.value, 10) || 100;
+    safeSetStorage(STORAGE_SCALE_KEY, String(currentScale));
+    applyTypographyState();
+  });
+
+  gradSlider.addEventListener('input', () => {
+    currentGrad = parseInt(gradSlider.value, 10) || 0;
+    safeSetStorage(STORAGE_GRAD_KEY, String(currentGrad));
+    applyTypographyState();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    isEnabled = false;
+    currentFamily = 'sans';
+    currentScale = 100;
+    currentGrad = 0;
+    safeSetStorage(STORAGE_ENABLED_KEY, '0');
+    safeSetStorage(STORAGE_FAMILY_KEY, 'sans');
+    safeSetStorage(STORAGE_SCALE_KEY, '100');
+    safeSetStorage(STORAGE_GRAD_KEY, '0');
+    applyTypographyState();
+  });
+
+  // Apply persisted font preferences immediately on page load
+  applyTypographyState();
 }
 
