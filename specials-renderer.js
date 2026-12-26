@@ -196,10 +196,15 @@ function renderJanuarySpecials(config) {
                 </p>
 
                 ${meta.locationBadge ? `
-                    <a href="${meta.locationUrl || 'https://www.google.com/maps/dir/?api=1&destination=1428+W+Hebron+Pkwy,+Suite+120,+Carrollton,+TX+75010'}" target="_blank" rel="noopener noreferrer" title="Get Directions on Google Maps" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#191D21]/90 hover:bg-[#232930] border border-[#AA987C]/45 hover:border-[#E5C88B] text-[10px] sm:text-[11px] font-heading font-semibold uppercase tracking-[0.18em] text-[#F1E4C9] hover:text-white shadow-lg transition-all duration-300 group">
-                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#E5C88B] shrink-0"></i>
-                        <span>${meta.locationBadge}</span>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#E5C88B]/80 group-hover:text-[#E5C88B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
+                    <a href="${meta.locationUrl || 'https://www.google.com/maps/dir/?api=1&destination=1428+W+Hebron+Pkwy,+Suite+120,+Carrollton,+TX+75010'}" target="_blank" rel="noopener noreferrer" title="Get Directions on Google Maps" class="inline-flex flex-col items-center justify-center gap-1 px-3 sm:px-6 py-2.5 rounded-2xl sm:rounded-full bg-[#191D21]/90 hover:bg-[#232930] border border-[#AA987C]/45 hover:border-[#E5C88B] shadow-lg transition-all duration-300 group max-w-full">
+                        <span class="inline-flex items-center gap-1.5 text-[9.5px] sm:text-[10px] font-heading font-bold uppercase tracking-[0.26em] text-[#E5C88B]">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span>${meta.locationLabel || 'NEW ADDRESS'}</span>
+                        </span>
+                        <span class="inline-flex items-center justify-center gap-1 text-[9px] sm:text-[11px] font-heading font-semibold uppercase tracking-[0.02em] sm:tracking-[0.18em] whitespace-nowrap text-[#F1E4C9] group-hover:text-white leading-snug">
+                            <span>${meta.locationBadge}</span>
+                            <i data-lucide="arrow-up-right" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#E5C88B]/80 group-hover:text-[#E5C88B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
+                        </span>
                     </a>
                 ` : ''}
             </div>
