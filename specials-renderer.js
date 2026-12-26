@@ -179,12 +179,10 @@ function renderJanuarySpecials(config) {
 
             <!-- Header Title -->
             <div class="mb-8 animate-on-scroll fade-up">
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.06] border border-[#E5C88B]/35 backdrop-blur-sm mb-5 shadow-lg">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#F4D078] shadow-[0_0_8px_#F4D078]"></span>
-                    <span class="text-[10.5px] sm:text-xs font-heading font-bold uppercase tracking-[0.3em] text-[#F4D898]">
-                        ${meta.campaignLabel || 'THE SUA GLOW JANUARY EDITION'} &middot; 2027
+                <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-transparent border border-[#E5C88B]/35 mb-5">
+                    <span class="text-[10.5px] sm:text-xs font-heading font-bold uppercase tracking-[0.28em] text-[#F4D898]">
+                        ${meta.campaignLabel || 'THE SUA GLOW JANUARY EDITION'} 2027
                     </span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#FF9EC7] shadow-[0_0_8px_#FF9EC7]"></span>
                 </div>
 
                 <h1 class="heading-wide text-3xl sm:text-5xl md:text-[54px] font-extrabold uppercase tracking-[0.12em] text-white leading-tight mb-4 [text-wrap:balance]">
