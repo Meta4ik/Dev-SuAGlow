@@ -160,9 +160,9 @@ function renderJanuarySpecials(config) {
              style="background: radial-gradient(850px circle at var(--mouse-x, 50%) var(--mouse-y, 26%), rgba(244, 208, 120, 0.13) 0%, rgba(232, 139, 176, 0.06) 36%, rgba(103, 183, 255, 0.04) 58%, transparent 76%);">
         </div>
 
-        <!-- Subtle 2027 Celebration Watermark in Upper Sky -->
-        <div class="pointer-events-none select-none absolute top-36 sm:top-32 md:top-28 inset-x-0 flex justify-center z-0 overflow-hidden" aria-hidden="true">
-            <span class="font-heading font-black tracking-[0.22em] text-[108px] sm:text-[160px] md:text-[210px] leading-none text-white/[0.04]" style="-webkit-text-stroke: 1px rgba(244, 208, 120, 0.14);">2027</span>
+        <!-- Bespoke Serif 2027 Celebration Watermark in Upper Sky -->
+        <div class="pointer-events-none select-none absolute top-40 sm:top-32 md:top-28 inset-x-0 flex justify-center z-0 overflow-hidden px-4" aria-hidden="true">
+            <img src="assets/january-2027-watermark.png?v=1" alt="" class="w-[88vw] max-w-[360px] sm:max-w-[540px] md:max-w-[680px] h-auto object-contain opacity-[0.22] sm:opacity-[0.20] drop-shadow-[0_0_28px_rgba(229,200,139,0.18)]">
         </div>
 
         <!-- Animated New Year 2027 Fireworks Layer (Behind Content) -->
