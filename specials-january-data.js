@@ -78,12 +78,12 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
                 },
                 {
                     num: "02",
-                    title: "MLA FRACTIONAL PORE & SCAR REFINEMENT",
+                    title: "MLA FRACTIONAL PORE & SCAR REFINEMENT (× 3 SESSIONS)",
                     detail: "Precision MLA lens energy designed for visible pore tightening, acne scar renewal, and smoother texture."
                 },
                 {
                     num: "03",
-                    title: "TONE UP LDM SOOTHING FINISH",
+                    title: "TONE UP LDM SOOTHING FINISH (× 3 SESSIONS)",
                     detail: "Dual-frequency Korean ultrasound to calm, hydrate, and amplify post-laser radiance."
                 },
                 {
@@ -106,12 +106,12 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
         },
         {
             step: 3,
-            badge: "NOURISH · REFRESH · ELEVATE · 90 MINUTES",
+            badge: "NOURISH · REFRESH · ELEVATE",
             title: "THE ECM SKIN BOOSTER",
             subtitle: "KOREA'S #1 SKIN BOOSTER · 100% CUSTOM SUA SIGNATURE MIX · ONLY AT SUA GLOW",
             hook: "Refined Pores. Improved Elasticity. Natural Volume.",
             price: "$1,599",
-            priceDetail: "2 SESSIONS · REGULAR $2,400 ($800 OFF) · 90 MINUTES",
+            priceDetail: "2 SESSIONS · REGULAR $2,400 ($800 OFF)",
             description: "Glass skin was always just the beginning. Seoul's newest beauty conversation? Three little letters: <strong>ECM</strong>.<br><br>Think you know skin boosters? Think again, <em>chingu</em> (friend). Meet extracellular matrix (ECM) technology — Korea's #1 skin booster approach, delivered through our 100% custom <strong>SUA Signature Mix</strong> exclusive to SUA Glow. Because beautiful skin is about more than a temporary glow. Think <em>chok-chok</em> (dewy) — soft, supple, hydrated-looking skin.",
             featuresTitle: "BEYOND HYDRATION. BEYOND THE GLOW.",
             features: [
