@@ -66,7 +66,7 @@
                     </button>
                 </div>
 
-                <!-- Image Host Switcher (Defaults to Live suaglow.com for Brevo Send; auto-switches to Local on localhost) -->
+                <!-- Image Host Switcher (Auto-selects Vercel on staging, Local on localhost, suaglow.com on live) -->
                 <select id="asset-host-select" onchange="rebuildEmail()" class="px-3 py-1.5 rounded-full text-[11px] font-heading font-semibold bg-white/5 border border-[#E5C88B]/35 text-[#F1E4C9] focus:outline-none">
                     <option value="https://suaglow.com" selected class="bg-[#101316]">Live: suaglow.com (Brevo Ready)</option>
                     <option value="https://suaglow.vercel.app" class="bg-[#101316]">Staging: suaglow.vercel.app</option>
@@ -516,8 +516,11 @@ Celebrate our new clinic at 1428 W Hebron Pkwy, Ste 120 with The X Factor Facial
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
-            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            const host = window.location.hostname;
+            if (host === 'localhost' || host === '127.0.0.1') {
                 document.getElementById('asset-host-select').value = 'local';
+            } else if (host.includes('vercel.app')) {
+                document.getElementById('asset-host-select').value = 'https://suaglow.vercel.app';
             }
             rebuildEmail();
         });
