@@ -12,6 +12,24 @@
  */
 function renderJanuarySpecials(config) {
     const { meta, featuredSteps } = config;
+    const isStagingPage = Boolean(meta.isStaging) || (typeof window !== 'undefined' && /specials-january/i.test(window.location.pathname || ''));
+    const isEmbeddedOnHome = typeof document !== 'undefined' && Boolean(document.getElementById('index-specials-container'));
+    const heroPaddingClass = isEmbeddedOnHome ? 'py-16 md:py-24' : 'pt-44 sm:pt-40 md:pt-36 pb-16 md:pb-24';
+    const stagingPillHTML = isStagingPage ? `
+            <!-- Unobtrusive Staging Preview Pill -->
+            <div class="mb-4 flex justify-center animate-on-scroll fade-up">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#7F1D1D]/80 border border-red-400/75 text-[9.5px] font-heading font-bold uppercase tracking-[0.2em] text-red-100 backdrop-blur-sm shadow-[0_0_20px_rgba(239,68,68,0.28)]">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-red-400 shadow-[0_0_8px_#f87171] animate-pulse"></span>
+                    <span>Staging Preview &middot; Pending Approval</span>
+                </span>
+            </div>` : '';
+    if (typeof window !== 'undefined') {
+        requestAnimationFrame(() => {
+            const snow = document.getElementById('homepage-snow-overlay');
+            if (snow) snow.remove();
+            if (typeof initNewYearFireworks === 'function') initNewYearFireworks();
+        });
+    }
 
     const champagneDivider = (maxWidthClass = 'max-w-xs sm:max-w-sm') => `
         <div class="flex items-center justify-center gap-3 w-full ${maxWidthClass} mx-auto">
@@ -140,8 +158,65 @@ function renderJanuarySpecials(config) {
     `);
 
     return `
+    <style>
+        .newyear-starlight {
+            background-image:
+                radial-gradient(1.6px 1.6px at 8% 12%, rgba(255, 240, 200, 0.75), transparent),
+                radial-gradient(2px 2px at 19% 28%, rgba(255, 175, 210, 0.55), transparent),
+                radial-gradient(1.4px 1.4px at 31% 14%, rgba(155, 215, 255, 0.65), transparent),
+                radial-gradient(2.2px 2.2px at 46% 22%, rgba(255, 245, 220, 0.6), transparent),
+                radial-gradient(1.5px 1.5px at 64% 9%, rgba(205, 175, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 78% 26%, rgba(255, 222, 145, 0.65), transparent),
+                radial-gradient(1.6px 1.6px at 91% 16%, rgba(145, 225, 255, 0.7), transparent),
+                radial-gradient(1.4px 1.4px at 14% 62%, rgba(255, 220, 150, 0.5), transparent),
+                radial-gradient(1.8px 1.8px at 87% 58%, rgba(255, 170, 205, 0.5), transparent),
+                radial-gradient(1.5px 1.5px at 26% 84%, rgba(165, 215, 255, 0.5), transparent),
+                radial-gradient(2px 2px at 74% 78%, rgba(210, 180, 255, 0.5), transparent);
+            background-size: 480px 380px;
+        }
+        .ny-phrase-glow {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            will-change: opacity;
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85));
+        }
+        .ny-phrase-1 {
+            clip-path: inset(33% 66.1% 39% 2.5%);
+            animation: nyPulse1 4.2s ease-in-out infinite;
+        }
+        .ny-phrase-2 {
+            clip-path: inset(33% 34.2% 39% 33.9%);
+            animation: nyPulse2 4.2s ease-in-out infinite;
+        }
+        .ny-phrase-3 {
+            clip-path: inset(33% 1.0% 39% 65.8%);
+            animation: nyPulse3 4.2s ease-in-out infinite;
+        }
+        @keyframes nyPulse1 {
+            0%, 10% { opacity: 0; }
+            16%, 27% { opacity: 1; }
+            34%, 100% { opacity: 0; }
+        }
+        @keyframes nyPulse2 {
+            0%, 38% { opacity: 0; }
+            44%, 55% { opacity: 1; }
+            62%, 100% { opacity: 0; }
+        }
+        @keyframes nyPulse3 {
+            0%, 66% { opacity: 0; }
+            72%, 85% { opacity: 1; }
+            93%, 100% { opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ny-phrase-glow { animation: none !important; opacity: 0 !important; }
+        }
+    </style>
     <!-- January 2027 New Year · New Space · New Glow Showcase -->
-    <section id="promotions-hero" data-nav-theme="dark" class="pt-44 sm:pt-40 md:pt-36 pb-16 md:pb-24 text-white relative overflow-hidden" style="background: linear-gradient(180deg, #070B18 0%, #0D1429 22%, #131129 52%, #0D1224 78%, #070912 100%);">
+    <section id="promotions-hero" data-nav-theme="dark" class="${heroPaddingClass} text-white relative overflow-hidden" style="background: linear-gradient(180deg, #070B18 0%, #0D1429 22%, #131129 52%, #0D1224 78%, #070912 100%);">
 
         <!-- Seamless Top-Edge Midnight Blend Scrim Behind Fixed Nav -->
         <div class="pointer-events-none absolute inset-x-0 top-0 h-52 sm:h-48 md:h-44 z-[2]" style="background: linear-gradient(180deg, #070B18 0%, rgba(7, 11, 24, 0.92) 42%, rgba(7, 11, 24, 0.45) 74%, transparent 100%);" aria-hidden="true"></div>
@@ -171,13 +246,7 @@ function renderJanuarySpecials(config) {
 
         <div class="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 relative z-10 text-center">
 
-            <!-- Unobtrusive Staging Preview Pill -->
-            <div class="mb-4 flex justify-center animate-on-scroll fade-up">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#7F1D1D]/80 border border-red-400/75 text-[9.5px] font-heading font-bold uppercase tracking-[0.2em] text-red-100 backdrop-blur-sm shadow-[0_0_20px_rgba(239,68,68,0.28)]">
-                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-red-400 shadow-[0_0_8px_#f87171] animate-pulse"></span>
-                    <span>Staging Preview &middot; Pending Approval</span>
-                </span>
-            </div>
+${stagingPillHTML}
 
             <!-- Header Title -->
             <div class="mb-8 animate-on-scroll fade-up">
@@ -959,8 +1028,10 @@ window.initHolidaySnow = initHolidaySnow;
  * or data-saver modes.
  */
 function initNewYearFireworks() {
+    if (window.__nyFireworksInitialized) return;
     const canvases = document.querySelectorAll('.newyear-fireworks-canvas');
     if (!canvases.length) return;
+    window.__nyFireworksInitialized = true;
 
     const saveData = Boolean(navigator.connection && navigator.connection.saveData);
     const reducedMotion = saveData || Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);

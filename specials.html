@@ -7,8 +7,8 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Specials | The SUA GLOW December Edit: Seoul Much Glow | SUA GLOW Med Spa</title>
-    <meta name="description" content="Cold outside, chok-chok inside! Explore exclusive December K-Beauty specials at SUA GLOW in Carrollton, TX: Korean Gyeongrak Facial Massage ($299), 60-Min K-Beauty Signature Facial ($249), and Korean Scalp & Hair Rejuvenation ($1,800).">
+    <title>Specials | The SUA GLOW January Edition: New Year · New Space · New Glow | SUA GLOW Med Spa</title>
+    <meta name="description" content="New year, new space, new glow! Celebrate SUA GLOW's new Carrollton clinic at 1428 W Hebron Pkwy, Ste 120 with The X Factor Facial ($399) and our 3-Session Pico ALL IN ONE Launch Special ($990).">
     <link rel="icon" href="assets/favicon.png" type="image/png">
 
     <!-- Google Fonts -->
@@ -18,7 +18,7 @@
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@300;600;700;800;900&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="dist/output.css?v=85">
+    <link rel="stylesheet" href="dist/output.css?v=94">
 
     <!-- Google Tag & Ads Conversion Tracking -->
     <script src="google-tag.js"></script>
@@ -27,67 +27,119 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* Subtle holiday champagne & snow starlight textures */
-        .holiday-sparkles-light {
+        /* Delicate multi-color New Year 2027 starlight & celebration dust */
+        .newyear-starlight {
             background-image:
-                radial-gradient(2px 2px at 14% 24%, rgba(200, 160, 85, 0.45), transparent),
-                radial-gradient(2.5px 2.5px at 82% 18%, rgba(200, 160, 85, 0.35), transparent),
-                radial-gradient(1.5px 1.5px at 31% 68%, rgba(158, 24, 33, 0.25), transparent),
-                radial-gradient(2px 2px at 72% 72%, rgba(200, 160, 85, 0.4), transparent),
-                radial-gradient(1.5px 1.5px at 54% 14%, rgba(14, 42, 26, 0.2), transparent),
-                radial-gradient(2px 2px at 90% 58%, rgba(200, 160, 85, 0.35), transparent);
-            background-size: 420px 320px;
+                radial-gradient(1.6px 1.6px at 8% 12%, rgba(255, 240, 200, 0.75), transparent),
+                radial-gradient(2px 2px at 19% 28%, rgba(255, 175, 210, 0.55), transparent),
+                radial-gradient(1.4px 1.4px at 31% 14%, rgba(155, 215, 255, 0.65), transparent),
+                radial-gradient(2.2px 2.2px at 46% 22%, rgba(255, 245, 220, 0.6), transparent),
+                radial-gradient(1.5px 1.5px at 64% 9%, rgba(205, 175, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 78% 26%, rgba(255, 222, 145, 0.65), transparent),
+                radial-gradient(1.6px 1.6px at 91% 16%, rgba(145, 225, 255, 0.7), transparent),
+                radial-gradient(1.4px 1.4px at 14% 62%, rgba(255, 220, 150, 0.5), transparent),
+                radial-gradient(1.8px 1.8px at 87% 58%, rgba(255, 170, 205, 0.5), transparent),
+                radial-gradient(1.5px 1.5px at 26% 84%, rgba(165, 215, 255, 0.5), transparent),
+                radial-gradient(2px 2px at 74% 78%, rgba(210, 180, 255, 0.5), transparent);
+            background-size: 480px 380px;
         }
-        .holiday-sparkles-dark {
-            background-image:
-                radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 245, 224, 0.55), transparent),
-                radial-gradient(2px 2px at 28% 42%, rgba(232, 198, 130, 0.45), transparent),
-                radial-gradient(1.5px 1.5px at 46% 12%, rgba(255, 255, 255, 0.45), transparent),
-                radial-gradient(2.5px 2.5px at 68% 30%, rgba(232, 198, 130, 0.4), transparent),
-                radial-gradient(1.5px 1.5px at 84% 16%, rgba(255, 255, 255, 0.5), transparent),
-                radial-gradient(2px 2px at 92% 62%, rgba(232, 198, 130, 0.35), transparent),
-                radial-gradient(1.5px 1.5px at 18% 76%, rgba(255, 255, 255, 0.4), transparent),
-                radial-gradient(2px 2px at 56% 84%, rgba(232, 198, 130, 0.35), transparent);
-            background-size: 520px 440px;
+        /* Crisp light nav links over the midnight sky before scrolling */
+        #navbar:not(.nav-scrolled) nav a,
+        #navbar:not(.nav-scrolled) nav button,
+        #navbar:not(.nav-scrolled) .nav-link,
+        #navbar:not(.nav-scrolled) .dropdown-trigger,
+        #navbar:not(.nav-scrolled) [data-lucide] {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+        #navbar:not(.nav-scrolled) nav a:hover,
+        #navbar:not(.nav-scrolled) nav button:hover {
+            color: #F4D898 !important;
+        }
+        /* Keep dropdown panel text dark on white background */
+        #navbar:not(.nav-scrolled) .dropdown-menu a,
+        #navbar:not(.nav-scrolled) .group\/item a,
+        #navbar:not(.nav-scrolled) [class*="bg-white"] a {
+            color: #404345 !important;
+        }
+        /* Pure GPU-composited sequential white-glow pulse on hero headline (0% JS/CPU) */
+        .ny-phrase-glow {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            will-change: opacity;
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85));
+        }
+        .ny-phrase-1 {
+            clip-path: inset(33% 66.1% 39% 2.5%);
+            animation: nyPulse1 4.2s ease-in-out infinite;
+        }
+        .ny-phrase-2 {
+            clip-path: inset(33% 34.2% 39% 33.9%);
+            animation: nyPulse2 4.2s ease-in-out infinite;
+        }
+        .ny-phrase-3 {
+            clip-path: inset(33% 1.0% 39% 65.8%);
+            animation: nyPulse3 4.2s ease-in-out infinite;
+        }
+        @keyframes nyPulse1 {
+            0%, 10% { opacity: 0; }
+            16%, 27% { opacity: 1; }
+            34%, 100% { opacity: 0; }
+        }
+        @keyframes nyPulse2 {
+            0%, 38% { opacity: 0; }
+            44%, 55% { opacity: 1; }
+            62%, 100% { opacity: 0; }
+        }
+        @keyframes nyPulse3 {
+            0%, 66% { opacity: 0; }
+            72%, 85% { opacity: 1; }
+            93%, 100% { opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ny-phrase-glow { animation: none !important; opacity: 0 !important; }
         }
     </style>
 </head>
 
-<body class="text-white antialiased relative min-h-screen bg-[#07140D]">
+<body class="text-white antialiased relative min-h-screen bg-[#070B18]">
 
     <!-- Global Navigation Placeholder -->
     <div id="nav-placeholder"></div>
 
-    <!-- Page Header (Spacer blending into frosted sage-pine holiday hero) -->
-    <section class="h-16 bg-[#B5C1B8]"></section>
-
-    <!-- Container for Dynamically Loaded Specials Content -->
+    <!-- Container for Dynamically Loaded Specials Content (starts at y=0 seamlessly behind fixed nav) -->
     <div id="specials-container"></div>
 
     <!-- Brand CTA Section -->
     <div id="nearme-placeholder"></div>
 
-    <section id="final-consultation-cta" data-nav-theme="dark" class="text-white py-28 px-10 text-center relative overflow-hidden" style="background: linear-gradient(180deg, #07140D 0%, #0E2519 50%, #07140D 100%);">
-        <canvas class="holiday-snow-canvas pointer-events-none absolute inset-0 w-full h-full z-[2]" data-snow-tone="dark" data-snow-density="24" aria-hidden="true"></canvas>
+    <section id="final-consultation-cta" data-nav-theme="dark" class="text-white py-28 px-10 text-center relative overflow-hidden" style="background: linear-gradient(180deg, #070912 0%, #0E152B 50%, #070912 100%);">
+        <div class="newyear-starlight pointer-events-none absolute inset-0 z-0 opacity-45" aria-hidden="true"></div>
+        <canvas class="newyear-fireworks-canvas pointer-events-none absolute inset-0 w-full h-full z-[1]" data-fireworks-zone="cta" aria-hidden="true"></canvas>
         <div class="flex justify-center mb-12 relative z-10">
-            <div class="flex items-center justify-center gap-4 w-full max-w-xs sm:max-w-md mx-auto">
-                <span class="block flex-1" style="height: 1.5px; background: linear-gradient(90deg, transparent 0%, rgba(200, 160, 85, 0.55) 40%, #F0D28A 100%);"></span>
-                <img src="assets/gold-holly-divider.svg?v=2" alt="" aria-hidden="true" class="w-8 h-8 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(200,160,85,0.4)]">
-                <span class="block flex-1" style="height: 1.5px; background: linear-gradient(270deg, transparent 0%, rgba(200, 160, 85, 0.55) 40%, #F0D28A 100%);"></span>
+            <div class="flex items-center justify-center gap-3 w-full max-w-xs sm:max-w-md mx-auto">
+                <span class="block flex-1 h-px" style="background: linear-gradient(90deg, transparent 0%, rgba(170, 152, 124, 0.45) 45%, #E5C88B 100%);"></span>
+                <span class="w-2 h-2 rotate-45 border border-[#E5C88B] bg-[#E5C88B]/25 shrink-0"></span>
+                <span class="block flex-1 h-px" style="background: linear-gradient(270deg, transparent 0%, rgba(170, 152, 124, 0.45) 45%, #E5C88B 100%);"></span>
             </div>
         </div>
         <div class="max-w-4xl mx-auto animate-on-scroll fade-up relative z-10">
             <img src="assets/logo-main.webp" alt="SUA GLOW"
                 class="h-16 mx-auto mb-8 brightness-0 invert opacity-75">
-            <p class="heading-wide text-xs tracking-[0.7em] opacity-40 mb-20 uppercase">Medical Aesthetics • Carrollton HQ</p>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=1428+W+Hebron+Pkwy,+Suite+120,+Carrollton,+TX+75010" target="_blank" rel="noopener noreferrer" title="Get Directions on Google Maps" class="inline-flex items-center justify-center gap-1.5 heading-wide text-xs tracking-[0.55em] text-white/45 hover:text-[#E5C88B] transition-colors mb-20 uppercase">
+                <span>New Clinic • 1428 W Hebron Pkwy, Ste 120 • Carrollton, TX</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 shrink-0"></i>
+            </a>
             <h3 class="heading-wide text-2xl md:text-3xl mb-8 leading-snug [text-wrap:balance]">
-                Cold outside.<br>
-                <span class="text-[#E5C88B]">Chok-chok inside.</span>
+                New year. New space.<br>
+                <span class="text-[#E5C88B]">New glow.</span>
             </h3>
             <a href="https://suaglow.myaestheticrecord.com/online-booking/" target="_blank"
-                class="inline-flex items-center justify-center py-3.5 px-8 rounded-full text-xs font-heading font-semibold uppercase tracking-widest text-white border border-[#E5C687]/45 shadow-lg hover:brightness-110 transition-all"
-                style="background: linear-gradient(135deg, #9E1821 0%, #B81F29 52%, #86121A 100%);">
-                Book Your Holiday Glow Consultation
+                class="inline-flex items-center justify-center py-3.5 px-8 rounded-full text-xs font-heading font-bold uppercase tracking-widest text-[#131619] bg-gradient-to-r from-[#EBD6A8] via-[#CFAF75] to-[#AA8B52] shadow-lg hover:brightness-110 transition-all">
+                Book Your 2027 SUA Glow-Up
             </a>
         </div>
     </section>
@@ -98,11 +150,11 @@
     <!-- Shared Scripts -->
     <script src="navbar.js?v=62"></script>
     <script src="footer.js?v=52"></script>
-    <script src="script.js?v=51"></script>
+    <script src="script.js?v=52"></script>
 
     <!-- Load the Active Specials Configuration & Renderer -->
-    <script src="specials-data.js?v=146"></script>
-    <script src="specials-renderer.js?v=147"></script>
+    <script src="specials-data.js?v=148"></script>
+    <script src="specials-renderer.js?v=168"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const container = document.getElementById('specials-container');
@@ -113,8 +165,8 @@
                     initPromoInteractiveBackground();
                 }
 
-                if (typeof initHolidaySnow === 'function') {
-                    initHolidaySnow();
+                if (typeof initNewYearFireworks === 'function') {
+                    initNewYearFireworks();
                 }
 
                 if (window.lucide) {

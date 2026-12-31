@@ -2,132 +2,94 @@
  * SUA Glow - Monthly Specials Data Configuration
  * ----------------------------------------------
  * Dedicated configuration for the active Monthly Specials campaign.
- * Currently active: December 2026 - "The SUA Glow December Edit - Seoul Much Glow"
+ * Currently active: January 2027 - "THE SUA GLOW JANUARY EDITION — NEW YEAR · NEW SPACE · NEW GLOW"
+ * (December 2026 remains archived in specials-december-data.js)
  */
 
 const MONTHLY_SPECIALS_CONFIG = {
     meta: {
-        month: "December 2026",
-        campaignLabel: "THE SUA GLOW DECEMBER EDIT",
-        title: "SEOUL MUCH GLOW",
-        titleImage: "assets/seoul-much-glow-title.png",
-        subtitle: "COLD OUTSIDE. CHOK-CHOK INSIDE.",
-        glossaryNote: "Chok-chok means soft, dewy, hydrated skin in Korean.",
-        badge: "LIMITED TIME | DECEMBER HOLIDAY OFFERS",
-        heroImage: "assets/december-seoul-much-glow-hero.jpg",
-        heroText: "Baby, it's cold outside—but your glow doesn't have to be! This December, we're bringing a little Seoul to your holiday season with Korean facial sculpting, one-time signature K-Beauty facials, and scalp &amp; hair rejuvenation.<br><br>Because dry winter skin? <em>Aniyo</em> (No!) Not on our holiday wish list!",
-        sectionTitle: "HOLIDAY GLOW EXCLUSIVES",
-        sectionSubtitle: "Your season of K-Beauty love starts here.",
+        month: "January 2027",
+        campaignLabel: "THE SUA GLOW JANUARY EDITION",
+        title: "NEW YEAR · NEW SPACE · NEW GLOW",
+        subtitle: "A NEW ERA OF K-BEAUTY. SUA GLOW HAS EXITED 2026.<br>FIND US AT OUR NEW LOCATION.",
+        locationLabel: "NEW ADDRESS",
+        locationBadge: "1428 W HEBRON PKWY, <span class='hidden sm:inline'>SUITE</span><span class='sm:hidden'>STE</span> 120 · CARROLLTON, TX 75010",
+        locationUrl: "https://www.google.com/maps/dir/?api=1&destination=1428+W+Hebron+Pkwy,+Suite+120,+Carrollton,+TX+75010",
+        glossaryNote: "Saehae (새해) means New Year in Korean — and ours comes with a serious glow-up.",
+        badge: "LIMITED TIME | JANUARY NEW CLINIC EXCLUSIVES",
+        heroImage: "assets/january-2027-hero-couple.jpg",
+        heroText: "Hello Dallas! We upgraded our space. Now it's your skin's turn. Advanced Korean medical aesthetics, exciting new technology, and authentic Korean beauty experiences right here in Carrollton, TX.<br><br>To celebrate our big move, SUA GLOW is offering two exclusive Seoul-inspired skin-quality experiences to revitalize, brighten, and refresh your skin.<br><br><strong>New address. New year. Next-level K-Beauty.</strong>",
+        heroCtaText: "BOOK YOUR 2027 SUA GLOW-UP",
+        sectionTitle: "NEW CLINIC GLOW EXCLUSIVES",
+        sectionSubtitle: "Two skin experiences. One beautiful new beginning.",
         bookingUrl: "https://suaglow.myaestheticrecord.com/online-booking/",
-        validThrough: "Offers valid through December 31, 2026",
-        footerPillars: "KOREAN-FOUNDED  •  PHYSICIAN-GUIDED  •  CARROLLTON, TX",
-        terms: "*Offers valid through December 31, 2026. Consultation and clinical eligibility required. Exosome and scalp care protocols use advanced needle-free DEP infusion technology. Offers cannot be combined with other promotions. Individual results may vary."
+        validThrough: "Offers valid through January 31, 2027",
+        footerPillars: "KOREAN-FOUNDED  •  PHYSICIAN-GUIDED  •  1428 W HEBRON PKWY, STE 120 · CARROLLTON, TX",
+        terms: "*Offers valid through January 31, 2027. Consultation and clinical eligibility required. Package sessions are personalized by your SUA Glow provider based on individual skin goals. Offers cannot be combined with other promotions. Individual results may vary."
     },
 
     featuredSteps: [
         {
             step: 1,
-            badge: "SCULPT · DE-PUFF · HYDRATE",
-            title: "KOREAN “GYEONG-RAK” FACIAL MASSAGE",
-            subtitle: "60-MINUTE KOREAN FACIAL SCULPTING EXPERIENCE",
-            hook: "Less puff. More sculpt. Very K-Beauty.",
-            price: "$299",
-            priceDetail: "60-MINUTE SESSION · LITTLE TO NO DOWNTIME",
-            description: "Puffy face? Jawline playing hide-and-seek? <em>Aniyo</em> (No!) Not today!<br><br>Meet “Gyeong-Rak”—Korea's signature hands-on facial sculpting technique! At SUA Glow, our newest team members are licensed Korean estheticians trained in traditional Korean facial massage, combining targeted pressure points, rhythmic sculpting movements, and hydration-focused skincare for one beautifully refreshed, seriously pampered face.<br><br>The goal? Ease facial tension, soften the appearance of temporary puffiness, and leave your facial contours looking refreshed and beautifully defined.",
-            stepsTitle: "YOUR 60-MINUTE “GYEONG-RAK” SESSION",
-            stepItems: [
-                {
-                    num: "1",
-                    title: "KOREAN PRESSURE-POINT MASSAGE",
-                    detail: "Targeted hands-on techniques for deep facial muscle relaxation."
-                },
-                {
-                    num: "2",
-                    title: "FACIAL SCULPTING & DE-PUFFING",
-                    detail: "Rhythmic contouring massage to refresh the appearance of facial contours."
-                },
-                {
-                    num: "3",
-                    title: "HYDRATION-FOCUSED FINISH",
-                    detail: "Personalized K-Beauty skincare to leave your complexion feeling soft, comfortable, and refreshed."
-                }
+            badge: "INNOVATE · REVITALIZE · ELEVATE · 60 MINUTES",
+            title: "THE X FACTOR FACIAL",
+            subtitle: "BILLIONS OF EXOSOMES. BIG GLOW ENERGY.",
+            hook: "Texture Reset. Skin Repair. Refined Pores.",
+            price: "$399",
+            priceDetail: "PER SESSION · REGULAR $599 ($200 OFF) · 60 MINUTES",
+            description: "Think you've experienced the best of K-Beauty? <em>Aniyo</em> (No!) — we're just getting started.<br><br>Featuring billions of exosomes, peptides, amino acids, and skin-nourishing ingredients, THE X FACTOR FACIAL brings advanced skincare innovation to the Korean glass skin experience. Inspired by Seoul's evolving approach to skin quality, it takes your glass skin ritual beyond the ordinary.<br><br><strong class='font-heading text-[11px] uppercase tracking-[0.2em] text-[#131619]'>YOUR SKIN. YOUR GLOW. YOUR X FACTOR.</strong>",
+            featuresTitle: "NANOPARTICLES IN SKIN HEALTH",
+            features: [
+                "Advanced topical exosome technology",
+                "Smoother-looking skin texture",
+                "Intensive hydration & nourishment",
+                "Dewy, radiant-looking skin"
             ],
-            image: "assets/december-promo-gyeongrak.jpg",
-            ctaText: "BOOK YOUR 60-MINUTE “GYEONG-RAK” FACIAL",
+            image: "assets/january-promo-x-factor-facial.jpg",
+            imageAspect: "aspect-square",
+            imagePosition: "object-center",
+            ctaText: "BOOK YOUR X FACTOR FACIAL",
             tags: [
-                "FACIAL DE-PUFFING",
-                "ENHANCED FACIAL CONTOURS",
-                "FACIAL TENSION RELIEF",
-                "SKIN HYDRATION & NOURISHMENT",
-                "RADIANT-LOOKING SKIN"
+                "TEXTURE RESET",
+                "SKIN REPAIR",
+                "REFINED PORES",
+                "EXOSOME SKINCARE",
+                "GLASS SKIN HYDRATION"
             ],
             bookingUrl: "https://suaglow.myaestheticrecord.com/online-booking/"
         },
         {
             step: 2,
-            badge: "CLEANSE · RESTORE · GLASS GLOW",
-            title: "K-BEAUTY SIGNATURE FACIAL",
-            subtitle: "60-MINUTE ONE-TIME K-BEAUTY FACIAL · NO MEMBERSHIP REQUIRED",
-            hook: "Holiday events on the calendar? Give your skin the full Seoul glass-skin glow-up.",
-            price: "$249",
-            priceDetail: "60-MINUTE ONE-TIME SESSION · LITTLE TO NO DOWNTIME",
-            description: "Dull, dry, or holiday-stressed skin? <em>Aniyo</em> (No!) Not on our watch! Enjoy our signature 60-minute Korean aesthetic facial as a one-time holiday session—no membership required.<br><br>Designed to deeply cleanse, hydrate, and restore a luminous <em>chok-chok</em> glow just in time for your holiday events. Your provider can also walk you through personalized in-clinic upgrades during your visit.",
-            image: "assets/november-promo-skin-barrier.webp",
-            ctaText: "BOOK YOUR K-BEAUTY SIGNATURE FACIAL",
-            tags: [
-                "GLASS SKIN GLOW",
-                "DEEP HYDRATION",
-                "SKIN BARRIER SUPPORT",
-                "60-MINUTE RITUAL",
-                "NO MEMBERSHIP REQUIRED"
-            ],
-            bookingUrl: "https://suaglow.myaestheticrecord.com/online-booking/"
-        },
-        {
-            step: 3,
-            badge: "NOURISH · REVIVE · REJUVENATE",
-            title: "KOREAN SCALP & HAIR REJUVENATION",
-            subtitle: "PHYSICIAN-GUIDED WOMEN'S HAIR & SCALP CARE",
-            hook: "Your hair is changing. Your care should, too.",
-            price: "$1,800",
-            priceDetail: "3 PERSONALIZED SESSIONS · 90 MIN EACH ($600 / SESSION)",
-            description: "Ponytail feeling thinner? More hair in your brush? Middle part getting a little too much attention?<br><br><em>Aniyo</em> (No!) We're not leaving your hair concerns to guesswork! Hormones, aging, stress, and lifestyle changes can all affect your hair. At SUA Glow, we combine physician-guided hair and scalp assessment with Korean wellness traditions and modern scalp-care technology.<br><br><strong class='font-heading text-[11px] uppercase tracking-[0.2em] text-[#0E2A1A]'>MEDICAL INSIGHT. KOREAN TECHNIQUES. MODERN SCALP CARE.</strong>",
-            stepsTitle: "YOUR 5-STEP K-BEAUTY SCALP EXPERIENCE",
+            badge: "BRIGHTEN · REFINE · EVEN TONE · LAUNCHING SPECIAL",
+            title: "KOREAN PICO TONING LASER GLOW",
+            subtitle: "THE ART OF KOREAN LASER TONING · FEATURING PICO MAJESTY",
+            hook: "Brightening. Pore Refinement. Scar & Texture Renewal.",
+            price: "$990",
+            priceDetail: "LAUNCHING SPECIAL (>50% OFF) · 3 SESSIONS",
+            description: "Your concealer deserves a day off. Dark spots weren't invited to 2027.<br><br>Discover our results-driven <strong>Pico ALL IN ONE</strong> launch package featuring <strong>PICO MAJESTY</strong> — precision Korean picosecond laser technology pairing Toning + Fractional (for pore tightening &amp; acne scars) across three progressive sessions. Because in Seoul, the beauty goal isn't better makeup — it's better-looking skin.<br><br><strong class='font-heading text-[11px] uppercase tracking-[0.2em] text-[#131619]'>LESS CONCEALER. FEWER FILTERS. MORE CONFIDENCE.</strong>",
+            stepsTitle: "YOUR PICO ALL IN ONE LAUNCH PACKAGE",
             stepItems: [
                 {
                     num: "1",
-                    title: "KNOW YOUR ROOTS",
-                    detail: "Personalized scalp assessment featuring our new AI Scalp Analyzer to explore thinning, shedding, and medical hair-care options."
+                    title: "PICO MAJESTY TONING (× 3 SESSIONS)",
+                    detail: "Targets stubborn dark spots, sunspots, post-acne pigmentation, and uneven tone."
                 },
                 {
                     num: "2",
-                    title: "WAKE UP YOUR SCALP",
-                    detail: "Gentle microcurrent stimulation inspired by emerging hair-follicle research."
-                },
-                {
-                    num: "3",
-                    title: "AWAKEN YOUR GI!",
-                    detail: "Korean pressure-point massage to relieve tension and relax your scalp. Gi means “life energy.”"
-                },
-                {
-                    num: "4",
-                    title: "SAY HELLO TO EXOSOMES!",
-                    detail: "Advanced DEP Needle-Free Infusion (× 3 sessions) featuring exosomes, growth factors, peptides, and hydrating ingredients.*"
-                },
-                {
-                    num: "5",
-                    title: "LIGHT UP YOUR SCALP!",
-                    detail: "LED red light therapy inspired by research into cellular energy and hair-follicle activity."
+                    title: "FRACTIONAL PORE & SCAR REFINEMENT (× 3 SESSIONS)",
+                    detail: "Precision fractional lens energy designed for visible pore tightening, acne scar renewal, and smoother texture."
                 }
             ],
-            image: "assets/dep_scalp_woman_treatment.jpg",
-            ctaText: "BOOK MY HAIR & SCALP CONSULTATION",
+            image: "assets/january-promo-pico-majesty.jpg",
+            imageAspect: "aspect-square",
+            imagePosition: "object-center",
+            ctaText: "BOOK YOUR PICO GLOW",
             tags: [
-                "SCALP HYDRATION & NOURISHMENT",
-                "SCALP STIMULATION",
-                "HAIR & SCALP REVITALIZATION",
-                "SCALP TENSION RELIEF",
-                "HEALTHIER-LOOKING HAIR"
+                "BRIGHTENING",
+                "PORE REFINEMENT",
+                "SCAR & TEXTURE RENEWAL",
+                "3 SESSIONS",
+                "PICO MAJESTY LASER"
             ],
             bookingUrl: "https://suaglow.myaestheticrecord.com/online-booking/"
         }
@@ -136,9 +98,9 @@ const MONTHLY_SPECIALS_CONFIG = {
     brandPillars: [
         { icon: "award", title: "KOREAN-FOUNDED", subtitle: "Authentic K-Beauty" },
         { icon: "stethoscope", title: "PHYSICIAN-GUIDED", subtitle: "Dr. Adam Yang, MD" },
-        { icon: "sparkles", title: "NEEDLE-FREE TECH", subtitle: "DEP · LDM · AI Scalp" },
-        { icon: "heart", title: "SEOUL-INSPIRED", subtitle: "Korean aesthetic approach" },
-        { icon: "map-pin", title: "DALLAS K-BEAUTY", subtitle: "Carrollton · DFW" }
+        { icon: "user-check", title: "KOREAN PA-C PROVIDER", subtitle: "Sophia Yang, PA-C" },
+        { icon: "sparkles", title: "NEXT-GEN SEOUL TECH", subtitle: "Pico Majesty · Exosomes" },
+        { icon: "map-pin", title: "NEW CARROLLTON HQ", subtitle: "1428 W Hebron Ste 120" }
     ]
 };
 
