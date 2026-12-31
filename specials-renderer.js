@@ -24,6 +24,7 @@ function renderJanuarySpecials(config) {
     const januaryCardsHTML = featuredSteps.map((stepItem, index) => {
         const delayClass = `delay-${(index + 1) * 100}`;
         const imgPosClass = stepItem.imagePosition || 'object-center';
+        const imgAspectClass = stepItem.imageAspect || 'aspect-[4/3]';
         const tagsHTML = stepItem.tags ? stepItem.tags.map(tag =>
             `<span class="text-[9.5px] sm:text-[10px] uppercase tracking-wider font-semibold px-3 py-1.5 bg-[#EFE7DA] text-[#3B3328] rounded-full border border-[#D8CBB6]">${tag}</span>`
         ).join(' ') : '';
@@ -71,9 +72,9 @@ function renderJanuarySpecials(config) {
                     <!-- Left Column: 4:3 Photo + Champagne-Ivory Price Box + Obsidian/Gold CTA Button -->
                     <div class="lg:col-span-5 flex flex-col justify-between">
                         <div class="space-y-4">
-                            <!-- Framed Promo Image (4:3 Ratio) -->
-                            <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#AA987C]/35 shadow-sm bg-[#F2ECE2]">
-                                <img src="${stepItem.image}?v=1" alt="${stepItem.title}" class="w-full h-full object-cover ${imgPosClass} group-hover:scale-103 transition-transform duration-700">
+                            <!-- Framed Promo Image -->
+                            <div class="relative w-full ${imgAspectClass} rounded-2xl overflow-hidden border border-[#AA987C]/35 shadow-sm bg-[#F2ECE2]">
+                                <img src="${stepItem.image}?v=2" alt="${stepItem.title}" class="w-full h-full object-cover ${imgPosClass} group-hover:scale-103 transition-transform duration-700">
                             </div>
 
                             <!-- Price Box -->

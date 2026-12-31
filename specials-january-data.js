@@ -49,6 +49,7 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
                 "Dewy, radiant-looking skin"
             ],
             image: "assets/january-promo-x-factor-facial.jpg",
+            imageAspect: "aspect-square",
             imagePosition: "object-center",
             ctaText: "BOOK YOUR X FACTOR FACIAL",
             tags: [
@@ -92,8 +93,9 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
                     detail: "Complimentary Korean brightening peel included with your 3-session Pico launch package."
                 }
             ],
-            image: "assets/pico-majesty/pico-majesty-in-use.jpg",
-            imagePosition: "object-[50%_22%]",
+            image: "assets/january-promo-pico-majesty.jpg",
+            imageAspect: "aspect-square",
+            imagePosition: "object-center",
             ctaText: "BOOK YOUR PICO GLOW",
             tags: [
                 "BRIGHTENING",
