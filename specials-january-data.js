@@ -69,7 +69,7 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
             hook: "Brightening. Pore Refinement. Scar & Texture Renewal.",
             price: "$990",
             priceDetail: "LAUNCHING SPECIAL (>50% OFF) · 3 SESSIONS",
-            description: "Your concealer deserves a day off. Dark spots weren't invited to 2027.<br><br>Discover our results-driven <strong>Pico ALL IN ONE</strong> launch package featuring <strong>PICO MAJESTY</strong> — precision Korean picosecond laser technology pairing Toning + Fractional (for pore tightening &amp; acne scars) with soothing Tone Up LDM across three progressive sessions. Because in Seoul, the beauty goal isn't better makeup — it's better-looking skin.<br><br><strong class='font-heading text-[11px] uppercase tracking-[0.2em] text-[#131619]'>LESS CONCEALER. FEWER FILTERS. MORE CONFIDENCE.</strong>",
+            description: "Your concealer deserves a day off. Dark spots weren't invited to 2027.<br><br>Discover our results-driven <strong>Pico ALL IN ONE</strong> launch package featuring <strong>PICO MAJESTY</strong> — precision Korean picosecond laser technology pairing Toning + Fractional (for pore tightening &amp; acne scars) across three progressive sessions. Because in Seoul, the beauty goal isn't better makeup — it's better-looking skin.<br><br><strong class='font-heading text-[11px] uppercase tracking-[0.2em] text-[#131619]'>LESS CONCEALER. FEWER FILTERS. MORE CONFIDENCE.</strong>",
             stepsTitle: "YOUR PICO ALL IN ONE LAUNCH PACKAGE",
             stepItems: [
                 {
@@ -81,11 +81,6 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
                     num: "2",
                     title: "FRACTIONAL PORE & SCAR REFINEMENT (× 3 SESSIONS)",
                     detail: "Precision fractional lens energy designed for visible pore tightening, acne scar renewal, and smoother texture."
-                },
-                {
-                    num: "3",
-                    title: "TONE UP LDM SOOTHING FINISH (× 3 SESSIONS)",
-                    detail: "Dual-frequency Korean ultrasound to calm, hydrate, and amplify post-laser radiance."
                 }
             ],
             image: "assets/january-promo-pico-majesty.jpg",
