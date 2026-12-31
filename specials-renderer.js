@@ -187,8 +187,11 @@ function renderJanuarySpecials(config) {
                     </span>
                 </div>
 
-                <h1 class="mx-auto block" style="max-width: 840px; margin: -10px auto 4px auto;">
+                <h1 class="relative mx-auto block" style="max-width: 840px; margin: -10px auto 4px auto;">
                     <img src="assets/january-2027-headline-wide-transparent.webp?v=1" alt="${meta.title || 'NEW YEAR. NEW SPACE. NEW GLOW.'}" class="w-full h-auto block mx-auto select-none" style="filter: drop-shadow(0 0 22px rgba(255, 205, 110, 0.25));">
+                    <img src="assets/january-2027-headline-wide-white.webp?v=1" alt="" aria-hidden="true" class="ny-phrase-glow ny-phrase-1 select-none">
+                    <img src="assets/january-2027-headline-wide-white.webp?v=1" alt="" aria-hidden="true" class="ny-phrase-glow ny-phrase-2 select-none">
+                    <img src="assets/january-2027-headline-wide-white.webp?v=1" alt="" aria-hidden="true" class="ny-phrase-glow ny-phrase-3 select-none">
                 </h1>
 
                 <p class="text-xs sm:text-sm font-heading font-semibold tracking-[0.22em] uppercase text-[#E5C88B]/90 max-w-3xl mx-auto mb-5 leading-relaxed">

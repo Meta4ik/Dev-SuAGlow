@@ -58,6 +58,47 @@
         #navbar:not(.nav-scrolled) [class*="bg-white"] a {
             color: #404345 !important;
         }
+        /* Pure GPU-composited sequential white-glow pulse on hero headline (0% JS/CPU) */
+        .ny-phrase-glow {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            will-change: opacity;
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85));
+        }
+        .ny-phrase-1 {
+            clip-path: inset(33% 66.1% 39% 2.5%);
+            animation: nyPulse1 4.2s ease-in-out infinite;
+        }
+        .ny-phrase-2 {
+            clip-path: inset(33% 34.2% 39% 33.9%);
+            animation: nyPulse2 4.2s ease-in-out infinite;
+        }
+        .ny-phrase-3 {
+            clip-path: inset(33% 1.0% 39% 65.8%);
+            animation: nyPulse3 4.2s ease-in-out infinite;
+        }
+        @keyframes nyPulse1 {
+            0%, 10% { opacity: 0; }
+            16%, 27% { opacity: 1; }
+            34%, 100% { opacity: 0; }
+        }
+        @keyframes nyPulse2 {
+            0%, 38% { opacity: 0; }
+            44%, 55% { opacity: 1; }
+            62%, 100% { opacity: 0; }
+        }
+        @keyframes nyPulse3 {
+            0%, 66% { opacity: 0; }
+            72%, 85% { opacity: 1; }
+            93%, 100% { opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ny-phrase-glow { animation: none !important; opacity: 0 !important; }
+        }
     </style>
 </head>
 
@@ -110,7 +151,7 @@
 
     <!-- Load the January 2027 Configuration & Renderer -->
     <script src="specials-january-data.js?v=7"></script>
-    <script src="specials-renderer.js?v=165"></script>
+    <script src="specials-renderer.js?v=166"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const container = document.getElementById('specials-container');
