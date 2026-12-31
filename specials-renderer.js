@@ -214,6 +214,9 @@ function renderJanuarySpecials(config) {
         @media (prefers-reduced-motion: reduce) {
             .ny-phrase-glow { animation: none !important; opacity: 0 !important; }
         }
+        .ny-watermark-img { width: 88vw; max-width: 360px; opacity: 0.22; filter: drop-shadow(0 0 28px rgba(229, 200, 139, 0.18)); }
+        @media (min-width: 640px) { .ny-watermark-img { max-width: 540px; opacity: 0.20; } }
+        @media (min-width: 768px) { .ny-watermark-img { max-width: 680px; } }
     </style>
     <!-- January 2027 New Year · New Space · New Glow Showcase -->
     <section id="promotions-hero" data-nav-theme="dark" class="${heroPaddingClass} text-white relative overflow-hidden" style="background: linear-gradient(180deg, #070B18 0%, #0D1429 22%, #131129 52%, #0D1224 78%, #070912 100%);">
@@ -238,7 +241,7 @@ function renderJanuarySpecials(config) {
 
         <!-- Bespoke Serif 2027 Celebration Watermark in Upper Sky -->
         <div class="pointer-events-none select-none absolute top-40 sm:top-32 md:top-28 inset-x-0 flex justify-center z-0 overflow-hidden px-4" aria-hidden="true">
-            <img src="assets/january-2027-watermark.png?v=1" alt="" class="w-[88vw] max-w-[360px] sm:max-w-[540px] md:max-w-[680px] h-auto object-contain opacity-[0.22] sm:opacity-[0.20] drop-shadow-[0_0_28px_rgba(229,200,139,0.18)]">
+            <img src="assets/january-2027-watermark.png?v=1" alt="" class="ny-watermark-img w-[88vw] max-w-[360px] sm:max-w-[540px] md:max-w-[680px] h-auto object-contain opacity-[0.22] sm:opacity-[0.20] drop-shadow-[0_0_28px_rgba(229,200,139,0.18)]">
         </div>
 
         <!-- Animated New Year 2027 Fireworks Layer (Behind Content) -->
