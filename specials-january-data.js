@@ -73,17 +73,17 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
             stepsTitle: "YOUR PICO ALL IN ONE LAUNCH PACKAGE",
             stepItems: [
                 {
-                    num: "01",
+                    num: "1",
                     title: "PICO MAJESTY TONING (× 3 SESSIONS)",
                     detail: "Targets stubborn dark spots, sunspots, post-acne pigmentation, and uneven tone."
                 },
                 {
-                    num: "02",
+                    num: "2",
                     title: "FRACTIONAL PORE & SCAR REFINEMENT (× 3 SESSIONS)",
                     detail: "Precision fractional lens energy designed for visible pore tightening, acne scar renewal, and smoother texture."
                 },
                 {
-                    num: "03",
+                    num: "3",
                     title: "TONE UP LDM SOOTHING FINISH (× 3 SESSIONS)",
                     detail: "Dual-frequency Korean ultrasound to calm, hydrate, and amplify post-laser radiance."
                 }

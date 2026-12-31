@@ -53,7 +53,7 @@ function renderJanuarySpecials(config) {
                 <div class="space-y-2.5">
                     ${stepItem.stepItems.map(s => `
                         <div class="flex items-start gap-3 bg-white/80 border border-[#E2D8C7] rounded-xl px-3.5 py-2.5">
-                            <span class="font-heading text-[11px] font-extrabold tracking-widest text-[#E5C88B] bg-[#131619] rounded-lg px-2 py-1 shrink-0 leading-none mt-0.5 min-w-[28px] text-center">${s.num}</span>
+                            <span class="font-heading text-[11px] font-extrabold text-[#E5C88B] bg-[#131619] rounded-lg px-2 py-1 shrink-0 leading-none mt-0.5 min-w-[24px] text-center">${s.num}</span>
                             <div class="text-left">
                                 <span class="font-heading text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#131619] block">${s.title}</span>
                                 <span class="font-body text-xs text-[#404345]/90 leading-relaxed font-light block mt-0.5">${s.detail}</span>
