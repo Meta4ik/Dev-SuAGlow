@@ -181,14 +181,14 @@ function renderJanuarySpecials(config) {
 
             <!-- Header Title -->
             <div class="mb-8 animate-on-scroll fade-up">
-                <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-transparent border border-[#E5C88B]/35 mb-5">
+                <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-transparent border border-[#E5C88B]/35 mb-2">
                     <span class="text-[10.5px] sm:text-xs font-heading font-bold uppercase tracking-[0.28em] text-[#F4D898]">
                         ${meta.campaignLabel || 'THE SUA GLOW JANUARY EDITION'} 2027
                     </span>
                 </div>
 
-                <h1 class="heading-wide text-3xl sm:text-5xl md:text-[54px] font-extrabold uppercase tracking-[0.12em] text-white leading-tight mb-4 [text-wrap:balance]">
-                    ${meta.title || 'NEW YEAR · NEW SPACE · NEW GLOW'}
+                <h1 class="mx-auto block" style="max-width: 840px; margin: -10px auto 4px auto;">
+                    <img src="assets/january-2027-headline-wide-transparent.png?v=1" alt="${meta.title || 'NEW YEAR. NEW SPACE. NEW GLOW.'}" class="w-full h-auto block mx-auto select-none" style="filter: drop-shadow(0 0 22px rgba(255, 205, 110, 0.25));">
                 </h1>
 
                 <p class="text-xs sm:text-sm font-heading font-semibold tracking-[0.22em] uppercase text-[#E5C88B]/90 max-w-3xl mx-auto mb-5 leading-relaxed">
