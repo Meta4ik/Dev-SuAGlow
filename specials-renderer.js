@@ -188,7 +188,7 @@ function renderJanuarySpecials(config) {
                 </div>
 
                 <h1 class="mx-auto block" style="max-width: 840px; margin: -10px auto 4px auto;">
-                    <img src="assets/january-2027-headline-wide-transparent.png?v=1" alt="${meta.title || 'NEW YEAR. NEW SPACE. NEW GLOW.'}" class="w-full h-auto block mx-auto select-none" style="filter: drop-shadow(0 0 22px rgba(255, 205, 110, 0.25));">
+                    <img src="assets/january-2027-headline-wide-transparent.webp?v=1" alt="${meta.title || 'NEW YEAR. NEW SPACE. NEW GLOW.'}" class="w-full h-auto block mx-auto select-none" style="filter: drop-shadow(0 0 22px rgba(255, 205, 110, 0.25));">
                 </h1>
 
                 <p class="text-xs sm:text-sm font-heading font-semibold tracking-[0.22em] uppercase text-[#E5C88B]/90 max-w-3xl mx-auto mb-5 leading-relaxed">
@@ -948,43 +948,55 @@ function initHolidaySnow() {
 window.initHolidaySnow = initHolidaySnow;
 
 /**
- * Initializes subtle, animated New Year 2027 fireworks behind promo content
- * on all `.newyear-fireworks-canvas` layers. Uses destination-out trail fading
- * so the midnight celebration gradient and color washes stay 100% transparent.
- * Respects prefers-reduced-motion with tasteful static starburst blooms.
+ * Initializes lightweight, animated New Year 2027 fireworks behind promo content
+ * on all `.newyear-fireworks-canvas` layers.
+ * Performance-tuned: dpr=1 buffer, ~36 FPS cap, IntersectionObserver pausing on ALL
+ * zones (hero/cards/cta), pre-computed rgb() strings, 2-polyline batched spark trails,
+ * tighter particle budgets, idle-frame skipping, and static fallback for reduced-motion
+ * or data-saver modes.
  */
 function initNewYearFireworks() {
     const canvases = document.querySelectorAll('.newyear-fireworks-canvas');
     if (!canvases.length) return;
 
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    const reducedMotion = saveData || Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    const makePal = (primary, secondary, core) => ({
+        primary,
+        secondary,
+        core,
+        pCss: `rgb(${primary[0]},${primary[1]},${primary[2]})`,
+        sCss: `rgb(${secondary[0]},${secondary[1]},${secondary[2]})`,
+        cCss: `rgb(${core[0]},${core[1]},${core[2]})`
+    });
 
     // Luxury New Year 2027 coordinated 2-color palettes (dark midnight background)
     const palettes = [
-        { primary: [255, 232, 163], secondary: [244, 201, 107], core: [255, 247, 220] }, // Champagne Gold & Ivory
-        { primary: [255, 158, 199], secondary: [244, 114, 182], core: [255, 224, 238] }, // Rose Gold & Blush Pink
-        { primary: [124, 198, 255], secondary: [147, 229, 255], core: [224, 244, 255] }, // Sapphire & Ice Cyan
-        { primary: [196, 165, 255], secondary: [229, 200, 139], core: [243, 232, 255] }, // Royal Amethyst & Champagne
-        { primary: [110, 231, 183], secondary: [244, 208, 120], core: [230, 255, 245] }  // Emerald Spark & Gold
+        makePal([255, 232, 163], [244, 201, 107], [255, 247, 220]), // Champagne Gold & Ivory
+        makePal([255, 158, 199], [244, 114, 182], [255, 224, 238]), // Rose Gold & Blush Pink
+        makePal([124, 198, 255], [147, 229, 255], [224, 244, 255]), // Sapphire & Ice Cyan
+        makePal([196, 165, 255], [229, 200, 139], [243, 232, 255]), // Royal Amethyst & Champagne
+        makePal([110, 231, 183], [244, 208, 120], [230, 255, 245])  // Emerald Spark & Gold
     ];
 
     // Rich jewel-tone palettes calibrated for soft faded flair on warm porcelain cards
     const cardPalettes = [
-        { primary: [198, 148, 52], secondary: [166, 118, 38], core: [222, 178, 86] },  // Burnished Champagne Gold & Bronze
-        { primary: [212, 92, 138], secondary: [184, 68, 116], core: [232, 136, 172] }, // Rose Quartz & Berry Blush
-        { primary: [64, 132, 214], secondary: [48, 106, 186], core: [110, 168, 232] }, // Royal Sapphire & Slate Blue
-        { primary: [138, 96, 206], secondary: [186, 140, 62], core: [172, 136, 224] }, // Amethyst Plum & Antique Gold
-        { primary: [42, 152, 122], secondary: [188, 142, 54], core: [90, 182, 154] }   // Emerald Teal & Antique Gold
+        makePal([198, 148, 52], [166, 118, 38], [222, 178, 86]),  // Burnished Champagne Gold & Bronze
+        makePal([212, 92, 138], [184, 68, 116], [232, 136, 172]), // Rose Quartz & Berry Blush
+        makePal([64, 132, 214], [48, 106, 186], [110, 168, 232]), // Royal Sapphire & Slate Blue
+        makePal([138, 96, 206], [186, 140, 62], [172, 136, 224]), // Amethyst Plum & Antique Gold
+        makePal([42, 152, 122], [188, 142, 54], [90, 182, 154])   // Emerald Teal & Antique Gold
     ];
 
     const rand = (min, max) => min + Math.random() * (max - min);
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    const rgba = (rgb, a) => `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a.toFixed(3)})`;
+    const rgba = (rgb, a) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a.toFixed(3)})`;
 
     const instances = [];
 
     canvases.forEach((canvas) => {
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d', { alpha: true });
         if (!ctx) return;
 
         const zone = canvas.dataset.fireworksZone || 'hero';
@@ -995,21 +1007,22 @@ function initNewYearFireworks() {
             zone,
             cardIndex,
             inView: true,
+            dirty: false,
             width: 0,
             height: 0,
-            dpr: 1,
             rockets: [],
             particles: [],
             flashes: [],
             nextSpawnAt: 0
         };
 
-        if (zone === 'card' && typeof IntersectionObserver !== 'undefined') {
+        // Observe ALL zones (hero, cards, CTA) so off-screen canvases cost 0% CPU/GPU
+        if (typeof IntersectionObserver !== 'undefined') {
             const io = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    state.inView = entry.isIntersecting;
-                });
-            }, { rootMargin: '120px 0px' });
+                for (let i = 0; i < entries.length; i++) {
+                    state.inView = entries[i].isIntersecting;
+                }
+            }, { rootMargin: '140px 0px' });
             io.observe(canvas.parentElement);
         }
 
@@ -1044,11 +1057,13 @@ function initNewYearFireworks() {
                         ctx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
                         ctx.stroke();
 
-                        ctx.fillStyle = rgba(pal.primary, 0.24);
+                        ctx.fillStyle = pal.pCss;
+                        ctx.globalAlpha = 0.24;
                         ctx.beginPath();
                         ctx.arc(x + Math.cos(angle) * len, y + Math.sin(angle) * len, 1.8, 0, Math.PI * 2);
                         ctx.fill();
                     }
+                    ctx.globalAlpha = 1;
                 });
                 return;
             }
@@ -1088,11 +1103,13 @@ function initNewYearFireworks() {
                     ctx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
                     ctx.stroke();
 
-                    ctx.fillStyle = rgba(pal.core, 0.48);
+                    ctx.fillStyle = pal.cCss;
+                    ctx.globalAlpha = 0.48;
                     ctx.beginPath();
                     ctx.arc(x + Math.cos(angle) * len, y + Math.sin(angle) * len, 1.8, 0, Math.PI * 2);
                     ctx.fill();
                 }
+                ctx.globalAlpha = 1;
             });
         }
 
@@ -1103,10 +1120,11 @@ function initNewYearFireworks() {
             if (w === state.width && h === state.height) return;
             state.width = w;
             state.height = h;
-            state.dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = Math.round(w * state.dpr);
-            canvas.height = Math.round(h * state.dpr);
-            ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+            // Cap at dpr=1 for 4× lower GPU buffer memory & pixel fill cost
+            canvas.width = w;
+            canvas.height = h;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
             if (reducedMotion) drawStaticBlooms();
         }
 
@@ -1126,40 +1144,38 @@ function initNewYearFireworks() {
     const nowInit = performance.now();
     instances.forEach((s) => {
         if (s.zone === 'hero') {
-            // Seed 2 already-blooming grand bursts immediately + staggered rockets
             burstForState(s, s.width * 0.18, Math.min(s.height * 0.085, 250), palettes[0], 'double');
             burstForState(s, s.width * 0.82, Math.min(s.height * 0.095, 280), palettes[1], 'peony');
             s.scheduledInitial = [
-                { at: nowInit + 350, band: 'sky', pal: palettes[2] },
-                { at: nowInit + 850, band: 'left', pal: palettes[3] },
-                { at: nowInit + 1350, band: 'right', pal: palettes[4] }
+                { at: nowInit + 450, band: 'sky', pal: palettes[2] },
+                { at: nowInit + 1050, band: 'left', pal: palettes[3] },
+                { at: nowInit + 1650, band: 'right', pal: palettes[4] }
             ];
-            s.nextSpawnAt = nowInit + 1850;
+            s.nextSpawnAt = nowInit + 2250;
         } else if (s.zone === 'card') {
             const palA = cardPalettes[s.cardIndex % cardPalettes.length];
             const palB = cardPalettes[(s.cardIndex + 2) % cardPalettes.length];
             burstForState(s, s.width * 0.86, s.height * 0.22, palA, s.cardIndex % 2 === 0 ? 'double' : 'peony');
             s.scheduledInitial = [
-                { at: nowInit + 300 + s.cardIndex * 450, band: 'right', pal: palB }
+                { at: nowInit + 400 + s.cardIndex * 500, band: 'right', pal: palB }
             ];
-            s.nextSpawnAt = nowInit + 1800 + s.cardIndex * 420;
+            s.nextSpawnAt = nowInit + 2400 + s.cardIndex * 450;
         } else {
             burstForState(s, s.width * 0.18, s.height * 0.36, palettes[0], 'willow');
             s.scheduledInitial = [
-                { at: nowInit + 700, band: 'right', pal: palettes[1] }
+                { at: nowInit + 800, band: 'right', pal: palettes[1] }
             ];
-            s.nextSpawnAt = nowInit + 2600;
+            s.nextSpawnAt = nowInit + 2800;
         }
     });
 
-    // Helper bindings cleanly outside constructor
     function launchForState(s, band, pal) {
         const w = s.width;
         const h = s.height;
         if (!w || !h) return;
         const isCard = s.zone === 'card';
-        const maxBursts = isCard ? 3 : (s.zone === 'cta' ? 3 : 6);
-        const maxParticles = isCard ? 210 : 680;
+        const maxBursts = isCard ? 2 : (s.zone === 'cta' ? 2 : 4);
+        const maxParticles = isCard ? 105 : (s.zone === 'cta' ? 140 : 280);
         if (s.rockets.length >= maxBursts || s.particles.length >= maxParticles) return;
 
         const isWide = w >= 900;
@@ -1223,58 +1239,65 @@ function initNewYearFireworks() {
             color: pal.core
         });
 
-        const addParticle = (vx, vy, drag, gravity, maxLife, size, color, twinkle, willow) => {
+        const addParticle = (vx, vy, drag, gravity, maxLife, size, colorCss, twinkle, willow) => {
             s.particles.push({
                 x, y,
                 vx, vy, drag, gravity,
-                life: 0, maxLife, size, color, alphaMul, twinkle, willow,
-                trail: [{ x, y }]
+                life: 0, maxLife, size, colorCss, alphaMul, twinkle, willow,
+                tx: [x], ty: [y]
             });
         };
 
         if (style === 'peony') {
-            const count = Math.round(isCard ? rand(30, 42) : rand(44, 60));
+            const count = Math.round(isCard ? rand(18, 26) : rand(28, 38));
             for (let i = 0; i < count; i++) {
                 const angle = (Math.PI * 2 * i) / count + rand(-0.08, 0.08);
                 const speed = rand(72, 160) * baseScale;
-                const color = i % 3 === 0 ? pal.core : (i % 2 === 0 ? pal.primary : pal.secondary);
-                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed, 0.974, 42, rand(1.5, 2.2), isCard ? rand(2.1, 3.2) : rand(2.1, 3.5), color, Math.random() < 0.4, false);
+                const colorCss = i % 3 === 0 ? pal.cCss : (i % 2 === 0 ? pal.pCss : pal.sCss);
+                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed, 0.974, 42, rand(1.45, 2.15), isCard ? rand(2.1, 3.2) : rand(2.1, 3.5), colorCss, Math.random() < 0.4, false);
             }
         } else if (style === 'willow') {
-            const count = Math.round(isCard ? rand(26, 36) : rand(38, 50));
+            const count = Math.round(isCard ? rand(16, 22) : rand(24, 32));
             for (let i = 0; i < count; i++) {
                 const angle = (Math.PI * 2 * i) / count + rand(-0.1, 0.1);
                 const speed = rand(56, 128) * baseScale;
-                const color = i % 3 === 0 ? pal.secondary : pal.primary;
-                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed - 14, 0.968, 72, rand(2.0, 2.8), isCard ? rand(1.9, 2.8) : rand(1.8, 2.9), color, true, true);
+                const colorCss = i % 3 === 0 ? pal.sCss : pal.pCss;
+                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed - 14, 0.968, 72, rand(1.9, 2.7), isCard ? rand(1.9, 2.8) : rand(1.8, 2.9), colorCss, true, true);
             }
         } else {
-            const outerCount = isCard ? 24 : 34;
-            const innerCount = isCard ? 14 : 20;
+            const outerCount = isCard ? 16 : 22;
+            const innerCount = isCard ? 9 : 12;
             for (let i = 0; i < outerCount; i++) {
                 const angle = (Math.PI * 2 * i) / outerCount + rand(-0.03, 0.03);
                 const speed = rand(120, 146) * baseScale;
-                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed, 0.974, 36, rand(1.45, 1.95), isCard ? rand(2.1, 3.1) : rand(2.1, 3.5), i % 2 === 0 ? pal.primary : pal.secondary, Math.random() < 0.32, false);
+                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed, 0.974, 36, rand(1.4, 1.9), isCard ? rand(2.1, 3.1) : rand(2.1, 3.5), i % 2 === 0 ? pal.pCss : pal.sCss, Math.random() < 0.32, false);
             }
             for (let i = 0; i < innerCount; i++) {
                 const angle = (Math.PI * 2 * i) / innerCount;
                 const speed = rand(52, 70) * baseScale;
-                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed, 0.968, 26, rand(1.2, 1.65), isCard ? rand(1.9, 2.7) : rand(1.8, 2.9), pal.core, true, false);
+                addParticle(Math.cos(angle) * speed, Math.sin(angle) * speed, 0.968, 26, rand(1.15, 1.6), isCard ? rand(1.9, 2.7) : rand(1.8, 2.9), pal.cCss, true, false);
             }
         }
     }
 
+    // Throttle loop to ~36 FPS (silky smooth for ambient fireworks; ~40% savings on 60Hz, ~70% on 120Hz ProMotion)
+    const FRAME_MS = 1000 / 36;
     let lastTime = performance.now();
     let rafId = null;
 
     function tick(now) {
+        if (now - lastTime < FRAME_MS) {
+            rafId = requestAnimationFrame(tick);
+            return;
+        }
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
         lastTime = now;
 
-        for (const s of instances) {
+        for (let idx = 0; idx < instances.length; idx++) {
+            const s = instances[idx];
+            if (!s.inView) continue;
             const { ctx, width: w, height: h } = s;
             if (!w || !h) continue;
-            if (s.zone === 'card' && !s.inView) continue;
 
             const isCard = s.zone === 'card';
 
@@ -1289,13 +1312,22 @@ function initNewYearFireworks() {
             // Periodic spawning
             if (now >= s.nextSpawnAt) {
                 launchForState(s);
-                s.nextSpawnAt = now + (isCard ? rand(2000, 3400) : (s.zone === 'cta' ? rand(2200, 3400) : rand(950, 1750)));
+                s.nextSpawnAt = now + (isCard ? rand(2600, 4200) : (s.zone === 'cta' ? rand(2600, 3800) : rand(1350, 2300)));
             }
 
-            // Clean full clear per frame — ZERO ghost discs or quantized fade halos!
+            // Skip redrawing idle canvases completely
+            if (!s.flashes.length && !s.rockets.length && !s.particles.length) {
+                if (s.dirty) {
+                    ctx.clearRect(0, 0, w, h);
+                    s.dirty = false;
+                }
+                continue;
+            }
+            s.dirty = true;
+
             ctx.clearRect(0, 0, w, h);
 
-            // Soft center flashes (short-lived additive bloom)
+            // Soft center flashes (short-lived radial bloom)
             for (let i = s.flashes.length - 1; i >= 0; i--) {
                 const f = s.flashes[i];
                 f.r += (f.maxR - f.r) * (dt * 6.0);
@@ -1314,29 +1346,31 @@ function initNewYearFireworks() {
                 ctx.fill();
             }
 
-            // Update & draw ascending rockets with smooth fading history trails
+            // Update & draw ascending rockets with single-path tail + head
             const rocketPal = isCard ? cardPalettes[0] : palettes[0];
+            ctx.strokeStyle = rocketPal.pCss;
+            ctx.fillStyle = rocketPal.cCss;
             for (let i = s.rockets.length - 1; i >= 0; i--) {
                 const r = s.rockets[i];
                 r.progress += dt * r.speed;
                 const ease = 1 - Math.pow(1 - Math.min(1, r.progress), 2.1);
                 r.x = r.sx + (r.tx - r.sx) * ease;
                 r.y = r.sy + (r.ty - r.sy) * ease;
-                r.trail.push({ x: r.x, y: r.y });
-                if (r.trail.length > 14) r.trail.shift();
+                r.trail.push([r.x, r.y]);
+                if (r.trail.length > 7) r.trail.shift();
 
-                for (let j = 1; j < r.trail.length; j++) {
-                    const a = (j / r.trail.length) * (isCard ? 0.42 : 0.82);
-                    ctx.strokeStyle = rgba(rocketPal.primary, a);
-                    ctx.lineWidth = (isCard ? 1.8 : 2.2) * (j / r.trail.length);
-                    ctx.lineCap = 'round';
+                if (r.trail.length > 1) {
+                    ctx.globalAlpha = isCard ? 0.36 : 0.68;
+                    ctx.lineWidth = isCard ? 1.7 : 2.1;
                     ctx.beginPath();
-                    ctx.moveTo(r.trail[j - 1].x, r.trail[j - 1].y);
-                    ctx.lineTo(r.trail[j].x, r.trail[j].y);
+                    ctx.moveTo(r.trail[0][0], r.trail[0][1]);
+                    for (let j = 1; j < r.trail.length; j++) {
+                        ctx.lineTo(r.trail[j][0], r.trail[j][1]);
+                    }
                     ctx.stroke();
                 }
 
-                ctx.fillStyle = rgba(rocketPal.core, isCard ? 0.48 : 0.95);
+                ctx.globalAlpha = isCard ? 0.48 : 0.95;
                 ctx.beginPath();
                 ctx.arc(r.x, r.y, isCard ? 2.2 : 2.8, 0, Math.PI * 2);
                 ctx.fill();
@@ -1347,7 +1381,7 @@ function initNewYearFireworks() {
                 }
             }
 
-            // Update & draw burst sparks with smooth vector trails
+            // Update & draw burst sparks using 2 batched polylines (tail + head) & globalAlpha
             for (let i = s.particles.length - 1; i >= 0; i--) {
                 const p = s.particles[i];
                 p.life += dt;
@@ -1363,9 +1397,13 @@ function initNewYearFireworks() {
                 p.x += p.vx * dt;
                 p.y += p.vy * dt;
 
-                p.trail.push({ x: p.x, y: p.y });
-                const maxLen = p.willow ? 20 : 14;
-                if (p.trail.length > maxLen) p.trail.shift();
+                p.tx.push(p.x);
+                p.ty.push(p.y);
+                const maxLen = p.willow ? 10 : 7;
+                if (p.tx.length > maxLen) {
+                    p.tx.shift();
+                    p.ty.shift();
+                }
 
                 const t = p.life / p.maxLife;
                 let alpha = Math.pow(1 - t, p.willow ? 1.15 : 1.4) * p.alphaMul;
@@ -1373,25 +1411,43 @@ function initNewYearFireworks() {
                     alpha *= (0.45 + 0.55 * Math.abs(Math.sin(now * 0.028 + i * 2.1)));
                 }
 
-                const len = p.trail.length;
-                for (let j = 1; j < len; j++) {
-                    const segRatio = j / len;
-                    ctx.strokeStyle = rgba(p.color, alpha * segRatio * 0.92);
-                    ctx.lineWidth = Math.max(0.8, p.size * segRatio);
-                    ctx.lineCap = 'round';
+                const len = p.tx.length;
+                ctx.strokeStyle = p.colorCss;
+                if (len > 2) {
+                    const mid = len >> 1;
+                    // Tail half (soft)
+                    ctx.globalAlpha = alpha * 0.36;
+                    ctx.lineWidth = Math.max(0.8, p.size * 0.55);
                     ctx.beginPath();
-                    ctx.moveTo(p.trail[j - 1].x, p.trail[j - 1].y);
-                    ctx.lineTo(p.trail[j].x, p.trail[j].y);
+                    ctx.moveTo(p.tx[0], p.ty[0]);
+                    for (let j = 1; j <= mid; j++) ctx.lineTo(p.tx[j], p.ty[j]);
+                    ctx.stroke();
+
+                    // Head half (bright)
+                    ctx.globalAlpha = alpha * 0.90;
+                    ctx.lineWidth = Math.max(1.0, p.size * 0.92);
+                    ctx.beginPath();
+                    ctx.moveTo(p.tx[mid], p.ty[mid]);
+                    for (let j = mid + 1; j < len; j++) ctx.lineTo(p.tx[j], p.ty[j]);
+                    ctx.stroke();
+                } else if (len === 2) {
+                    ctx.globalAlpha = alpha * 0.90;
+                    ctx.lineWidth = Math.max(1.0, p.size * 0.9);
+                    ctx.beginPath();
+                    ctx.moveTo(p.tx[0], p.ty[0]);
+                    ctx.lineTo(p.tx[1], p.ty[1]);
                     ctx.stroke();
                 }
 
                 if (t < 0.85) {
-                    ctx.fillStyle = rgba(p.color, Math.min(1, alpha * 1.1));
+                    ctx.fillStyle = p.colorCss;
+                    ctx.globalAlpha = Math.min(1, alpha * 1.1);
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.size * 0.82, 0, Math.PI * 2);
                     ctx.fill();
                 }
             }
+            ctx.globalAlpha = 1;
         }
 
         rafId = requestAnimationFrame(tick);
