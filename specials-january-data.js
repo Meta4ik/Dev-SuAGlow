@@ -68,8 +68,8 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
             subtitle: "THE ART OF KOREAN LASER TONING · FEATURING PICO MAJESTY",
             hook: "Brightening. Pore Refinement. Scar & Texture Renewal.",
             price: "$990",
-            priceDetail: "LAUNCHING SPECIAL (>50% OFF) · 3 SESSIONS + 1 FREE PLA PEEL",
-            description: "Your concealer deserves a day off. Dark spots weren't invited to 2027.<br><br>Discover our results-driven <strong>Pico ALL IN ONE</strong> launch package featuring <strong>PICO MAJESTY</strong> — precision Korean picosecond laser technology pairing Toning + MLA (for pore tightening &amp; acne scars) with soothing Tone Up LDM across three progressive sessions, plus a complimentary PLA Peel. Because in Seoul, the beauty goal isn't better makeup — it's better-looking skin.<br><br><strong class='font-heading text-[11px] uppercase tracking-[0.2em] text-[#131619]'>LESS CONCEALER. FEWER FILTERS. MORE CONFIDENCE.</strong>",
+            priceDetail: "LAUNCHING SPECIAL (>50% OFF) · 3 SESSIONS",
+            description: "Your concealer deserves a day off. Dark spots weren't invited to 2027.<br><br>Discover our results-driven <strong>Pico ALL IN ONE</strong> launch package featuring <strong>PICO MAJESTY</strong> — precision Korean picosecond laser technology pairing Toning + Fractional (for pore tightening &amp; acne scars) with soothing Tone Up LDM across three progressive sessions. Because in Seoul, the beauty goal isn't better makeup — it's better-looking skin.<br><br><strong class='font-heading text-[11px] uppercase tracking-[0.2em] text-[#131619]'>LESS CONCEALER. FEWER FILTERS. MORE CONFIDENCE.</strong>",
             stepsTitle: "YOUR PICO ALL IN ONE LAUNCH PACKAGE",
             stepItems: [
                 {
@@ -79,18 +79,13 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
                 },
                 {
                     num: "02",
-                    title: "MLA FRACTIONAL PORE & SCAR REFINEMENT (× 3 SESSIONS)",
-                    detail: "Precision MLA lens energy designed for visible pore tightening, acne scar renewal, and smoother texture."
+                    title: "FRACTIONAL PORE & SCAR REFINEMENT (× 3 SESSIONS)",
+                    detail: "Precision fractional lens energy designed for visible pore tightening, acne scar renewal, and smoother texture."
                 },
                 {
                     num: "03",
                     title: "TONE UP LDM SOOTHING FINISH (× 3 SESSIONS)",
                     detail: "Dual-frequency Korean ultrasound to calm, hydrate, and amplify post-laser radiance."
-                },
-                {
-                    num: "+",
-                    title: "1 FREE PLA PEEL INCLUDED",
-                    detail: "Complimentary Korean brightening peel included with your 3-session Pico launch package."
                 }
             ],
             image: "assets/january-promo-pico-majesty.jpg",
@@ -101,7 +96,7 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
                 "BRIGHTENING",
                 "PORE REFINEMENT",
                 "SCAR & TEXTURE RENEWAL",
-                "3 SESSIONS + FREE PLA PEEL",
+                "3 SESSIONS",
                 "PICO MAJESTY LASER"
             ],
             bookingUrl: "https://suaglow.myaestheticrecord.com/online-booking/"
