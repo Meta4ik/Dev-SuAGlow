@@ -5,7 +5,7 @@
  * "THE SUA GLOW JANUARY EDITION — NEW YEAR · NEW SPACE · NEW GLOW"
  *
  * Reconciles Kameron's Dec 24, 2026 draft copy with Sophia's Dec 26, 2026
- * pricing, package structure, taglines, and removal of the third-party ECM brand name.
+ * pricing, package structure, and taglines.
  * Typos cleaned up from draft source.
  */
 
@@ -21,10 +21,10 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
         glossaryNote: "Saehae (새해) means New Year in Korean — and ours comes with a serious glow-up.",
         badge: "LIMITED TIME | JANUARY NEW CLINIC EXCLUSIVES",
         heroImage: "assets/january-2027-hero-couple.jpg",
-        heroText: "Hello Dallas! We upgraded our space. Now it's your skin's turn. Advanced Korean medical aesthetics, exciting new technology, and authentic Korean beauty experiences right here in Carrollton, TX.<br><br>To celebrate our big move, SUA GLOW is offering three exclusive Seoul-inspired skin-quality experiences to revitalize, brighten, and refresh your skin.<br><br><strong>New address. New year. Next-level K-Beauty.</strong>",
+        heroText: "Hello Dallas! We upgraded our space. Now it's your skin's turn. Advanced Korean medical aesthetics, exciting new technology, and authentic Korean beauty experiences right here in Carrollton, TX.<br><br>To celebrate our big move, SUA GLOW is offering two exclusive Seoul-inspired skin-quality experiences to revitalize, brighten, and refresh your skin.<br><br><strong>New address. New year. Next-level K-Beauty.</strong>",
         heroCtaText: "BOOK YOUR 2027 SUA GLOW-UP",
         sectionTitle: "NEW CLINIC GLOW EXCLUSIVES",
-        sectionSubtitle: "Three skin experiences. One beautiful new beginning.",
+        sectionSubtitle: "Two skin experiences. One beautiful new beginning.",
         bookingUrl: "https://suaglow.myaestheticrecord.com/online-booking/",
         validThrough: "Offers valid through January 31, 2027",
         footerPillars: "KOREAN-FOUNDED  •  PHYSICIAN-GUIDED  •  1428 W HEBRON PKWY, STE 120 · CARROLLTON, TX",
@@ -95,35 +95,6 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
                 "PICO MAJESTY LASER"
             ],
             bookingUrl: "https://suaglow.myaestheticrecord.com/online-booking/"
-        },
-        {
-            step: 3,
-            badge: "NOURISH · REFRESH · ELEVATE",
-            title: "THE ECM SKIN BOOSTER",
-            subtitle: "KOREA'S #1 SKIN BOOSTER · 100% CUSTOM SUA SIGNATURE MIX · ONLY AT SUA GLOW",
-            hook: "Refined Pores. Improved Elasticity. Natural Volume.",
-            price: "$1,599",
-            priceDetail: "2 SESSIONS · REGULAR $2,400 ($800 OFF)",
-            description: "Glass skin was always just the beginning. Seoul's newest beauty conversation? Three little letters: <strong>ECM</strong>.<br><br>Think you know skin boosters? Think again, <em>chingu</em> (friend). Meet extracellular matrix (ECM) technology — Korea's #1 skin booster approach, delivered through our 100% custom <strong>SUA Signature Mix</strong> exclusive to SUA Glow. Because beautiful skin is about more than a temporary glow. Think <em>chok-chok</em> (dewy) — soft, supple, hydrated-looking skin.",
-            featuresTitle: "BEYOND HYDRATION. BEYOND THE GLOW.",
-            features: [
-                "Skin hydration & nourishment",
-                "Skin texture & smoothness",
-                "Skin elasticity & suppleness",
-                "Dewy, radiant-looking complexion",
-                "Treatment areas: Forehead, under-eye, cheeks, perioral, neck, décolletage & hands"
-            ],
-            image: "assets/january-promo-ecm-booster.jpg",
-            imagePosition: "object-center",
-            ctaText: "DISCOVER YOUR ECM GLOW",
-            tags: [
-                "REFINED PORES",
-                "IMPROVED ELASTICITY",
-                "NATURAL VOLUME",
-                "SUA SIGNATURE MIX",
-                "2-SESSION PACKAGE"
-            ],
-            bookingUrl: "https://suaglow.myaestheticrecord.com/online-booking/"
         }
     ],
 
@@ -131,7 +102,7 @@ const MONTHLY_SPECIALS_CONFIG_JANUARY = {
         { icon: "award", title: "KOREAN-FOUNDED", subtitle: "Authentic K-Beauty" },
         { icon: "stethoscope", title: "PHYSICIAN-GUIDED", subtitle: "Dr. Adam Yang, MD" },
         { icon: "user-check", title: "KOREAN PA-C PROVIDER", subtitle: "Sophia Yang, PA-C" },
-        { icon: "sparkles", title: "NEXT-GEN SEOUL TECH", subtitle: "Pico Majesty · Exosomes · ECM" },
+        { icon: "sparkles", title: "NEXT-GEN SEOUL TECH", subtitle: "Pico Majesty · Exosomes" },
         { icon: "map-pin", title: "NEW CARROLLTON HQ", subtitle: "1428 W Hebron Ste 120" }
     ]
 };
