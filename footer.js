@@ -65,6 +65,7 @@ const FOOTER_HTML = `
                 <h4 class="heading-wide text-xs tracking-[0.3em] mb-6 opacity-40">Policies</h4>
                 <ul class="space-y-4 text-sm font-body text-white/70">
                     <li><a href="privacy-policy.html" class="hover:text-taupe transition-colors">Privacy Policy</a></li>
+                    <li><a href="terms-and-conditions.html" class="hover:text-taupe transition-colors">Terms &amp; Conditions</a></li>
                     <li><a href="hippa-policy.html" class="hover:text-taupe transition-colors">HIPPA Policy</a></li>
                     <li><a href="accessibility-statement.html" class="hover:text-taupe transition-colors">Accessibility Statement</a></li>
                     <li><a href="cookie-notices-choices.html" class="hover:text-taupe transition-colors">Cookie Notices & Choices</a></li>
@@ -84,6 +85,7 @@ const FOOTER_HTML = `
             </div>
             <div class="flex flex-wrap justify-center gap-4 md:gap-8">
                 <a href="privacy-policy.html" class="hover:opacity-100 transition-opacity">Privacy Policy</a>
+                <a href="terms-and-conditions.html" class="hover:opacity-100 transition-opacity">Terms</a>
                 <a href="hippa-policy.html" class="hover:opacity-100 transition-opacity">HIPPA</a>
                 <a href="accessibility-statement.html" class="hover:opacity-100 transition-opacity">Accessibility</a>
                 <a href="cookie-notices-choices.html" class="hover:opacity-100 transition-opacity">Cookies</a>
